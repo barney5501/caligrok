@@ -26,3 +26,6 @@ docs/reference/
 .ipynb_checkpoints/
 benchmarks/.figs/
 benchmarks/.nb*_exec.log
+
+!benchmarks/data/
+!benchmarks/data/*

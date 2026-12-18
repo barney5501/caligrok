@@ -1,0 +1,43 @@
+{
+  "seed": 20261218,
+  "datasets": {
+    "adult_5000.csv": {
+      "source": "UCI Adult via OpenML data_id=1590 (48,842 raw rows)",
+      "rows": 5000,
+      "columns": [
+        "age",
+        "workclass",
+        "education",
+        "education_num",
+        "marital_status",
+        "occupation",
+        "sex",
+        "capital_gain",
+        "hours_per_week",
+        "income"
+      ],
+      "preprocessing": "Selected 10 analytical columns; mapped missing/NaN/'?' categoricals to 'Missing'; uniform random subsample n=5000 with random_state=20261218.",
+      "sha256": "e689f88ffb122209a6b4fdfe0e6b1965cce4e1aaeb580cce88176e7ce63da929"
+    },
+    "covtype_5000.csv": {
+      "source": "UCI Forest Covertype via sklearn.datasets.fetch_covtype (581,012 raw rows)",
+      "rows": 5000,
+      "columns": [
+        "Elevation",
+        "Aspect",
+        "Slope",
+        "Horizontal_Distance_To_Hydrology",
+        "Vertical_Distance_To_Hydrology",
+        "Horizontal_Distance_To_Roadways",
+        "Hillshade_9am",
+        "Hillshade_Noon",
+        "Hillshade_3pm",
+        "Horizontal_Distance_To_Fire_Points",
+        "wilderness_area",
+        "cover_type"
+      ],
+      "preprocessing": "Kept 10 continuous topographic features; collapsed 4 one-hot Wilderness_Area columns into categorical wilderness_area (WA_0..WA_3); cast Cover_Type to categorical Type_1..Type_7; uniform random subsample n=5000 with random_state=20261218.",
+      "sha256": "6de73f4b2022c24eeb115ca4f0321196d78db6c342d76e280842df9e2575667f"
+    }
+  }
+}
