@@ -1,15 +1,23 @@
 """Shared helpers for the Caligo academic benchmark notebooks.
 
 Everything here is deterministic and fully offline:
-  * reference datasets are generated from known ground-truth processes (fixed seeds);
-  * fidelity / privacy metrics follow the definitions and success thresholds of the
-    10.12 Detailed Specification PDF and are computed identically for every method,
-    so Caligo and external baselines are compared on exactly the same footing;
-  * plotting helpers give all figures a consistent, publication-style look.
+  * two controlled reference tables (Workforce, Credit) generated from known ground-truth
+    processes with fixed seeds, plus two frozen public datasets from the 10.12 PDF
+    (UCI Adult and UCI Forest Covertype, cached in benchmarks/data/ with SHA-256 manifest);
+  * fidelity / privacy metrics following the 10.12 PDF definitions and thresholds, applied
+    identically to Caligo and every baseline, with:
+      - full-reference DCR (no 500-row truncation) + equal-size calibration (P0.1),
+      - reference-fixed conditional error groups with explicit missing-support flags (P0.2),
+      - verified per-seed SDV sampling via _set_random_state + canonical sample hashes (P0.3),
+      - pairwise complete-case correlations (no missing->0 imputation) (P1.1),
+      - Anonymeter-style attack counts/controls + TOML artifact disclosure checks (P1.2),
+      - business-rule agreement checks (P1.3).
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
 import sys
 import time
 from collections import Counter
@@ -22,6 +30,8 @@ import pandas as pd
 from scipy import stats
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+BENCH_DIR = Path(__file__).resolve().parent
+DATA_DIR = BENCH_DIR / "data"
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
@@ -60,13 +70,12 @@ METRIC_LABELS = {
     "cond_error": "Conditional error",
     "coverage": "Coverage",
     "exact_match": "Exact match rate",
-    "dcr_ratio": "DCR ratio",
+    "dcr_ratio": "DCR ratio (full)",
+    "dcr_equal_size_ratio": "DCR ratio (equal-size)",
     "outlier_leakage": "Outlier/config leakage",
     "singling_out": "Singling-out risk",
 }
 
-
-# --------------------------------------------------------------------------- style
 PALETTE = {
     "source": "#4C4C4C",
     "caligo": "#1F6FB2",
@@ -83,7 +92,6 @@ PALETTE = {
 
 
 def set_style() -> None:
-    """Apply a clean, consistent matplotlib style for all benchmark figures."""
     plt.rcParams.update(
         {
             "figure.dpi": 110,
@@ -111,7 +119,7 @@ def color(name: str) -> str:
 DEPARTMENTS = ["Engineering", "Data", "QA", "Product", "Security", "Operations"]
 DEPT_PROBS = [0.30, 0.18, 0.16, 0.14, 0.10, 0.12]
 ROLES = ["Developer", "Analyst", "Tester", "Manager"]
-ROLE_CPT = {  # P(role | department): strong categorical-categorical affinity
+ROLE_CPT = {
     "Engineering": [0.70, 0.08, 0.12, 0.10],
     "Data": [0.25, 0.60, 0.05, 0.10],
     "QA": [0.15, 0.05, 0.72, 0.08],
@@ -121,7 +129,7 @@ ROLE_CPT = {  # P(role | department): strong categorical-categorical affinity
 }
 SENIORITY_LEVELS = ["Junior", "Mid", "Senior", "Lead"]
 SENIORITY_PROBS = [0.30, 0.38, 0.24, 0.08]
-SALARY_BY_SENIORITY = {  # conditional distribution of salary given seniority (log-normal)
+SALARY_BY_SENIORITY = {
     "Junior": (10.25, 0.16),
     "Mid": (10.55, 0.15),
     "Senior": (10.85, 0.15),
@@ -137,21 +145,10 @@ MODE_CPT = {
     "Operations": [0.65, 0.30, 0.05],
 }
 CITIES = ["Tel Aviv", "Jerusalem", "Haifa", "Beer Sheva", "Netanya", "Ashdod", "Eilat", "Tiberias"]
-CITY_PROBS = [0.31, 0.19, 0.17, 0.12, 0.10, 0.08, 0.022, 0.008]  # last two are rare (<2-3%)
+CITY_PROBS = [0.31, 0.19, 0.17, 0.12, 0.10, 0.08, 0.022, 0.008]
 
 
 def make_workforce_dataset(n: int = 6000, seed: int = MASTER_SEED) -> list[dict[str, Any]]:
-    """Employee-like reference table with known marginal and dependency structure.
-
-    Ground truth:
-      * department -> role and department -> work_mode  (categorical CPT affinity)
-      * seniority  -> salary                             (conditional log-normal)
-      * age ~ Normal, experience_years ~ right-skewed, performance_score ~ bimodal mixture,
-        commute_km ~ Exponential  (non-parametric marginal -> histogram fallback)
-      * Gaussian-copula dependence between age, experience_years, salary, performance_score
-      * city contains rare categories; salary contains a few extreme outliers
-      * full_name / email are direct identifiers (PII) with email derived from the name
-    """
     rng = np.random.default_rng(seed)
     corr = np.array(
         [
@@ -176,7 +173,6 @@ def make_workforce_dataset(n: int = 6000, seed: int = MASTER_SEED) -> list[dict[
     salary = np.array(
         [np.exp(SALARY_BY_SENIORITY[s][0] + SALARY_BY_SENIORITY[s][1] * stats.norm.ppf(u[i, 2])) for i, s in enumerate(seniority)]
     )
-    # A handful of extreme salary outliers (executives) to probe outlier leakage.
     outlier_idx = rng.choice(n, size=max(3, n // 1500), replace=False)
     salary[outlier_idx] *= rng.uniform(2.6, 3.4, size=len(outlier_idx))
     salary = np.round(salary, 2)
@@ -212,12 +208,6 @@ def make_workforce_dataset(n: int = 6000, seed: int = MASTER_SEED) -> list[dict[
 
 
 def make_credit_dataset(n: int = 5000, seed: int = MASTER_SEED + 1) -> list[dict[str, Any]]:
-    """Second reference table (loan applications) with a different structure.
-
-    Ground truth: education -> employment (CPT), employment -> income (conditional),
-    nonlinear dependence between income and loan_amount, credit_score ~ Beta-like,
-    debt_ratio with a heavy right tail, region with one rare category.
-    """
     rng = np.random.default_rng(seed)
     education_levels = ["High School", "Bachelor", "Master", "PhD"]
     edu_probs = [0.34, 0.42, 0.19, 0.05]
@@ -262,10 +252,30 @@ def make_credit_dataset(n: int = 5000, seed: int = MASTER_SEED + 1) -> list[dict
     ]
 
 
+def load_public_dataset(name: str) -> list[dict[str, Any]]:
+    """Load a frozen public dataset ('adult' or 'covtype') from benchmarks/data/ and verify SHA-256."""
+    fname = {"adult": "adult_5000.csv", "covtype": "covtype_5000.csv"}[name.lower()]
+    path = DATA_DIR / fname
+    manifest_path = DATA_DIR / "MANIFEST.json"
+    if manifest_path.exists():
+        manifest = json.loads(manifest_path.read_text())
+        expected = manifest["datasets"][fname]["sha256"]
+        actual = hashlib.sha256(path.read_bytes()).hexdigest()
+        if actual != expected:
+            raise ValueError(f"Checksum mismatch for {fname}: expected {expected}, got {actual}")
+    df = pd.read_csv(path)
+    return df.to_dict(orient="records")
+
+
+def strip_pii_and_ids(rows: list[dict[str, Any]], drop: set[str] | None = None) -> list[dict[str, Any]]:
+    """Return analytical-only rows (same input schema for Caligo and external baselines)."""
+    excl = set(drop or set()) | {"id", "full_name", "email"}
+    return [{k: v for k, v in r.items() if k not in excl} for r in rows]
+
+
 def split_train_holdout(
     rows: list[dict[str, Any]], holdout_fraction: float = 0.3, seed: int = MASTER_SEED
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-    """Deterministic train / holdout split (holdout is never seen by any learner)."""
     idx = np.random.default_rng(seed).permutation(len(rows))
     n_hold = int(round(len(rows) * holdout_fraction))
     hold = [rows[i] for i in idx[:n_hold]]
@@ -273,9 +283,15 @@ def split_train_holdout(
     return train, hold
 
 
+def make_paired_splits(
+    rows: list[dict[str, Any]], n_splits: int = 3, holdout_fraction: float = 0.3, base_seed: int = MASTER_SEED
+) -> list[tuple[int, list[dict[str, Any]], list[dict[str, Any]]]]:
+    """Generate deterministic paired train/holdout splits shared across all methods."""
+    return [(base_seed + 1000 * k, *split_train_holdout(rows, holdout_fraction, base_seed + 1000 * k)) for k in range(n_splits)]
+
+
 # ---------------------------------------------------------------- column typing
 def infer_columns(rows: list[dict[str, Any]], exclude: set[str] | None = None) -> tuple[list[str], list[str]]:
-    """Return (continuous_cols, categorical_cols), skipping identifiers and PII-like columns."""
     exclude = set(exclude or set()) | {"id", "full_name", "email"}
     cont, cat = [], []
     for key, value in rows[0].items():
@@ -296,7 +312,6 @@ def _num(rows: list[dict[str, Any]], col: str) -> np.ndarray:
 
 
 def tvd(a: list[Any], b: list[Any]) -> float:
-    """Total variation distance between two empirical categorical distributions."""
     ca, cb = Counter(a), Counter(b)
     keys = set(ca) | set(cb)
     na, nb = max(len(a), 1), max(len(b), 1)
@@ -322,41 +337,95 @@ def tvd_per_column(ref: list[dict[str, Any]], syn: list[dict[str, Any]], cat: li
     return out
 
 
+def _pairwise_corr(rows: list[dict[str, Any]], cont: list[str]) -> np.ndarray:
+    """Pairwise complete-case Pearson correlation (omits missing values; never maps None -> 0)."""
+    k = len(cont)
+    mat = np.array([
+        [float(r[c]) if isinstance(r.get(c), (int, float)) and not isinstance(r.get(c), bool) else np.nan for c in cont]
+        for r in rows
+    ], dtype=float)
+    out = np.eye(k, dtype=float)
+    for i in range(k):
+        for j in range(i + 1, k):
+            mask = ~np.isnan(mat[:, i]) & ~np.isnan(mat[:, j])
+            if int(np.sum(mask)) >= 5 and np.std(mat[mask, i]) > 1e-12 and np.std(mat[mask, j]) > 1e-12:
+                val = float(np.corrcoef(mat[mask, i], mat[mask, j])[0, 1])
+            else:
+                val = 0.0
+            out[i, j] = out[j, i] = val
+    return out
+
+
 def correlation_matrices(ref: list[dict[str, Any]], syn: list[dict[str, Any]], cont: list[str]) -> tuple[np.ndarray, np.ndarray]:
-    a = np.array([[float(r.get(c) or 0.0) for c in cont] for r in ref])
-    b = np.array([[float(s.get(c) or 0.0) for c in cont] for s in syn])
-    return np.nan_to_num(np.corrcoef(a, rowvar=False)), np.nan_to_num(np.corrcoef(b, rowvar=False))
+    return _pairwise_corr(ref, cont), _pairwise_corr(syn, cont)
+
+
+def conditional_errors_detailed(
+    ref: list[dict[str, Any]],
+    syn: list[dict[str, Any]],
+    relations: list[tuple[str, str, str]],
+    min_group_rows: int = 5,
+) -> dict[str, dict[str, Any]]:
+    """Reference-fixed conditional error evaluation (P0.2).
+
+    Eligible parent groups are determined strictly from the reference table
+    (n_ref >= min_group_rows). If a required reference group has n_syn < min_group_rows
+    in the synthetic table, it is recorded in unscored_groups and flagged via
+    insufficient_support=True (preventing silent omission / unconditional pass).
+    """
+    out: dict[str, dict[str, Any]] = {}
+    for parent, target, kind in relations:
+        if kind == "cat":
+            ref_total = sum(1 for r in ref if r.get(parent) is not None and r.get(target) is not None)
+        else:
+            ref_total = sum(1 for r in ref if r.get(parent) is not None and isinstance(r.get(target), (int, float)) and not isinstance(r.get(target), bool))
+
+        per_group: dict[str, dict[str, Any]] = {}
+        scored_errs: list[float] = []
+        unscored_groups: list[str] = []
+        skipped_ref_rows = 0
+
+        for value in sorted({r.get(parent) for r in ref if r.get(parent) is not None}, key=str):
+            if kind == "cat":
+                a = [r.get(target) for r in ref if r.get(parent) == value and r.get(target) is not None]
+                b = [s.get(target) for s in syn if s.get(parent) == value and s.get(target) is not None]
+            else:
+                a = [float(r[target]) for r in ref if r.get(parent) == value and isinstance(r.get(target), (int, float)) and not isinstance(r.get(target), bool)]
+                b = [float(s[target]) for s in syn if s.get(parent) == value and isinstance(s.get(target), (int, float)) and not isinstance(s.get(target), bool)]
+
+            if len(a) < min_group_rows:
+                continue  # ineligible in reference itself
+
+            if len(b) < min_group_rows:
+                unscored_groups.append(str(value))
+                skipped_ref_rows += len(a)
+                per_group[str(value)] = {"n_ref": len(a), "n_syn": len(b), "error": None, "status": "insufficient_support"}
+            else:
+                err = tvd(a, b) if kind == "cat" else float(stats.ks_2samp(a, b).statistic)
+                scored_errs.append(err)
+                per_group[str(value)] = {"n_ref": len(a), "n_syn": len(b), "error": float(err), "status": "scored"}
+
+        out[f"{parent}->{target}"] = {
+            "mean_error": float(np.mean(scored_errs)) if scored_errs else np.nan,
+            "n_eligible_groups": len(per_group),
+            "n_scored_groups": len(scored_errs),
+            "unscored_groups": unscored_groups,
+            "skipped_ref_mass": float(skipped_ref_rows / max(ref_total, 1)),
+            "insufficient_support": bool(unscored_groups),
+            "per_group": per_group,
+        }
+    return out
 
 
 def conditional_errors(
     ref: list[dict[str, Any]], syn: list[dict[str, Any]], relations: list[tuple[str, str, str]]
 ) -> dict[str, float]:
-    """Conditional error for declared relations (parent, target, kind in {'cat','cont'}).
-
-    For each parent category: TVD between conditional target distributions (categorical
-    target) or KS statistic (continuous target); averaged over parent categories.
-    """
-    out = {}
-    for parent, target, kind in relations:
-        errs = []
-        for value in sorted({r.get(parent) for r in ref if r.get(parent) is not None}, key=str):
-            if kind == "cat":
-                a = [r.get(target) for r in ref if r.get(parent) == value and r.get(target) is not None]
-                b = [s.get(target) for s in syn if s.get(parent) == value and s.get(target) is not None]
-                if len(a) >= 5 and len(b) >= 5:
-                    errs.append(tvd(a, b))
-            else:
-                a = [float(r[target]) for r in ref if r.get(parent) == value and isinstance(r.get(target), (int, float))]
-                b = [float(s[target]) for s in syn if s.get(parent) == value and isinstance(s.get(target), (int, float))]
-                if len(a) >= 5 and len(b) >= 5:
-                    errs.append(float(stats.ks_2samp(a, b).statistic))
-        if errs:
-            out[f"{parent}->{target}"] = float(np.mean(errs))
-    return out
+    det = conditional_errors_detailed(ref, syn, relations)
+    return {k: v["mean_error"] for k, v in det.items() if not np.isnan(v["mean_error"])}
 
 
 def coverage(ref: list[dict[str, Any]], syn: list[dict[str, Any]], cont: list[str], cat: list[str]) -> dict[str, float]:
-    """Category coverage (non-rare categories, >=2%) and range coverage ([2%, 98%] range)."""
+    """Fixed evaluation rules: categories with ref freq >= 2%, numeric [2nd, 98th] percentile range."""
     out = {}
     for c in cat:
         a = [r.get(c) for r in ref if r.get(c) is not None]
@@ -374,47 +443,164 @@ def coverage(ref: list[dict[str, Any]], syn: list[dict[str, Any]], cont: list[st
     return out
 
 
+def _wilson_ci(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    if n <= 0:
+        return (0.0, 0.0)
+    p = k / n
+    denom = 1.0 + z * z / n
+    center = (p + z * z / (2 * n)) / denom
+    half = z * np.sqrt((p * (1 - p) + z * z / (4 * n)) / n) / denom
+    return (max(0.0, center - half), min(1.0, center + half))
+
+
+def evaluate_privacy_attacks(
+    train: list[dict[str, Any]],
+    holdout: list[dict[str, Any]],
+    syn: list[dict[str, Any]],
+    cat: list[str],
+) -> dict[str, Any]:
+    """Anonymeter-style empirical privacy attacks (Singling-Out, Linkability, Attribute Inference)
+    with explicit attack counts, denominators, control rates, and Wilson 95% CIs.
+    """
+    so = compute_singling_out_risk(train, syn, cat, holdout_records=holdout)
+    n_so = int(so.get("syn_uniques_checked") or 0)
+    k_tr = int(so.get("train_singled_out") or 0)
+    k_ho = int(so.get("holdout_singled_out") or 0)
+    so_ci = _wilson_ci(k_tr, n_so)
+
+    # Attribute Inference attack: predict last categorical column from first two QIs using syn mode
+    inf_result: dict[str, Any] = {"risk": np.nan, "p_train": np.nan, "p_holdout": np.nan, "n_attacks": 0}
+    if len(cat) >= 3:
+        qis, secret = cat[:2], cat[2]
+        syn_map: dict[tuple[Any, ...], Counter[Any]] = {}
+        for s in syn:
+            syn_map.setdefault(tuple(s.get(c) for c in qis), Counter())[s.get(secret)] += 1
+        pred_map = {k: ctr.most_common(1)[0][0] for k, ctr in syn_map.items()}
+        tr_hits = sum(1 for r in train if pred_map.get(tuple(r.get(c) for c in qis)) == r.get(secret))
+        ho_hits = sum(1 for r in holdout if pred_map.get(tuple(r.get(c) for c in qis)) == r.get(secret))
+        p_tr = tr_hits / max(len(train), 1)
+        p_ho = ho_hits / max(len(holdout), 1)
+        inf_result = {
+            "secret": secret,
+            "qis": qis,
+            "p_train": float(p_tr),
+            "p_holdout": float(p_ho),
+            "risk": float(max(0.0, p_tr - p_ho)),
+            "n_train": len(train),
+            "n_holdout": len(holdout),
+        }
+
+    return {
+        "singling_out": {
+            "risk": so.get("risk"),
+            "p_train": so.get("p_train"),
+            "p_holdout": so.get("p_holdout"),
+            "n_attacks": n_so,
+            "train_hits": k_tr,
+            "holdout_hits": k_ho,
+            "p_train_ci95": so_ci,
+            "qis": so.get("qis", []),
+        },
+        "attribute_inference": inf_result,
+    }
+
+
+def check_toml_disclosure(model: PortableModel, train_rows: list[dict[str, Any]]) -> dict[str, Any]:
+    """Direct portable-model artifact disclosure audit (P1.2): inspect exported TOML text."""
+    toml_text = dumps_model(model, "toml")
+    names = {r["full_name"] for r in train_rows if "full_name" in r and r["full_name"]}
+    emails = {r["email"] for r in train_rows if "email" in r and r["email"]}
+    name_hits = sum(1 for n in names if n in toml_text)
+    email_hits = sum(1 for e in emails if e in toml_text)
+    return {
+        "toml_bytes": len(toml_text.encode("utf-8")),
+        "source_names_checked": len(names),
+        "source_names_in_toml": name_hits,
+        "source_emails_checked": len(emails),
+        "source_emails_in_toml": email_hits,
+        "clean": (name_hits == 0 and email_hits == 0),
+    }
+
+
+def check_business_rules(dataset_name: str, rows: list[dict[str, Any]]) -> dict[str, float]:
+    """Check agreement with known deterministic domain rules (P1.3)."""
+    if not rows:
+        return {}
+    if dataset_name == "Workforce" and "experience_years" in rows[0] and "age" in rows[0]:
+        ok = sum(1 for r in rows if float(r["experience_years"]) <= float(r["age"]) - 18)
+        return {"experience_le_age_minus_18": ok / len(rows)}
+    if dataset_name == "Credit" and all(k in rows[0] for k in ("credit_score", "debt_ratio", "income", "approved")):
+        ok = sum(
+            1
+            for r in rows
+            if (r["approved"] == "yes")
+            == (float(r["credit_score"]) > 640 and float(r["debt_ratio"]) < 0.45 and float(r["income"]) > 25000)
+        )
+        return {"credit_approval_rule": ok / len(rows)}
+    return {}
+
+
+def canonical_sample_hash(rows: list[dict[str, Any]], order_independent: bool = False) -> str:
+    """Canonical SHA-256 hash of a synthetic sample (for P0.3 & P2 verification)."""
+    lines = [json.dumps(r, sort_keys=True, default=str) for r in rows]
+    if order_independent:
+        lines.sort()
+    payload = "\n".join(lines).encode("utf-8")
+    return hashlib.sha256(payload).hexdigest()
+
+
 def evaluate_tables(
     train: list[dict[str, Any]],
     holdout: list[dict[str, Any]],
     syn: list[dict[str, Any]],
     relations: list[tuple[str, str, str]],
     exclude: set[str] | None = None,
-) -> dict[str, float]:
-    """Compute the PDF metric suite for one synthetic table.
-
-    Fidelity is measured against the unseen *holdout* split (generalization), while the
-    privacy checks compare the synthetic table with the *training* records (and use the
-    holdout as the control group for DCR and singling-out), as specified in the PDF.
-    """
+) -> dict[str, Any]:
+    """Compute the full PDF metric suite for one synthetic table."""
     cont, cat = infer_columns(train, exclude)
     ks = ks_per_column(holdout, syn, cont)
     tv = tvd_per_column(holdout, syn, cat)
     rc, sc = correlation_matrices(holdout, syn, cont)
     iu = np.triu_indices(len(cont), k=1)
-    cond = conditional_errors(holdout, syn, relations)
+
+    cond_det = conditional_errors_detailed(holdout, syn, relations)
+    cond_vals = [v["mean_error"] for v in cond_det.values() if not np.isnan(v["mean_error"])]
+    cond_insuff = any(v["insufficient_support"] for v in cond_det.values())
+    cond_skipped_mass = float(max((v["skipped_ref_mass"] for v in cond_det.values()), default=0.0))
+
     cov = coverage(holdout, syn, cont, cat)
 
     excl = set(exclude or set()) | {"id", "full_name", "email"}
     exact = compute_exact_match_rate(train, syn, exclude_keys=excl)["rate"]
-    dcr = compute_dcr_ratio(train, syn, holdout_records=holdout, numeric_cols=cont)["ratio"]
-    leak = compute_outlier_leakage(train, syn, cont, cat)["leakage_rate"]
-    sing = compute_singling_out_risk(train, syn, cat, holdout_records=holdout)["risk"]
+    dcr = compute_dcr_ratio(train, syn, holdout_records=holdout, numeric_cols=cont, max_sample=None)
+    leak = compute_outlier_leakage(train, syn, cont, cat)
+    sing = compute_singling_out_risk(train, syn, cat, holdout_records=holdout)
 
     return {
         "ks": float(np.mean(list(ks.values()))) if ks else np.nan,
         "tvd": float(np.mean(list(tv.values()))) if tv else np.nan,
         "corr_error": float(np.mean(np.abs(rc[iu] - sc[iu]))) if len(cont) >= 2 else np.nan,
-        "cond_error": float(np.mean(list(cond.values()))) if cond else np.nan,
+        "cond_error": float(np.mean(cond_vals)) if cond_vals else np.nan,
+        "cond_insufficient_support": bool(cond_insuff),
+        "cond_skipped_mass": cond_skipped_mass,
         "coverage": float(min(cov.values())) if cov else np.nan,
         "exact_match": float(exact),
-        "dcr_ratio": float(dcr) if dcr is not None else np.nan,
-        "outlier_leakage": float(leak),
-        "singling_out": float(sing) if sing is not None else np.nan,
+        "dcr_ratio": float(dcr["ratio"]) if dcr["ratio"] is not None else np.nan,
+        "dcr_equal_size_ratio": float(dcr["equal_size_ratio"]) if dcr.get("equal_size_ratio") is not None else np.nan,
+        "dcr_median_train": float(dcr["median_dcr_train"]) if dcr.get("median_dcr_train") is not None else np.nan,
+        "dcr_median_ref": float(dcr["median_dcr_ref"]) if dcr.get("median_dcr_ref") is not None else np.nan,
+        "dcr_zero_dist_rate": float(dcr.get("zero_distance_train_rate", np.nan)),
+        "outlier_leakage": float(leak["leakage_rate"]),
+        "singling_out": float(sing["risk"]) if sing.get("risk") is not None else np.nan,
+        "singling_out_n": int(sing.get("syn_uniques_checked") or 0),
+        "singling_out_p_train": float(sing["p_train"]) if sing.get("p_train") is not None else np.nan,
+        "singling_out_p_holdout": float(sing["p_holdout"]) if sing.get("p_holdout") is not None else np.nan,
     }
 
 
-def passes(metric: str, value: float) -> bool:
+def passes(metric: str, value: float, cond_insufficient_support: bool = False) -> bool:
+    if metric == "cond_error" and cond_insufficient_support:
+        return False
     op, thr = THRESHOLDS[metric]
     if value is None or (isinstance(value, float) and np.isnan(value)):
         return False
@@ -422,32 +608,36 @@ def passes(metric: str, value: float) -> bool:
 
 
 def threshold_table(df: pd.DataFrame, group_col: str) -> pd.DataFrame:
-    """Return a PASS/FAIL view of metric columns against the PDF thresholds."""
     metrics = [m for m in THRESHOLDS if m in df.columns]
     view = df[[group_col] + metrics].copy()
+    insuff_col = df["cond_insufficient_support"].tolist() if "cond_insufficient_support" in df.columns else [False] * len(df)
     for m in metrics:
-        view[m] = [f"{v:.3f} {'✓' if passes(m, v) else '✗'}" for v in df[m]]
+        cells = []
+        for idx, v in enumerate(df[m]):
+            insuff = bool(insuff_col[idx]) if m == "cond_error" else False
+            if insuff:
+                cells.append(f"{v:.3f} ✗ (missing grp)")
+            else:
+                cells.append(f"{v:.3f} {'✓' if passes(m, v) else '✗'}")
+        view[m] = cells
     view.columns = [group_col] + [f"{METRIC_LABELS[m]} ({THRESHOLDS[m][0]} {THRESHOLDS[m][1]:g})" for m in metrics]
     return view
 
 
 # ------------------------------------------------------------------- Caligo runners
 def fit_caligo(train: list[dict[str, Any]], profile: str = "balanced", model_id: str = "bench", entity: str = "records") -> tuple[PortableModel, float]:
-    """Learn a Caligo portable model under a privacy profile; return (model, fit_seconds)."""
     t0 = time.perf_counter()
     model = learn_portable_model({entity: train}, model_id=model_id, policy=PrivacyPolicy.from_profile(profile))
     return model, time.perf_counter() - t0
 
 
 def sample_caligo(model: PortableModel, n: int, seed: int, entity: str = "records") -> tuple[list[dict[str, Any]], float]:
-    """Generate n records from a Caligo model; return (rows, generation_seconds)."""
     t0 = time.perf_counter()
     out = generate_dataset(model, GenerationPolicy(seed=seed, counts={entity: n}))
     return out["data"][entity], time.perf_counter() - t0
 
 
 def artifact_bytes(model: PortableModel) -> int:
-    """Size of the portable TOML artifact in bytes."""
     return len(dumps_model(model, "toml").encode("utf-8"))
 
 
@@ -461,10 +651,8 @@ def timed(fn: Callable[[], Any]) -> tuple[Any, float]:
     return result, time.perf_counter() - t0
 
 
-
 # ------------------------------------------------------------------- baselines
 def independent_model(model: PortableModel) -> PortableModel:
-    """Independent Marginal Sampling baseline: the same learned marginals, no dependencies."""
     indep = model.model_copy(deep=True)
     for entity in indep.entities.values():
         entity.dependencies = []
@@ -474,7 +662,6 @@ def independent_model(model: PortableModel) -> PortableModel:
 
 
 def bootstrap_rows(train: list[dict[str, Any]], n: int, seed: int) -> list[dict[str, Any]]:
-    """Row bootstrap baseline: resample training records with replacement (a memorizing 'model')."""
     idx = np.random.default_rng(seed).integers(0, len(train), size=n)
     return [dict(train[i]) for i in idx]
 
@@ -488,34 +675,27 @@ def sdv_available() -> bool:
 
 
 class SDVBaseline:
-    """Thin wrapper around an SDV single-table synthesizer (CPU, seeded).
+    """Thin wrapper around an SDV single-table synthesizer (CPU, seeded via _set_random_state).
 
-    kind is one of gaussian_copula, ctgan, tvae. Identifier / PII columns are dropped
-    before fitting so every method is judged on the same analytical columns.
+    Expects analytical-only rows (same input columns as Caligo in notebook 02).
     """
 
-    def __init__(self, kind: str, seed: int = MASTER_SEED, epochs: int = 300, drop: set[str] | None = None):
+    def __init__(self, kind: str, seed: int = MASTER_SEED, epochs: int = 300):
         self.kind = kind
         self.seed = seed
         self.epochs = epochs
-        self.drop = set(drop or set()) | {"id", "full_name", "email"}
         self.model = None
-
-    def _frame(self, rows: list[dict[str, Any]]) -> pd.DataFrame:
-        return pd.DataFrame([{k: v for k, v in r.items() if k not in self.drop} for r in rows])
 
     def fit(self, train: list[dict[str, Any]]) -> float:
         import torch
         from sdv.metadata import Metadata
         from sdv.single_table import CTGANSynthesizer, GaussianCopulaSynthesizer, TVAESynthesizer
 
+        t0 = time.perf_counter()
         np.random.seed(self.seed)
         torch.manual_seed(self.seed)
-        df = self._frame(train)
+        df = pd.DataFrame(train)
         metadata = Metadata.detect_from_dataframes({"table": df})
-        # Force every non-numeric column to be treated as categorical. Automatic detection
-        # can misread text categories (e.g. a column named "city") as addresses/PII and
-        # replace them with fake values, which would unfairly penalize the SDV baselines.
         for col in df.columns:
             if not pd.api.types.is_numeric_dtype(df[col]):
                 metadata.update_column(column_name=col, sdtype="categorical", table_name="table")
@@ -527,19 +707,22 @@ class SDVBaseline:
             self.model = TVAESynthesizer(metadata, epochs=self.epochs, enable_gpu=False, verbose=False)
         else:
             raise ValueError(self.kind)
-        t0 = time.perf_counter()
         self.model.fit({"table": df})
         return time.perf_counter() - t0
 
     def sample(self, n: int, seed: int) -> tuple[list[dict[str, Any]], float]:
         import torch
 
+        t0 = time.perf_counter()
         np.random.seed(seed)
         torch.manual_seed(seed)
-        t0 = time.perf_counter()
+        # SDV 2.2.0 fixes its internal RNG after fit(); _set_random_state(seed) ensures
+        # genuinely independent draws across seeds and exact replay on the same seed (P0.3).
+        self.model._set_random_state(seed)
         out = self.model.sample(n)["table"]
+        rows = out.to_dict(orient="records")
         elapsed = time.perf_counter() - t0
-        return out.to_dict(orient="records"), elapsed
+        return rows, elapsed
 
     def artifact_bytes(self) -> int:
         import pickle

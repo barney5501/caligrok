@@ -1,0 +1,4 @@
+control,n_train_ref,n_holdout_ref,median_dcr_train,median_dcr_ref,ratio,equal_size_ratio,zero_distance_train_rate
+Bootstrap (positive: exact copies),4200,1800,0.0,0.458,0.0,0.5629,1.0
+Independent ground-truth draw (negative),4200,1800,0.3724,0.4538,0.8207,0.975,0.0
+Caligo (balanced),4200,1800,0.3781,0.4536,0.8335,1.002,0.0

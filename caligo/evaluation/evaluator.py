@@ -242,6 +242,7 @@ def evaluate_model_and_data(
         jsd_scores: dict[str, float] = {}
         corr_errors: dict[str, float] = {}
         cond_errors: dict[str, float] = {}
+        cond_unscored: dict[str, Any] = {}
         coverage_scores: dict[str, float] = {}
         exact_rates: dict[str, Any] = {}
         dcr_results: dict[str, Any] = {}
@@ -293,44 +294,87 @@ def evaluate_model_and_data(
                         sc_set = set(svals)
                         coverage_scores[f"{ent_name}.{col}:cats"] = len(kept_cats & sc_set) / len(kept_cats)
 
-            # Correlation Matrix Error (Pearson)
+            # Correlation Matrix Error (Pearson, pairwise complete-case — never mapping missing values to 0)
             if len(cont_cols) >= 2:
-                rmat = np.array([[float(r.get(c, 0.0) or 0.0) for c in cont_cols] for r in real_rows], dtype=float)
-                smat = np.array([[float(s.get(c, 0.0) or 0.0) for c in cont_cols] for s in syn_rows], dtype=float)
-                if len(rmat) >= 5 and len(smat) >= 5:
-                    rcorr = np.nan_to_num(np.corrcoef(rmat, rowvar=False), nan=0.0)
-                    scorr = np.nan_to_num(np.corrcoef(smat, rowvar=False), nan=0.0)
+                def _pairwise_corr(rows: list[dict[str, Any]], cols: list[str]) -> np.ndarray:
+                    k = len(cols)
+                    mat = np.array([
+                        [float(r[c]) if isinstance(r.get(c), (int, float)) and not isinstance(r.get(c), bool) else np.nan for c in cols]
+                        for r in rows
+                    ], dtype=float)
+                    out = np.eye(k, dtype=float)
+                    for i in range(k):
+                        for j in range(i + 1, k):
+                            mask = ~np.isnan(mat[:, i]) & ~np.isnan(mat[:, j])
+                            if int(np.sum(mask)) >= 5 and np.std(mat[mask, i]) > 1e-12 and np.std(mat[mask, j]) > 1e-12:
+                                val = float(np.corrcoef(mat[mask, i], mat[mask, j])[0, 1])
+                            else:
+                                val = 0.0
+                            out[i, j] = out[j, i] = val
+                    return out
+
+                if len(real_rows) >= 5 and len(syn_rows) >= 5:
+                    rcorr = _pairwise_corr(real_rows, cont_cols)
+                    scorr = _pairwise_corr(syn_rows, cont_cols)
                     iu = np.triu_indices(len(cont_cols), k=1)
                     if len(iu[0]) > 0:
                         corr_errors[ent_name] = float(np.mean(np.abs(rcorr[iu] - scorr[iu])))
 
-            # Conditional Distribution Error (for CPT & ConditionalDistribution dependencies)
+            # Conditional Distribution Error (eligible groups fixed from reference; flag missing synthetic support)
             for dep in ent.dependencies:
                 if isinstance(dep, CPTDependency):
                     pcol = dep.parents[0]
                     tcol = dep.target
                     cats = sorted({r.get(pcol) for r in real_rows if r.get(pcol) is not None}, key=str)
                     errs = []
+                    unscored: list[str] = []
+                    ref_total = sum(1 for r in real_rows if r.get(pcol) is not None and r.get(tcol) is not None)
+                    skipped_rows = 0
                     for cat in cats:
                         rt = [r.get(tcol) for r in real_rows if r.get(pcol) == cat and r.get(tcol) is not None]
+                        if len(rt) < 5:
+                            continue
                         st = [s.get(tcol) for s in syn_rows if s.get(pcol) == cat and s.get(tcol) is not None]
-                        if len(rt) >= 5 and len(st) >= 5:
-                            tvd_c, _ = _tvd_and_jsd(rt, st)
-                            errs.append(tvd_c)
+                        if len(st) < 5:
+                            unscored.append(f"{cat}(n_ref={len(rt)},n_syn={len(st)})")
+                            skipped_rows += len(rt)
+                            continue
+                        tvd_c, _ = _tvd_and_jsd(rt, st)
+                        errs.append(tvd_c)
+                    key = f"{ent_name}:{pcol}->{tcol}"
                     if errs:
-                        cond_errors[f"{ent_name}:{pcol}->{tcol}"] = float(np.mean(errs))
+                        cond_errors[key] = float(np.mean(errs))
+                    if unscored:
+                        cond_unscored[key] = {
+                            "unscored_groups": unscored,
+                            "skipped_ref_mass": round(skipped_rows / max(ref_total, 1), 4),
+                        }
                 elif isinstance(dep, ConditionalDistributionDependency):
                     pcol = dep.parent
                     tcol = dep.target
                     cats = sorted({r.get(pcol) for r in real_rows if r.get(pcol) is not None}, key=str)
                     errs = []
+                    unscored = []
+                    ref_total = sum(1 for r in real_rows if r.get(pcol) is not None and isinstance(r.get(tcol), (int, float)))
+                    skipped_rows = 0
                     for cat in cats:
                         rt = [float(r[tcol]) for r in real_rows if r.get(pcol) == cat and isinstance(r.get(tcol), (int, float))]
+                        if len(rt) < 5:
+                            continue
                         st = [float(s[tcol]) for s in syn_rows if s.get(pcol) == cat and isinstance(s.get(tcol), (int, float))]
-                        if len(rt) >= 5 and len(st) >= 5:
-                            errs.append(float(stats.ks_2samp(rt, st).statistic))
+                        if len(st) < 5:
+                            unscored.append(f"{cat}(n_ref={len(rt)},n_syn={len(st)})")
+                            skipped_rows += len(rt)
+                            continue
+                        errs.append(float(stats.ks_2samp(rt, st).statistic))
+                    key = f"{ent_name}:{pcol}->{tcol}"
                     if errs:
-                        cond_errors[f"{ent_name}:{pcol}->{tcol}"] = float(np.mean(errs))
+                        cond_errors[key] = float(np.mean(errs))
+                    if unscored:
+                        cond_unscored[key] = {
+                            "unscored_groups": unscored,
+                            "skipped_ref_mass": round(skipped_rows / max(ref_total, 1), 4),
+                        }
 
             # Privacy checks
             exact_rates[ent_name] = compute_exact_match_rate(real_rows, syn_rows, exclude_keys=pii_cols)
@@ -401,20 +445,26 @@ def evaluate_model_and_data(
         )
 
         cond_avg = float(np.mean(list(cond_errors.values()))) if cond_errors else None
+        cond_has_missing_support = bool(cond_unscored)
+        cond_status = (
+            "FAIL"
+            if cond_has_missing_support
+            else (("PASS" if cond_avg <= 0.15 else "FAIL") if cond_avg is not None else "NOT_TESTED")
+        )
         cards.append(
             _card(
                 metric="Conditional Distribution Error",
                 category="statistical",
                 value=cond_avg,
-                threshold="<= 0.15",
-                status=("PASS" if cond_avg <= 0.15 else "FAIL") if cond_avg is not None else "NOT_TESTED",
+                threshold="<= 0.15 (all eligible ref groups supported)",
+                status=cond_status,
                 formula="Mean KS (continuous) or TVD (discrete) across conditioned parent categories",
                 interpretation=(
                     f"Mean conditional distribution error is {cond_avg:.3f}."
                     if cond_avg is not None else "No CPT or ConditionalDistribution dependencies present."
                 ),
                 limitations="Requires sufficient samples per conditioning category.",
-                details={"per_dependency": {k: round(v, 4) for k, v in cond_errors.items()}},
+                details={"per_dependency": {k: round(v, 4) for k, v in cond_errors.items()}, "insufficient_support": cond_unscored},
             )
         )
 

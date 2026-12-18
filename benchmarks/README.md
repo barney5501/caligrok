@@ -1,17 +1,17 @@
 # Caligo Benchmarks
 
 Academic benchmark notebooks for the Caligo synthetic-data engine, following the evaluation
-section of the detailed specification (*מסמך איפיון 10.12*): statistical fidelity, privacy,
-correctness/performance, the privacy–utility trade-off, and comparison with existing models.
+section of the detailed specification (*מסמך איפיון 10.12*) and revised after peer review.
 
 ## Contents
 
 | File | Purpose |
 |---|---|
-| `01_caligo_fidelity_privacy_benchmarks.ipynb` | Fidelity of marginals and of the three relationship types (Gaussian Copula, CPT affinity, conditional distributions), dependency ablation, privacy–utility trade-off across `fidelity` / `balanced` / `privacy`, determinism and stateless record-by-ID generation, scalability (1k → 100k rows), artifact size vs. raw data, and the small lookup-table effect. |
-| `02_baseline_comparison.ipynb` | Controlled comparison on two datasets (Workforce, Credit) against Independent Sampling, row bootstrap, SDV GaussianCopula, SDV CTGAN and SDV TVAE, using the same splits, metrics and seeds. |
-| `bench_utils.py` | Shared deterministic dataset generators, metric implementations (PDF definitions and thresholds) and plotting style. |
-| `build_notebooks.py` | Regenerates the unexecuted notebooks from readable Python cell definitions. |
+| `01_caligo_fidelity_privacy_benchmarks.ipynb` | Core statistical fidelity, paired 5-split dependency ablation (with per-group counts), full-reference + equal-size DCR calibration, privacy–utility trade-off (`fidelity` / `balanced` / `privacy`), separate output-attack vs. TOML-artifact disclosure audits, cross-process random-order 2,000-ID determinism, scalability & peak memory (1k → 100k rows), and the 6-row lookup-table effect. |
+| `02_baseline_comparison.ipynb` | Controlled 3-split paired comparison across **four** datasets (Workforce, Credit, frozen public UCI **Adult** and **Covtype**) against Independent Sampling, row bootstrap, SDV GaussianCopula, SDV CTGAN (300 epochs, CPU), and SDV TVAE (300 epochs, CPU), including P0.3 hash verification, P0.2 missing-support flags, and P1.3 business-rule utility. |
+| `bench_utils.py` | Shared dataset generators/loaders, PDF metric implementations, pairwise missing-value correlations, reference-fixed conditional errors, full + equal-size DCR, and Anonymeter-style attack evaluators. |
+| `data/` | Frozen 5,000-row public UCI `adult_5000.csv` and `covtype_5000.csv` with `MANIFEST.json` (SHA-256 checksums and exact preprocessing rules). |
+| `build_notebooks.py` | Regenerates both notebooks from readable Python cell definitions. |
 | `requirements-benchmarks.txt` | Optional dependencies for running the notebooks. |
 | `results/` | CSV tables written by the executed notebooks. |
 
@@ -19,47 +19,20 @@ correctness/performance, the privacy–utility trade-off, and comparison with ex
 
 ```bash
 cd /workspace/Caligo
-uv pip install --python .venv/bin/python -r benchmarks/requirements-benchmarks.txt   # or: pip install -r ...
+uv pip install --python .venv/bin/python -r benchmarks/requirements-benchmarks.txt
 cd benchmarks
 ../.venv/bin/jupyter nbconvert --to notebook --execute --inplace 01_caligo_fidelity_privacy_benchmarks.ipynb
 ../.venv/bin/jupyter nbconvert --to notebook --execute --inplace 02_baseline_comparison.ipynb
 ```
 
-Everything runs **offline**: reference datasets are generated inside the notebooks from known
-ground-truth processes with fixed seeds. `sdv` is optional; without it, notebook 02 still compares
-Caligo with Independent Sampling and bootstrap. On this CPU machine notebook 01 takes about
-30 s and notebook 02 about 5–8 min (CTGAN/TVAE, 300 default epochs, 3 seeds, 2 datasets).
+Everything runs **100% offline** (public datasets are frozen in `benchmarks/data/` with SHA-256 verification).
 
-## Protocol
+## Headline findings (revised after peer review)
 
-* 70 % training / 30 % unseen holdout split. Models are learned on the training set only.
-* Fidelity is measured against the **holdout** set; privacy checks compare synthetic records with the
-  **training** records and use the holdout as the control group (DCR ratio, singling-out).
-* Identifier / PII columns are excluded from the comparison metrics for all methods.
-* Notebook 01 averages over 5 generation seeds; notebook 02 over 3 seeds per method.
-
-## Key findings (from the executed notebooks)
-
-* **Fidelity (balanced profile, Workforce, holdout):** KS ≈ 0.053, TVD ≈ 0.025, correlation error ≈ 0.029,
-  conditional error ≈ 0.061, coverage ≈ 0.971 — all within the PDF thresholds.
-* **Dependencies matter:** removing dependencies raises correlation error from ≈ 0.04 to ≈ 0.16 and
-  conditional error from ≈ 0.06 to ≈ 0.33.
-* **Privacy–utility trade-off:** exact match rate is 0 for all profiles. Outlier/configuration leakage
-  drops from ≈ 0.31 (`fidelity`) to 0 (`balanced`, `privacy`); the `privacy` profile pays with lower
-  coverage (≈ 0.65) and KS slightly above 0.10 because of aggressive tail clipping and rare-category suppression.
-  `balanced` is the best compromise.
-* **Determinism:** repeated runs, reload from `.caligo.toml`, and stateless record-by-ID generation are identical.
-* **Scalability:** fit ≈ 0.09 s (1k rows) → ≈ 2.8 s (100k rows); throughput ≈ 4,500 rows/s; the TOML
-  artifact stays ≈ 13.6 KiB, about 850× smaller than the 100k-row CSV.
-* **Baselines:** Caligo is the only non-memorizing method that meets all fidelity thresholds on both datasets.
-  SDV GaussianCopula matches marginal fidelity and correlations but misses conditional structure
-  (conditional error ≈ 0.33 vs ≈ 0.065 on Workforce). CTGAN and TVAE (default settings, CPU) exceed several
-  thresholds. All SDV baselines reproduce some extreme values / rare combinations (leakage 0.20–0.67).
-  Caligo fits in ≈ 0.2–0.3 s versus ≈ 0.6–0.7 s (SDV GaussianCopula), ≈ 14–17 s (TVAE) and ≈ 44–55 s (CTGAN),
-  and its artifact (≈ 12–14 KiB) is ≈ 10× smaller than SDV GaussianCopula's.
-* **Where Caligo is weaker:** generation throughput (≈ 4.7k–5.4k rows/s) is below SDV's vectorized samplers
-  (≈ 32k–45k rows/s), so the PDF target "not slower than SDV Gaussian Copula" is not met for generation.
-  On the Credit dataset Caligo (balanced) shows residual rare-combination leakage (≈ 0.12) and a borderline
-  singling-out estimate (≈ 0.056).
-* **Small lookup tables:** the 6-row `departments` demo table is resampled from its marginal, producing
-  duplicate/missing labels and failing distributional cards, while relational integrity still passes.
+* **Dependency ablation (Workforce, 5 paired splits):** removing dependencies raises correlation error and conditional error sharply while marginal KS/TVD stay nearly unchanged.
+* **DCR calibration (P0.1):** with full-reference `cdist`, Bootstrap yields exact `DCR = 0.0`. On 70/30 splits, reference-size asymmetry depresses full-reference DCR to ≈ 0.80–0.85 even for independent ground-truth draws; equal-size calibration ($n = n_{\text{holdout}}$) centers non-memorizing models at ≈ 1.00 and exposes TVAE memorization on Adult (`equal_size_ratio = 0.597`, `exact_match = 0.066`).
+* **Public datasets (P0.4) — nuanced picture:**
+  * On **Covtype**, Caligo achieves KS 0.043, TVD 0.039, correlation error 0.073, conditional error 0.146 (vs. SDV GaussianCopula 0.445), and 0.0 outlier leakage (vs. SDV 0.46–0.61), while suppressing rare `cover_type` classes (< 2%).
+  * On **Adult**, zero-inflated `capital_gain` hurts both Caligo (KS 0.294) and SDV GaussianCopula (KS 0.296); CTGAN (KS 0.176, conditional error 0.099) and TVAE (KS 0.191) handle the point-mass continuous column better at 300 CPU epochs, though CTGAN takes ~49 s to fit and leaks 0.356 outliers.
+* **Business rules (P1.3):** without explicit constraints in Learn mode, Caligo matches Workforce `experience <= age - 18` at 99.8% but Credit's conjunctive approval rule at only 70.3% (TVAE 85.4%, SDV GaussianCopula 64.4%), underscoring the need for declarative constraints when deterministic rules matter.
+* **Operational trade-off:** Caligo fits in 0.17–0.27 s (vs. 0.60–0.84 s SDV GaussianCopula, 13–17 s TVAE, 43–54 s CTGAN) with 12–25 KiB TOML parameter files, but its per-record Python generator (~4.4k–5.5k rows/s) is slower than SDV's vectorized samplers (~20k–40k rows/s).

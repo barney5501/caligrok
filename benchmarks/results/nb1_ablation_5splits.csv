@@ -1,0 +1,11 @@
+split,method,ks,tvd,corr_error,cond_error,cond_insufficient_support,cond_skipped_mass,coverage,exact_match,dcr_ratio,dcr_equal_size_ratio,dcr_median_train,dcr_median_ref,dcr_zero_dist_rate,outlier_leakage,singling_out,singling_out_n,singling_out_p_train,singling_out_p_holdout
+0,Caligo (with dependencies),0.0497,0.0274,0.0263,0.061,False,0.0,0.9706,0.0,0.8234,0.9983,0.3699,0.4492,0.0,0.0,0.0,3,0.0,0.0
+0,Independent marginals,0.0577,0.0293,0.144,0.3251,False,0.0,0.9706,0.0,0.852,1.0113,0.4544,0.5333,0.0,0.0,0.0,2,0.0,0.0
+1,Caligo (with dependencies),0.0491,0.024,0.0312,0.0582,False,0.0,0.9706,0.0,0.8271,0.9886,0.3745,0.4528,0.0,0.0,0.0,4,0.0,0.5
+1,Independent marginals,0.0551,0.0283,0.148,0.3412,False,0.0,0.9706,0.0,0.8371,1.0206,0.4506,0.5383,0.0,0.0,0.0,2,0.0,0.0
+2,Caligo (with dependencies),0.0518,0.031,0.0344,0.0636,False,0.0,0.8571,0.0,0.8284,1.0053,0.3709,0.4478,0.0,0.1,0.0,2,0.0,0.5
+2,Independent marginals,0.0557,0.037,0.1471,0.3131,False,0.0,0.8571,0.0,0.8274,0.979,0.4498,0.5436,0.0,0.1,0.0,0,0.0,0.0
+3,Caligo (with dependencies),0.0498,0.0294,0.0251,0.0604,False,0.0,0.9706,0.0,0.8285,1.0044,0.3753,0.4529,0.0,0.0,0.0,5,0.0,0.2
+3,Independent marginals,0.0548,0.0277,0.1454,0.3193,False,0.0,0.9706,0.0,0.8382,0.9785,0.4655,0.5554,0.0,0.0,0.0,3,0.0,0.0
+4,Caligo (with dependencies),0.049,0.0288,0.0353,0.0588,False,0.0,0.9706,0.0,0.8308,0.9898,0.3769,0.4537,0.0,0.0,0.0,3,0.0,0.0
+4,Independent marginals,0.0523,0.0212,0.1634,0.3191,False,0.0,0.9706,0.0,0.8206,0.9842,0.445,0.5423,0.0,0.0,0.0,0,0.0,0.0
