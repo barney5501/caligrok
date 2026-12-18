@@ -34,7 +34,9 @@ SETUP_IMPORTS = r'''
 import sys, time, warnings, platform, subprocess, tracemalloc
 from pathlib import Path
 
-warnings.filterwarnings("ignore")
+warnings.filterwarnings("ignore", category=UserWarning, module="sdv")
+warnings.filterwarnings("ignore", category=FutureWarning, module="sdv")
+warnings.filterwarnings("ignore", category=UserWarning, module="matplotlib")
 HERE = Path.cwd() if (Path.cwd() / "bench_utils.py").exists() else Path.cwd() / "benchmarks"
 sys.path.insert(0, str(HERE))
 
@@ -240,47 +242,60 @@ rules (≥ 2% categories, [2nd, 98th] percentile range) are held constant across
 '''),
 code(r'''
 SEEDS = [11, 22, 33, 44, 55]
-prof_rows, toml_audits, attack_rows = [], [], []
+prof_rows, toml_audits, attack_rows, outlier_detail_rows = [], [], [], []
 for prof in bu.PROFILES:
     mp, _ = bu.fit_caligo(train, profile=prof, model_id=f"workforce_{prof}")
     toml_audits.append({"profile": prof, **bu.check_toml_disclosure(mp, train)})
     per_seed = []
     for sd in SEEDS:
         sp, _ = bu.sample_caligo(mp, n=len(holdout), seed=sd)
-        per_seed.append(bu.evaluate_tables(train, holdout, sp, RELATIONS))
-        if sd == SEEDS[0]:
-            atk = bu.evaluate_privacy_attacks(train, holdout, sp, CAT)
-            attack_rows.append({
-                "source": f"Caligo ({prof})",
-                "so_attacks": atk["singling_out"]["n_attacks"],
-                "so_train_hits": atk["singling_out"]["train_hits"],
-                "so_hold_hits": atk["singling_out"]["holdout_hits"],
-                "so_p_train": atk["singling_out"]["p_train"],
-                "so_p_hold": atk["singling_out"]["p_holdout"],
-                "so_excess_risk": atk["singling_out"]["risk"],
-                "inf_p_train": atk["attribute_inference"]["p_train"],
-                "inf_p_hold": atk["attribute_inference"]["p_holdout"],
-                "inf_excess_risk": atk["attribute_inference"]["risk"],
-            })
-    mean = pd.DataFrame(per_seed).mean(numeric_only=True).to_dict()
-    std = pd.DataFrame(per_seed).std(numeric_only=True).to_dict()
-    prof_rows.append({"profile": prof, **mean, **{f"{k}_std": v for k, v in std.items()}})
+        ev = bu.evaluate_tables(train, holdout, sp, RELATIONS)
+        per_seed.append(ev)
+        atk = bu.evaluate_privacy_attacks(train, holdout, sp, CAT)
+        lo_w, hi_w = atk["singling_out"]["p_train_ci95"]
+        attack_rows.append({
+            "source": f"Caligo ({prof})",
+            "seed": sd,
+            "so_attacks": atk["singling_out"]["n_attacks"],
+            "so_train_hits": atk["singling_out"]["train_hits"],
+            "so_hold_hits": atk["singling_out"]["holdout_hits"],
+            "so_p_train": atk["singling_out"]["p_train"],
+            "so_p_train_wilson_lo": lo_w,
+            "so_p_train_wilson_hi": hi_w,
+            "so_p_hold": atk["singling_out"]["p_holdout"],
+            "so_excess_risk": atk["singling_out"]["risk"],
+            "so_insufficient_evidence": atk["singling_out"]["n_attacks"] == 0,
+        })
+        lk = bu.compute_outlier_leakage(train, sp, CONT, CAT)
+        outlier_detail_rows.append({"notebook": "NB1", "split": 0, "profile": prof, "seed": sd, **lk})
+    df_ps = pd.DataFrame(per_seed)
+    mean = df_ps.mean(numeric_only=True).to_dict()
+    std = df_ps.std(numeric_only=True).to_dict()
+    valid_so = int(df_ps["singling_out"].notna().sum())
+    prof_rows.append({
+        "profile": prof,
+        "valid_singling_out_draws": valid_so,
+        **mean,
+        **{f"{k}_std": v for k, v in std.items()},
+    })
 
-# Add positive & negative attack controls
 for cname, cdata in [("Bootstrap (positive control)", boot_syn), ("Independent GT draw (negative control)", indep_gt)]:
     atk = bu.evaluate_privacy_attacks(train, holdout, cdata, CAT)
+    lo_w, hi_w = atk["singling_out"]["p_train_ci95"]
     attack_rows.append({
         "source": cname,
+        "seed": 11,
         "so_attacks": atk["singling_out"]["n_attacks"],
         "so_train_hits": atk["singling_out"]["train_hits"],
         "so_hold_hits": atk["singling_out"]["holdout_hits"],
         "so_p_train": atk["singling_out"]["p_train"],
+        "so_p_train_wilson_lo": lo_w,
+        "so_p_train_wilson_hi": hi_w,
         "so_p_hold": atk["singling_out"]["p_holdout"],
         "so_excess_risk": atk["singling_out"]["risk"],
-        "inf_p_train": atk["attribute_inference"]["p_train"],
-        "inf_p_hold": atk["attribute_inference"]["p_holdout"],
-        "inf_excess_risk": atk["attribute_inference"]["risk"],
+        "so_insufficient_evidence": atk["singling_out"]["n_attacks"] == 0,
     })
+pd.DataFrame(outlier_detail_rows).to_csv(RESULTS / "nb1_outlier_leakage_detail.csv", index=False)
 
 prof_df = pd.DataFrame(prof_rows)
 display(Markdown("**Privacy profiles (mean over 5 seeds):**"))
@@ -381,34 +396,44 @@ assert det["result"].all()
 '''),
 md("## 6. Scalability, peak memory, and raw-CSV vs. parameter-artifact ratio (P2)"),
 code(r'''
+import gc, psutil
+proc = psutil.Process()
+
 sizes = [1_000, 5_000, 10_000, 50_000, 100_000]
 scale_rows = []
 for n in sizes:
     data_n = bu.make_workforce_dataset(n, seed=bu.MASTER_SEED + n)
-    # Measure clean wall-clock timings WITHOUT tracemalloc overhead
     m_n, t_fit = bu.fit_caligo(data_n, "balanced", model_id=f"scale_{n}")
     _, t_gen = bu.sample_caligo(m_n, n, seed=1)
 
-    # Measure peak Python heap separately on a quick pass (up to 10k rows for speed)
-    n_mem = min(n, 10_000)
+    # Full-size memory measurements at exact row count n (P2-A: no 10k cap!)
+    gc.collect()
     tracemalloc.start()
-    m_mem, _ = bu.fit_caligo(data_n[:n_mem], "balanced", model_id=f"mem_{n}")
-    _, peak_fit = tracemalloc.get_traced_memory()
+    m_mem, _ = bu.fit_caligo(data_n, "balanced", model_id=f"mem_{n}")
+    _, peak_fit_py = tracemalloc.get_traced_memory()
     tracemalloc.stop()
+    rss_after_fit = proc.memory_info().rss
+
+    gc.collect()
     tracemalloc.start()
-    _ = bu.sample_caligo(m_mem, n_mem, seed=1)
-    _, peak_gen = tracemalloc.get_traced_memory()
+    _syn_mem = bu.sample_caligo(m_mem, n, seed=1)
+    _, peak_gen_py = tracemalloc.get_traced_memory()
     tracemalloc.stop()
+    rss_after_gen = proc.memory_info().rss
+    del _syn_mem
 
     art_kib = bu.artifact_bytes(m_n) / 1024
     csv_kib = bu.csv_bytes(data_n) / 1024
     scale_rows.append({
         "rows": n,
+        "memory_probe_rows": n,
         "fit_time_s": t_fit,
         "gen_time_s": t_gen,
         "throughput_rows_per_s": n / t_gen,
-        "peak_fit_mib": peak_fit / (1024 * 1024),
-        "peak_gen_mib": peak_gen / (1024 * 1024),
+        "peak_fit_py_tracemalloc_mib": peak_fit_py / (1024 * 1024),
+        "peak_gen_py_tracemalloc_mib": peak_gen_py / (1024 * 1024),
+        "rss_after_fit_mib": rss_after_fit / (1024 * 1024),
+        "rss_after_gen_mib": rss_after_gen / (1024 * 1024),
         "toml_artifact_kib": art_kib,
         "raw_csv_kib": csv_kib,
         "raw_csv_over_toml_ratio": csv_kib / art_kib,
@@ -537,7 +562,10 @@ DATASETS = {
             ("department", "role", "cat"),
             ("department", "work_mode", "cat"),
             ("seniority", "salary", "cont"),
-            ("role", "salary", "cont"),  # undeclared/secondary cross-relationship
+            ("work_mode", "role", "cat"),  # predeclared indirect dependence via department (P1-A)
+        ],
+        "negative_controls": [
+            ("role", "salary", "cont"),  # independent in ground-truth generator (P1-A negative control)
         ],
     },
     "Credit": {
@@ -578,12 +606,16 @@ METHODS = ["Independent Sampling", "Bootstrap (rows)", "Caligo"] + (
 '''),
 md("## 3. Running the paired 3-split benchmark across all four datasets"),
 code(r'''
-def run_one(method, ds_name, train, holdout, relations, fit_seed, draw_seed):
+def run_one(method, ds_name, train, holdout, relations, fit_seed, draw_seed, shared_caligo=None):
     n_syn = len(holdout)
-    if method in ("Caligo", "Independent Sampling"):
-        model, fit_s = bu.fit_caligo(train, "balanced", model_id=f"cmp_{ds_name.lower()}")
-        if method == "Independent Sampling":
-            model = bu.independent_model(model)
+    if method == "Caligo":
+        model, fit_s = shared_caligo
+        syn, gen_s = bu.sample_caligo(model, n_syn, draw_seed)
+        size = bu.artifact_bytes(model)
+        artifact_kind = "TOML params"
+    elif method == "Independent Sampling":
+        base_model, fit_s = shared_caligo
+        model = bu.independent_model(base_model)
         syn, gen_s = bu.sample_caligo(model, n_syn, draw_seed)
         size = bu.artifact_bytes(model)
         artifact_kind = "TOML params"
@@ -613,24 +645,66 @@ def run_one(method, ds_name, train, holdout, relations, fit_seed, draw_seed):
         **rules,
     }, syn
 
-records, samples, per_rel_rows = [], {}, []
+records, samples, per_rel_rows, per_grp_rows, neg_ctrl_rows, thresh_sens_rows, outlier_rows = [], {}, [], [], [], [], []
+caligo_cache = {}
 for ds_name, ds in DATASETS.items():
+    for sp_idx, (sp_seed, tr_k, ho_k) in enumerate(ds["splits"]):
+        caligo_cache[(ds_name, sp_idx)] = bu.fit_caligo(tr_k, "balanced", model_id=f"cmp_{ds_name.lower()}_s{sp_idx}")
+
+for ds_name, ds in DATASETS.items():
+    cont_d, cat_d = bu.infer_columns(ds["rows"])
     for method in METHODS:
         for sp_idx, (sp_seed, tr_k, ho_k) in enumerate(ds["splits"]):
             fit_seed = sp_seed + 11
             draw_seed = sp_seed + 101 + sp_idx
-            res, syn = run_one(method, ds_name, tr_k, ho_k, ds["relations"], fit_seed, draw_seed)
+            res, syn = run_one(method, ds_name, tr_k, ho_k, ds["relations"], fit_seed, draw_seed, shared_caligo=caligo_cache[(ds_name, sp_idx)])
             records.append({"dataset": ds_name, "method": method, "split": sp_idx, **res})
             if sp_idx == 0:
                 samples[(ds_name, method)] = syn
-                det = bu.conditional_errors_detailed(ho_k, syn, ds["relations"])
-                for rname, info in det.items():
-                    per_rel_rows.append({
-                        "dataset": ds_name, "method": method, "relation": rname,
-                        "mean_error": info["mean_error"],
-                        "scored_groups": f"{info['n_scored_groups']}/{info['n_eligible_groups']}",
-                        "skipped_ref_mass": info["skipped_ref_mass"],
-                        "insufficient_support": info["insufficient_support"],
+
+            lk = bu.compute_outlier_leakage(tr_k, syn, cont_d, cat_d)
+            outlier_rows.append({"dataset": ds_name, "method": method, "split": sp_idx, **lk})
+
+            det = bu.conditional_errors_detailed(ho_k, syn, ds["relations"], min_group_rows=5)
+            for rname, info in det.items():
+                per_rel_rows.append({
+                    "dataset": ds_name, "method": method, "split": sp_idx, "relation": rname,
+                    "mean_error": info["mean_error"],
+                    "sensitivity_bound_lo": info["bound_lo"],
+                    "sensitivity_bound_hi": info["bound_hi"],
+                    "scored_groups": f"{info['n_scored_groups']}/{info['n_eligible_groups']}",
+                    "n_eligible": info["n_eligible_groups"],
+                    "n_missing": info["n_missing_groups"],
+                    "skipped_ref_mass": info["skipped_ref_mass"],
+                    "insufficient_support": info["insufficient_support"],
+                })
+                for gname, ginfo in info["per_group"].items():
+                    per_grp_rows.append({
+                        "dataset": ds_name, "method": method, "split": sp_idx, "relation": rname,
+                        "group": gname, "n_ref": ginfo["n_ref"], "n_syn": ginfo["n_syn"],
+                        "ref_weight": ginfo["n_ref"] / max(info["ref_total"], 1),
+                        "error": ginfo["error"], "status": ginfo["status"],
+                    })
+
+            for min_n in (5, 10, 15):
+                d_alt = bu.conditional_errors_detailed(ho_k, syn, ds["relations"], min_group_rows=min_n)
+                vals = [v["mean_error"] for v in d_alt.values() if not np.isnan(v["mean_error"])]
+                los = [v["bound_lo"] for v in d_alt.values() if not np.isnan(v["bound_lo"])]
+                his = [v["bound_hi"] for v in d_alt.values() if not np.isnan(v["bound_hi"])]
+                thresh_sens_rows.append({
+                    "dataset": ds_name, "method": method, "split": sp_idx, "min_group_rows": min_n,
+                    "cond_error_scored": float(np.mean(vals)) if vals else np.nan,
+                    "sensitivity_bound_lo": float(np.mean(los)) if los else np.nan,
+                    "sensitivity_bound_hi": float(np.mean(his)) if his else np.nan,
+                    "any_missing_group": any(v["insufficient_support"] for v in d_alt.values()),
+                })
+
+            for nc in ds.get("negative_controls", []):
+                d_nc = bu.conditional_errors_detailed(ho_k, syn, [nc], min_group_rows=5)
+                for rname, info in d_nc.items():
+                    neg_ctrl_rows.append({
+                        "dataset": ds_name, "method": method, "split": sp_idx, "relation": rname,
+                        "mean_error": info["mean_error"], "insufficient_support": info["insufficient_support"],
                     })
         print(f"done: {ds_name:10s} {method}")
 
@@ -638,18 +712,26 @@ runs = pd.DataFrame(records)
 runs.round(4).to_csv(RESULTS / "nb2_baseline_runs.csv", index=False)
 per_rel_df = pd.DataFrame(per_rel_rows)
 per_rel_df.round(4).to_csv(RESULTS / "nb2_per_relation_cond.csv", index=False)
+per_grp_df = pd.DataFrame(per_grp_rows)
+per_grp_df.round(4).to_csv(RESULTS / "nb2_per_group_diagnostics.csv", index=False)
+thresh_sens_df = pd.DataFrame(thresh_sens_rows)
+thresh_sens_df.round(4).to_csv(RESULTS / "nb2_cond_threshold_sensitivity.csv", index=False)
+neg_ctrl_df = pd.DataFrame(neg_ctrl_rows)
+neg_ctrl_df.round(4).to_csv(RESULTS / "nb2_negative_control_relations.csv", index=False)
+pd.DataFrame(outlier_rows).to_csv(RESULTS / "nb2_outlier_leakage_detail.csv", index=False)
 print("Total runs completed:", len(runs))
 '''),
 md("## 4. Results across all four datasets (mean ± SD over 3 paired splits)"),
 code(r'''
 METRIC_COLS = [
-    "ks", "tvd", "corr_error", "cond_error", "coverage",
+    "ks", "tvd", "corr_error", "cond_error", "cond_bound_lo", "cond_bound_hi", "coverage",
     "exact_match", "dcr_ratio", "dcr_equal_size_ratio",
     "outlier_leakage", "singling_out", "fit_time_s", "throughput_rows_per_s", "artifact_kib",
 ]
 mean_tbl = runs.groupby(["dataset", "method"], observed=True)[METRIC_COLS].mean().reset_index()
 insuff_tbl = runs.groupby(["dataset", "method"], observed=True)["cond_insufficient_support"].any().reset_index()
-mean_tbl = mean_tbl.merge(insuff_tbl, on=["dataset", "method"])
+valid_so_tbl = runs.groupby(["dataset", "method"], observed=True)["singling_out"].count().rename("valid_singling_out_splits").reset_index()
+mean_tbl = mean_tbl.merge(insuff_tbl, on=["dataset", "method"]).merge(valid_so_tbl, on=["dataset", "method"])
 mean_tbl["method"] = pd.Categorical(mean_tbl["method"], METHODS, ordered=True)
 mean_tbl = mean_tbl.sort_values(["dataset", "method"]).reset_index(drop=True)
 mean_tbl.round(4).to_csv(RESULTS / "nb2_baseline_summary.csv", index=False)
@@ -754,6 +836,91 @@ display(Markdown("**Domain business-rule agreement (P1.3 — without explicit ha
 display(rule_df.round(4))
 rule_df.round(4).to_csv(RESULTS / "nb2_business_rules.csv", index=False)
 '''),
+
+md("## 5b. Round 2 Diagnostics: Sensitivity Bounds (P0-G), Negative Control (P1-A), Eilat & Adult Per-Column Evidence (P1-C), and Explicit Constraints (P1-D)"),
+code(r'''
+bounds_summary = runs.groupby(["dataset", "method"], observed=True)[["cond_error", "cond_bound_lo", "cond_bound_hi", "cond_skipped_mass"]].mean().reset_index()
+display(Markdown("**P0-G Conditional error [0, 1] sensitivity bounds (mean across 3 splits; NOT confidence intervals):**"))
+display(bounds_summary[bounds_summary["dataset"].isin(["Adult", "Covtype"])].round(4))
+
+boot_fail_rows = []
+for ds_name in ("Adult", "Covtype"):
+    sp_seed, tr0, ho0 = DATASETS[ds_name]["splits"][0]
+    fails = 0
+    for d in range(20):
+        bs = bu.bootstrap_rows(tr0, len(ho0), seed=sp_seed + 500 + d)
+        det_b = bu.conditional_errors_detailed(ho0, bs, DATASETS[ds_name]["relations"], min_group_rows=5)
+        if any(v["insufficient_support"] for v in det_b.values()):
+            fails += 1
+    lo_b, hi_b = bu._wilson_ci(fails, 20)
+    boot_fail_rows.append({"dataset": ds_name, "draws": 20, "support_failures": fails, "failure_rate": fails / 20, "wilson_95_lo": lo_b, "wilson_95_hi": hi_b})
+boot_fail_df = pd.DataFrame(boot_fail_rows)
+boot_fail_df.round(4).to_csv(RESULTS / "nb2_bootstrap_support_stochasticity.csv", index=False)
+display(Markdown("**P0-G Bootstrap stochastic support failure (20 draws, Split 0):**"))
+display(boot_fail_df.round(4))
+
+display(Markdown("**P1-A Workforce negative control (role -> salary, independent in population):**"))
+display(neg_ctrl_df.groupby("method")["mean_error"].agg(["mean", "std"]).round(4))
+
+eilat_rows = []
+from collections import Counter
+cont_wf, cat_wf = bu.infer_columns(DATASETS["Workforce"]["rows"])
+for sp_idx, (sp_seed, tr_k, ho_k) in enumerate(DATASETS["Workforce"]["splits"]):
+    m_k, _ = caligo_cache[("Workforce", sp_idx)]
+    syn_k, _ = bu.sample_caligo(m_k, len(ho_k), sp_seed + 101 + sp_idx)
+    cov_k = bu.coverage(ho_k, syn_k, cont_wf, cat_wf)
+    tr_c, ho_c, sy_c = Counter(r["city"] for r in tr_k), Counter(r["city"] for r in ho_k), Counter(r["city"] for r in syn_k)
+    eilat_rows.append({
+        "split": sp_idx, "eilat_train": tr_c["Eilat"], "eilat_train_freq": tr_c["Eilat"] / len(tr_k),
+        "eilat_holdout": ho_c["Eilat"], "eilat_syn": sy_c.get("Eilat", 0),
+        "other_syn": sy_c.get("__OTHER__", 0), "city_cat_coverage": cov_k["city:cats"],
+        "min_coverage_col": min(cov_k, key=cov_k.get), "min_coverage": min(cov_k.values()),
+    })
+eilat_df = pd.DataFrame(eilat_rows)
+eilat_df.round(4).to_csv(RESULTS / "nb2_eilat_city_counts.csv", index=False)
+display(Markdown("**P1-C Workforce Eilat train/holdout/synthetic counts verifying 2% suppression in Split 2:**"))
+display(eilat_df.round(4))
+
+adult_col_rows = []
+cont_ad, _ = bu.infer_columns(DATASETS["Adult"]["rows"])
+for sp_idx, (sp_seed, tr_k, ho_k) in enumerate(DATASETS["Adult"]["splits"]):
+    m_ad, _ = caligo_cache[("Adult", sp_idx)]
+    s_ad, _ = bu.sample_caligo(m_ad, len(ho_k), sp_seed + 101 + sp_idx)
+    ks_cal = bu.ks_per_column(ho_k, s_ad, cont_ad)
+    gc = bu.SDVBaseline("gaussian_copula", seed=sp_seed + 11)
+    gc.fit(tr_k)
+    s_gc, _ = gc.sample(len(ho_k), sp_seed + 101 + sp_idx)
+    ks_gc = bu.ks_per_column(ho_k, s_gc, cont_ad)
+    gc_dists = gc.model.get_learned_distributions()
+    for col in cont_ad:
+        d_info = gc_dists.get(col, {})
+        lp = d_info.get("learned_parameters", {})
+        adult_col_rows.append({
+            "split": sp_idx, "column": col,
+            "holdout_zero_freq": sum(1 for r in ho_k if float(r[col]) == 0.0) / len(ho_k),
+            "caligo_ks": ks_cal[col], "sdv_gc_ks": ks_gc[col],
+            "sdv_gc_dist": d_info.get("distribution"),
+            "sdv_gc_a": float(lp["a"]) if "a" in lp else np.nan,
+            "sdv_gc_b": float(lp["b"]) if "b" in lp else np.nan,
+            "sdv_gc_loc": float(lp["loc"]) if "loc" in lp else np.nan,
+        })
+adult_col_df = pd.DataFrame(adult_col_rows)
+adult_col_df.round(4).to_csv(RESULTS / "nb2_adult_per_column_ks.csv", index=False)
+display(Markdown("**P1-C Adult per-column KS, zero frequencies, and SDV GC Beta parameters (refuting family-switch hypothesis):**"))
+display(adult_col_df.round(4))
+
+# EntitySpec.constraints is a list of expression strings (validated by the schema).
+c_m, _ = caligo_cache[("Credit", 0)]
+c_m_con = c_m.model_copy(deep=True)
+c_m_con.entities["records"].constraints.append(
+    "(approved == 'yes') == (credit_score > 640 and debt_ratio < 0.45 and income > 25000)"
+)
+c_m_con.model_digest = c_m_con.compute_digest()
+syn_con, _ = bu.sample_caligo(c_m_con, len(DATASETS["Credit"]["splits"][0][2]), seed=bu.MASTER_SEED + 101)
+con_rate = bu.check_business_rules("Credit", syn_con)["credit_approval_rule"]
+print(f"P1-D Credit rule compliance — unconstrained Learn mode: {rule_df[(rule_df.dataset=='Credit') & (rule_df.method=='Caligo')]['agreement_mean'].iloc[0]:.4f} | with explicit hard constraint: {con_rate:.4f}")
+'''),
+
 md(r'''
 ## 6. Key takeaways and revised conclusions
 
@@ -777,5 +944,7 @@ md(r'''
 ]
 
 if __name__ == "__main__":
+    from build_nb3 import build_nb3
     write_notebook(HERE / "01_caligo_fidelity_privacy_benchmarks.ipynb", NB1)
     write_notebook(HERE / "02_baseline_comparison.ipynb", NB2)
+    write_notebook(HERE / "03_privacy_evaluation.ipynb", build_nb3())

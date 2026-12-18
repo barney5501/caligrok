@@ -1,0 +1,16 @@
+notebook,split,profile,seed,leakage_rate,extreme_hits,total_extremes,rare_combo_hits,rare_total
+NB1,0,fidelity,11,0.3333333333333333,3,9,0,0
+NB1,0,fidelity,22,0.3333333333333333,3,9,0,0
+NB1,0,fidelity,33,0.2222222222222222,2,9,0,0
+NB1,0,fidelity,44,0.1111111111111111,1,9,0,0
+NB1,0,fidelity,55,0.2222222222222222,2,9,0,0
+NB1,0,balanced,11,0.0,0,9,0,0
+NB1,0,balanced,22,0.0,0,9,0,0
+NB1,0,balanced,33,0.0,0,9,0,0
+NB1,0,balanced,44,0.0,0,9,0,0
+NB1,0,balanced,55,0.0,0,9,0,0
+NB1,0,privacy,11,0.0,0,9,0,0
+NB1,0,privacy,22,0.0,0,9,0,0
+NB1,0,privacy,33,0.0,0,9,0,0
+NB1,0,privacy,44,0.0,0,9,0,0
+NB1,0,privacy,55,0.0,0,9,0,0

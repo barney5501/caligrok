@@ -1,0 +1,4 @@
+profile,pii_name_in_toml,pii_email_in_toml,rare_city_in_toml,extreme_sal_verbatim_in_toml,sal_max_base,sal_max_planted,sal_max_delta,cpt_singleton_ops_dev_leaked,cpt_3row_fin_dev_leaked,rep_1000_extreme_sal_hits,rep_1000_rare_city_hits,rep_1000_fin_dev_hits,rep_10000_extreme_sal_hits,rep_10000_rare_city_hits,rep_10000_fin_dev_hits,rep_100000_extreme_sal_hits,rep_100000_rare_city_hits,rep_100000_fin_dev_hits
+fidelity,False,False,False,True,126390.85,9876543.21,9750152.36,False,False,0,0,0,0,0,0,0,0,0
+balanced,False,False,False,False,77212.7,77463.49,250.79,False,False,0,0,0,0,0,0,0,0,0
+privacy,False,False,False,False,63347.68,63372.1,24.42,False,False,0,0,0,0,0,0,0,0,0

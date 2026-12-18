@@ -1,0 +1,4 @@
+split,eilat_train,eilat_train_freq,eilat_holdout,eilat_syn,other_syn,city_cat_coverage,min_coverage_col,min_coverage
+0,90,0.0214,34,43,19,1.0,age:range,0.9706
+1,84,0.02,40,29,15,1.0,age:range,0.9706
+2,83,0.0198,41,0,47,0.8571,city:cats,0.8571

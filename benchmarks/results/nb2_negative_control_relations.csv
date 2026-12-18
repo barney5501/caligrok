@@ -1,0 +1,19 @@
+dataset,method,split,relation,mean_error,insufficient_support
+Workforce,Independent Sampling,0,role->salary,0.0902,False
+Workforce,Independent Sampling,1,role->salary,0.0672,False
+Workforce,Independent Sampling,2,role->salary,0.0672,False
+Workforce,Bootstrap (rows),0,role->salary,0.0702,False
+Workforce,Bootstrap (rows),1,role->salary,0.0767,False
+Workforce,Bootstrap (rows),2,role->salary,0.0642,False
+Workforce,Caligo,0,role->salary,0.068,False
+Workforce,Caligo,1,role->salary,0.0635,False
+Workforce,Caligo,2,role->salary,0.0598,False
+Workforce,SDV GaussianCopula,0,role->salary,0.0632,False
+Workforce,SDV GaussianCopula,1,role->salary,0.0624,False
+Workforce,SDV GaussianCopula,2,role->salary,0.0568,False
+Workforce,SDV CTGAN,0,role->salary,0.121,False
+Workforce,SDV CTGAN,1,role->salary,0.0767,False
+Workforce,SDV CTGAN,2,role->salary,0.0994,False
+Workforce,SDV TVAE,0,role->salary,0.1248,False
+Workforce,SDV TVAE,1,role->salary,0.0936,False
+Workforce,SDV TVAE,2,role->salary,0.1267,False
