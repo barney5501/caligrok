@@ -88,3 +88,9 @@ Semantic consistency: when an entity has one `full_name` field, `email` fields a
 ## Project Layout
 
 See [`docs/DESIGN.md`](docs/DESIGN.md) for architecture notes, design decisions, assumptions, and the full 10.12 Specification traceability matrix.
+
+## Benchmarks
+
+Academic benchmark notebooks (statistical fidelity, privacy–utility trade-off, determinism,
+scalability, and comparison with Independent Sampling, SDV GaussianCopula, CTGAN and TVAE) are in
+[`benchmarks/`](benchmarks/README.md). They run offline and are stored with their executed outputs.

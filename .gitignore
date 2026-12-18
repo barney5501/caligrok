@@ -21,3 +21,8 @@ data/
 # Local downloaded reference specs
 docs/reference/
 .tmp_smoke/
+
+# Notebooks / benchmark scratch
+.ipynb_checkpoints/
+benchmarks/.figs/
+benchmarks/.nb*_exec.log
