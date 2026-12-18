@@ -385,12 +385,14 @@ def compute_singling_out_risk(
     syn_uniques = [k for k, v in syn_counts.items() if v == 1]
     if not syn_uniques:
         return {
-            "risk": 0.0,
-            "p_train": 0.0,
-            "p_holdout": 0.0 if holdout_records else None,
+            "risk": None,
+            "p_train": None,
+            "p_holdout": None,
             "syn_uniques_checked": 0,
             "train_singled_out": 0,
             "holdout_singled_out": 0 if holdout_records else None,
+            "insufficient_evidence": True,
+            "note": "Zero synthetic unique quasi-identifier tuples; insufficient evidence (not 0 risk).",
             "qis": qis,
         }
 
@@ -415,5 +417,6 @@ def compute_singling_out_risk(
         "syn_uniques_checked": len(syn_uniques),
         "train_singled_out": train_hits,
         "holdout_singled_out": hold_hits,
+        "insufficient_evidence": False,
         "qis": qis,
     }

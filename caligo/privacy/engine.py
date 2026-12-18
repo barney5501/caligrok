@@ -52,12 +52,13 @@ def detect_pii_generator(field_name: str, sample_values: list[Any]) -> str | Non
     return None
 
 
-def ephemeral_laplace_noise(scale: float) -> float:
-    """Draw non-constant Laplace noise from an ephemeral OS CSPRNG (never saved in model)."""
+def ephemeral_laplace_noise(scale: float, rng: np.random.Generator | None = None) -> float:
+    """Draw Laplace noise from an ephemeral OS CSPRNG (or explicit experimental rng)."""
     if scale <= 0:
         return 0.0
-    seed = secrets.randbits(128)
-    rng = np.random.default_rng(seed)
+    if rng is None:
+        seed = secrets.randbits(128)
+        rng = np.random.default_rng(seed)
     return float(rng.laplace(loc=0.0, scale=scale))
 
 
@@ -118,7 +119,10 @@ def suppress_rare_categories(
 
 
 def perturb_distribution(
-    dist: DistributionSpec, sample_size: int, policy: PrivacyPolicy
+    dist: DistributionSpec,
+    sample_size: int,
+    policy: PrivacyPolicy,
+    rng: np.random.Generator | None = None,
 ) -> DistributionSpec:
     """Apply bounded Laplace perturbation to learned numeric parameters when noise_epsilon is set.
 
@@ -139,27 +143,82 @@ def perturb_distribution(
     scale = sensitivity / eps
 
     if d.kind == "normal" and d.mean is not None and d.std is not None:
-        d.mean = float(d.mean + ephemeral_laplace_noise(scale))
-        d.std = float(max(1e-6, d.std + ephemeral_laplace_noise(scale * 0.5)))
+        d.mean = float(d.mean + ephemeral_laplace_noise(scale, rng=rng))
+        d.std = float(max(1e-6, d.std + ephemeral_laplace_noise(scale * 0.5, rng=rng)))
     elif d.kind == "exponential" and d.rate is not None:
         mean_est = 1.0 / d.rate
-        noisy_mean = max(1e-6, mean_est + ephemeral_laplace_noise(scale))
+        noisy_mean = max(1e-6, mean_est + ephemeral_laplace_noise(scale, rng=rng))
         d.rate = float(1.0 / noisy_mean)
     elif d.kind == "histogram" and d.probabilities is not None:
         noisy_probs = [
-            max(1e-6, p + ephemeral_laplace_noise(1.0 / (max(sample_size, 1) * eps)))
+            max(1e-6, p + ephemeral_laplace_noise(1.0 / (max(sample_size, 1) * eps), rng=rng))
             for p in d.probabilities
         ]
         s = sum(noisy_probs)
         d.probabilities = [p / s for p in noisy_probs]
     elif d.kind == "categorical" and d.probabilities is not None:
         noisy_probs = [
-            max(1e-6, p + ephemeral_laplace_noise(1.0 / (max(sample_size, 1) * eps)))
+            max(1e-6, p + ephemeral_laplace_noise(1.0 / (max(sample_size, 1) * eps), rng=rng))
             for p in d.probabilities
         ]
         s = sum(noisy_probs)
         d.probabilities = [p / s for p in noisy_probs]
     return d
+
+
+
+def sanitize_cpt_row(
+    counts: dict[str, int],
+    policy: PrivacyPolicy,
+    allowed_target_str: set[str],
+    rng: np.random.Generator | None = None,
+) -> dict[str, float] | None:
+    """Suppress rare joint CPT cells and optionally perturb kept probabilities.
+
+    Mitigates Threat Model 2 (Portable TOML) disclosure of singleton/rare joint
+    parent->target combinations that are individually frequent marginally.
+    Under fidelity profile (min_category_count <= 1, noise_epsilon is None),
+    this is a no-op.
+    """
+    tot = sum(counts.values())
+    if tot <= 0:
+        return None
+    min_cnt = policy.min_category_count
+    if min_cnt > 1 and tot < min_cnt:
+        return None
+
+    kept: dict[str, int] = {}
+    suppressed_mass = 0
+    for tk, cnt in counts.items():
+        if min_cnt > 1 and cnt < min_cnt:
+            suppressed_mass += cnt
+        else:
+            kept[tk] = cnt
+
+    if suppressed_mass > 0 and "__OTHER__" in allowed_target_str:
+        kept["__OTHER__"] = kept.get("__OTHER__", 0) + suppressed_mass
+
+    if not kept:
+        return None
+
+    kept_tot = sum(kept.values())
+    probs = {tk: cnt / kept_tot for tk, cnt in kept.items()}
+
+    if policy.noise_epsilon is not None and kept_tot > 0:
+        scale = 1.0 / (max(kept_tot, 1) * policy.noise_epsilon)
+        noisy = {
+            tk: max(1e-6, p + ephemeral_laplace_noise(scale, rng=rng))
+            for tk, p in probs.items()
+        }
+        s = sum(noisy.values())
+        probs = {tk: v / s for tk, v in noisy.items()}
+
+    # Round and renormalize so rows sum cleanly to ~1.0
+    rounded = {tk: round(p, 4) for tk, p in probs.items()}
+    s_r = sum(rounded.values())
+    if s_r <= 0:
+        return None
+    return rounded
 
 
 def project_to_psd_correlation(matrix: np.ndarray) -> np.ndarray:

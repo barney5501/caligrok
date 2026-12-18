@@ -252,17 +252,24 @@ def make_credit_dataset(n: int = 5000, seed: int = MASTER_SEED + 1) -> list[dict
     ]
 
 
-def load_public_dataset(name: str) -> list[dict[str, Any]]:
-    """Load a frozen public dataset ('adult' or 'covtype') from benchmarks/data/ and verify SHA-256."""
+def load_public_dataset(name: str, data_dir: Path | None = None) -> list[dict[str, Any]]:
+    """Load a frozen public dataset ('adult' or 'covtype') and enforce mandatory SHA-256 verification (P0-H)."""
+    base_dir = Path(data_dir) if data_dir is not None else DATA_DIR
     fname = {"adult": "adult_5000.csv", "covtype": "covtype_5000.csv"}[name.lower()]
-    path = DATA_DIR / fname
-    manifest_path = DATA_DIR / "MANIFEST.json"
-    if manifest_path.exists():
-        manifest = json.loads(manifest_path.read_text())
-        expected = manifest["datasets"][fname]["sha256"]
-        actual = hashlib.sha256(path.read_bytes()).hexdigest()
-        if actual != expected:
-            raise ValueError(f"Checksum mismatch for {fname}: expected {expected}, got {actual}")
+    path = base_dir / fname
+    manifest_path = base_dir / "MANIFEST.json"
+    if not manifest_path.exists():
+        raise FileNotFoundError(f"Mandatory SHA-256 manifest missing at {manifest_path}")
+    if not path.exists():
+        raise FileNotFoundError(f"Frozen public dataset missing at {path}")
+    manifest = json.loads(manifest_path.read_text())
+    datasets_map = manifest.get("datasets", {})
+    if fname not in datasets_map or "sha256" not in datasets_map[fname]:
+        raise KeyError(f"Mandatory SHA-256 entry for {fname} missing from {manifest_path}")
+    expected = datasets_map[fname]["sha256"]
+    actual = hashlib.sha256(path.read_bytes()).hexdigest()
+    if actual != expected:
+        raise ValueError(f"Checksum mismatch for {fname}: expected {expected}, got {actual}")
     df = pd.read_csv(path)
     return df.to_dict(orient="records")
 
@@ -292,14 +299,28 @@ def make_paired_splits(
 
 # ---------------------------------------------------------------- column typing
 def infer_columns(rows: list[dict[str, Any]], exclude: set[str] | None = None) -> tuple[list[str], list[str]]:
+    """Infer continuous vs. categorical columns by validating types across all rows (P2-A)."""
+    if not rows:
+        return [], []
     exclude = set(exclude or set()) | {"id", "full_name", "email"}
+    # Preserve deterministic key order across all rows
+    keys: list[str] = []
+    seen: set[str] = set()
+    for r in rows:
+        for k in r.keys():
+            if k not in seen:
+                seen.add(k)
+                keys.append(k)
     cont, cat = [], []
-    for key, value in rows[0].items():
+    for key in keys:
         if key in exclude or key.endswith("_id"):
             continue
-        if isinstance(value, bool):
+        non_null = [r.get(key) for r in rows if r.get(key) is not None and not (isinstance(r.get(key), float) and np.isnan(r.get(key)))]
+        if not non_null:
             cat.append(key)
-        elif isinstance(value, (int, float)):
+            continue
+        all_numeric = all(isinstance(v, (int, float, np.integer, np.floating)) and not isinstance(v, (bool, np.bool_)) for v in non_null)
+        if all_numeric:
             cont.append(key)
         else:
             cat.append(key)
@@ -405,14 +426,29 @@ def conditional_errors_detailed(
                 scored_errs.append(err)
                 per_group[str(value)] = {"n_ref": len(a), "n_syn": len(b), "error": float(err), "status": "scored"}
 
+        n_elig = len(per_group)
+        n_miss = len(unscored_groups)
+        # P0-G [0, 1] sensitivity bounds (NOT confidence intervals):
+        # assign every missing eligible group error 0 (lower bound) and then 1 (upper bound),
+        # averaging over all eligible groups in this relation.
+        if n_elig > 0:
+            bound_lo = float(sum(scored_errs) / n_elig)
+            bound_hi = float((sum(scored_errs) + n_miss * 1.0) / n_elig)
+        else:
+            bound_lo, bound_hi = np.nan, np.nan
+
         out[f"{parent}->{target}"] = {
             "mean_error": float(np.mean(scored_errs)) if scored_errs else np.nan,
-            "n_eligible_groups": len(per_group),
+            "bound_lo": bound_lo,
+            "bound_hi": bound_hi,
+            "n_eligible_groups": n_elig,
             "n_scored_groups": len(scored_errs),
+            "n_missing_groups": n_miss,
             "unscored_groups": unscored_groups,
             "skipped_ref_mass": float(skipped_ref_rows / max(ref_total, 1)),
             "insufficient_support": bool(unscored_groups),
             "per_group": per_group,
+            "ref_total": ref_total,
         }
     return out
 
@@ -443,14 +479,14 @@ def coverage(ref: list[dict[str, Any]], syn: list[dict[str, Any]], cont: list[st
     return out
 
 
-def _wilson_ci(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+def _wilson_ci(k: int, n: int, z: float = 1.959963984540054) -> tuple[float, float]:
     if n <= 0:
-        return (0.0, 0.0)
+        return (float("nan"), float("nan"))
     p = k / n
     denom = 1.0 + z * z / n
     center = (p + z * z / (2 * n)) / denom
     half = z * np.sqrt((p * (1 - p) + z * z / (4 * n)) / n) / denom
-    return (max(0.0, center - half), min(1.0, center + half))
+    return (float(max(0.0, center - half)), float(min(1.0, center + half)))
 
 
 def evaluate_privacy_attacks(
@@ -459,8 +495,9 @@ def evaluate_privacy_attacks(
     syn: list[dict[str, Any]],
     cat: list[str],
 ) -> dict[str, Any]:
-    """Anonymeter-style empirical privacy attacks (Singling-Out, Linkability, Attribute Inference)
-    with explicit attack counts, denominators, control rates, and Wilson 95% CIs.
+    """Lightweight legacy singling-out & categorical-mode probe (see anonymeter_bridge.py
+    and 03_privacy_evaluation.ipynb for full validated Anonymeter Singling-Out, Linkability,
+    and Inference attacks). Never reports 0 attempts as 0 risk.
     """
     so = compute_singling_out_risk(train, syn, cat, holdout_records=holdout)
     n_so = int(so.get("syn_uniques_checked") or 0)
@@ -565,6 +602,8 @@ def evaluate_tables(
 
     cond_det = conditional_errors_detailed(holdout, syn, relations)
     cond_vals = [v["mean_error"] for v in cond_det.values() if not np.isnan(v["mean_error"])]
+    cond_lo_vals = [v["bound_lo"] for v in cond_det.values() if not np.isnan(v["bound_lo"])]
+    cond_hi_vals = [v["bound_hi"] for v in cond_det.values() if not np.isnan(v["bound_hi"])]
     cond_insuff = any(v["insufficient_support"] for v in cond_det.values())
     cond_skipped_mass = float(max((v["skipped_ref_mass"] for v in cond_det.values()), default=0.0))
 
@@ -581,6 +620,8 @@ def evaluate_tables(
         "tvd": float(np.mean(list(tv.values()))) if tv else np.nan,
         "corr_error": float(np.mean(np.abs(rc[iu] - sc[iu]))) if len(cont) >= 2 else np.nan,
         "cond_error": float(np.mean(cond_vals)) if cond_vals else np.nan,
+        "cond_bound_lo": float(np.mean(cond_lo_vals)) if cond_lo_vals else np.nan,
+        "cond_bound_hi": float(np.mean(cond_hi_vals)) if cond_hi_vals else np.nan,
         "cond_insufficient_support": bool(cond_insuff),
         "cond_skipped_mass": cond_skipped_mass,
         "coverage": float(min(cov.values())) if cov else np.nan,
@@ -593,6 +634,7 @@ def evaluate_tables(
         "outlier_leakage": float(leak["leakage_rate"]),
         "singling_out": float(sing["risk"]) if sing.get("risk") is not None else np.nan,
         "singling_out_n": int(sing.get("syn_uniques_checked") or 0),
+        "singling_out_insufficient_evidence": bool(sing.get("insufficient_evidence", int(sing.get("syn_uniques_checked") or 0) == 0)),
         "singling_out_p_train": float(sing["p_train"]) if sing.get("p_train") is not None else np.nan,
         "singling_out_p_holdout": float(sing["p_holdout"]) if sing.get("p_holdout") is not None else np.nan,
     }
@@ -615,7 +657,9 @@ def threshold_table(df: pd.DataFrame, group_col: str) -> pd.DataFrame:
         cells = []
         for idx, v in enumerate(df[m]):
             insuff = bool(insuff_col[idx]) if m == "cond_error" else False
-            if insuff:
+            if v is None or (isinstance(v, float) and np.isnan(v)):
+                cells.append("N/A (0 attempts)" if m == "singling_out" else "N/A")
+            elif insuff:
                 cells.append(f"{v:.3f} ✗ (missing grp)")
             else:
                 cells.append(f"{v:.3f} {'✓' if passes(m, v) else '✗'}")
@@ -625,9 +669,15 @@ def threshold_table(df: pd.DataFrame, group_col: str) -> pd.DataFrame:
 
 
 # ------------------------------------------------------------------- Caligo runners
-def fit_caligo(train: list[dict[str, Any]], profile: str = "balanced", model_id: str = "bench", entity: str = "records") -> tuple[PortableModel, float]:
+def fit_caligo(
+    train: list[dict[str, Any]],
+    profile: str = "balanced",
+    model_id: str = "bench",
+    entity: str = "records",
+    seed: int | None = None,
+) -> tuple[PortableModel, float]:
     t0 = time.perf_counter()
-    model = learn_portable_model({entity: train}, model_id=model_id, policy=PrivacyPolicy.from_profile(profile))
+    model = learn_portable_model({entity: train}, model_id=model_id, policy=PrivacyPolicy.from_profile(profile), seed=seed)
     return model, time.perf_counter() - t0
 
 
@@ -728,3 +778,41 @@ class SDVBaseline:
         import pickle
 
         return len(pickle.dumps(self.model))
+
+
+def compute_repeated_equal_size_dcr(
+    train: list[dict[str, Any]],
+    holdout: list[dict[str, Any]],
+    syn: list[dict[str, Any]],
+    numeric_cols: list[str],
+    n_subsamples: int = 5,
+    base_seed: int = MASTER_SEED,
+    exclude_keys: set[str] | None = None,
+) -> dict[str, Any]:
+    """Full DCR + repeated matched-reference equal-size DCR subsamples + held-out natural duplicate rate (P0-D)."""
+    seeds = [base_seed + 17 * k for k in range(n_subsamples)]
+    eq_ratios: list[float] = []
+    full_res: dict[str, Any] = {}
+    for idx, sd in enumerate(seeds):
+        r = compute_dcr_ratio(train, syn, holdout_records=holdout, numeric_cols=numeric_cols, max_sample=None, calibration_seed=sd)
+        if idx == 0:
+            full_res = r
+        if r.get("equal_size_ratio") is not None:
+            eq_ratios.append(float(r["equal_size_ratio"]))
+    excl = set(exclude_keys or set()) | {"id", "full_name", "email"}
+    syn_exact = compute_exact_match_rate(train, syn, exclude_keys=excl)["rate"]
+    nat_dup = compute_exact_match_rate(train, holdout, exclude_keys=excl)["rate"]
+    return {
+        "full_ratio": float(full_res["ratio"]) if full_res.get("ratio") is not None else np.nan,
+        "equal_size_mean": float(np.mean(eq_ratios)) if eq_ratios else np.nan,
+        "equal_size_std": float(np.std(eq_ratios, ddof=1)) if len(eq_ratios) > 1 else 0.0,
+        "equal_size_min": float(np.min(eq_ratios)) if eq_ratios else np.nan,
+        "equal_size_max": float(np.max(eq_ratios)) if eq_ratios else np.nan,
+        "equal_size_n": full_res.get("equal_size_n"),
+        "n_subsamples": len(eq_ratios),
+        "subsample_seeds": seeds,
+        "zero_distance_train_rate": float(full_res.get("zero_distance_train_rate", np.nan)),
+        "exact_match_train_syn": float(syn_exact),
+        "heldout_natural_dup_rate": float(nat_dup),
+        "columns_used": list(full_res.get("columns_used") or numeric_cols),
+    }

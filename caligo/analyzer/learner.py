@@ -40,6 +40,7 @@ from caligo.privacy.engine import (
     detect_pii_generator,
     perturb_distribution,
     project_to_psd_correlation,
+    sanitize_cpt_row,
     suppress_rare_categories,
 )
 
@@ -310,6 +311,7 @@ def _learn_field_spec(
     values: list[Any],
     policy: PrivacyPolicy,
     fit_notes: dict[str, Any],
+    rng: np.random.Generator | None = None,
 ) -> FieldSpec:
     total = len(values)
     non_null = [v for v in values if v is not None]
@@ -342,7 +344,7 @@ def _learn_field_spec(
         arr = np.array([float(v) for v in non_null], dtype=float)
         clipped, lo, hi = clip_and_shift_numeric(arr, policy)
         dist, info = fit_continuous_distribution(clipped)
-        dist = perturb_distribution(dist, len(clipped), policy)
+        dist = perturb_distribution(dist, len(clipped), policy, rng=rng)
         fit_notes[field_name] = info
         decimals = 0 if kind == "integer" else 2
         return FieldSpec(
@@ -369,7 +371,7 @@ def _learn_field_spec(
         sub_fields: dict[str, FieldSpec] = {}
         for sk in sub_keys:
             sub_vals = [obj.get(sk) for obj in non_null]
-            sub_fields[sk] = _learn_field_spec(sk, sub_vals, policy, fit_notes)
+            sub_fields[sk] = _learn_field_spec(sk, sub_vals, policy, fit_notes, rng=rng)
         return FieldSpec(
             type="object",
             nullable=null_rate > 0,
@@ -384,7 +386,7 @@ def _learn_field_spec(
         len_probs = {int(k): round(v / tot_len, 4) for k, v in sorted(len_counts.items())}
         flat_items = [item for arr in non_null for item in arr]
         item_spec = (
-            _learn_field_spec(f"{field_name}_item", flat_items, policy, fit_notes)
+            _learn_field_spec(f"{field_name}_item", flat_items, policy, fit_notes, rng=rng)
             if flat_items
             else FieldSpec(type="string", generator="skill")
         )
@@ -402,7 +404,7 @@ def _learn_field_spec(
     counts = Counter(non_null)
     cats, probs, suppressed = suppress_rare_categories(counts, policy)
     dist = DistributionSpec(kind="categorical", categories=cats, probabilities=probs)
-    dist = perturb_distribution(dist, len(non_null), policy)
+    dist = perturb_distribution(dist, len(non_null), policy, rng=rng)
     fit_notes[field_name] = {
         "categories": len(cats),
         "suppressed_rare_categories": suppressed,
@@ -421,10 +423,18 @@ def learn_portable_model(
     description: str = "",
     policy: PrivacyPolicy | None = None,
     revision: int = 1,
+    seed: int | None = None,
 ) -> PortableModel:
-    """Learn a complete PortableModel from one or more entity datasets."""
+    """Learn a complete PortableModel from one or more entity datasets.
+
+    Args:
+        seed: Optional experimental RNG seed for reproducible parameter perturbation.
+            Defaults to None, which preserves production OS CSPRNG randomness for
+            ephemeral Laplace noise (separating experimental reproducibility from privacy).
+    """
     t0 = time.perf_counter()
     pol = policy or PrivacyPolicy.from_profile("balanced")
+    fit_rng = np.random.default_rng(seed) if seed is not None else None
     excluded = set(pol.excluded_fields)
 
     entities: dict[str, EntitySpec] = {}
@@ -472,7 +482,7 @@ def learn_portable_model(
                 )
                 ent_fit_notes[fname] = {"inferred_reference": fk_target}
             else:
-                fields[fname] = _learn_field_spec(fname, vals, pol, ent_fit_notes)
+                fields[fname] = _learn_field_spec(fname, vals, pol, ent_fit_notes, rng=fit_rng)
 
         dependencies: list[Any] = []
 
@@ -523,9 +533,9 @@ def learn_portable_model(
                         cond_counts[p_key][t_key] += 1
                 table: dict[str, dict[str, float]] = {}
                 for p_key, ctr in cond_counts.items():
-                    tot = sum(ctr.values())
-                    if tot > 0:
-                        table[p_key] = {tk: round(cnt / tot, 4) for tk, cnt in ctr.items()}
+                    row = sanitize_cpt_row(dict(ctr), pol, allowed_target_str, rng=fit_rng)
+                    if row:
+                        table[p_key] = row
                 if table:
                     dependencies.append(CPTDependency(parents=[parent], target=target, table=table))
                     used_cpt_targets.add(target)
@@ -554,10 +564,11 @@ def learn_portable_model(
                             ],
                             dtype=float,
                         )
-                        if len(sub_vals) >= 8:
+                        min_sub_n = max(8, pol.min_category_count)
+                        if len(sub_vals) >= min_sub_n:
                             clipped, _, _ = clip_and_shift_numeric(sub_vals, pol)
                             d_spec, _ = fit_continuous_distribution(clipped)
-                            d_spec = perturb_distribution(d_spec, len(clipped), pol)
+                            d_spec = perturb_distribution(d_spec, len(clipped), pol, rng=fit_rng)
                             per_cat_dists[str(cat_val)] = d_spec
                     if len(per_cat_dists) >= 2:
                         dependencies.append(
