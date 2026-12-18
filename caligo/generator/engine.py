@@ -1,13 +1,21 @@
 """Caligo Generator Engine — 100% offline, deterministic, independent of source data.
 
 Implements:
-  - Per-record deterministic seeding via SeedSequence (stateless record-by-ID & batch).
-  - Univariate inverse-CDF sampling (normal, uniform, exponential, lognormal, histogram, categorical, boolean).
+  - Per-record deterministic randomness via a counter-based PRNG keyed by
+    (model digest, entity, dataset seed, record id, attempt, draw stream), so batch
+    generation and stateless record-by-ID generation share one vectorized kernel.
+  - Vectorized inverse-CDF sampling (normal, uniform, exponential, lognormal,
+    histogram, categorical, boolean) across all records of a batch.
   - Gaussian Copula (including optional per-category correlation matrices).
   - Conditional Probability Tables (CPT) for discrete-on-discrete dependencies.
   - Conditional Distributions for mixed continuous-on-discrete dependencies.
   - Topological relational generation (PK/FK) and nested object/array generation.
-  - Safe AST hard-constraint enforcement and conditional query filtering (e.g. age_gt=40).
+  - Safe AST hard-constraint enforcement and conditional query filtering (e.g. age_gt=40),
+    retrying only the records that fail, with an incremented attempt counter.
+
+Per-entity artifacts (compiled field samplers, Cholesky factors, CDF tables, CPT lookup
+tables, conditional distribution tables, parsed constraint ASTs) are compiled once per
+entity and cached for reuse across ``generate_dataset`` and ``generate_record`` calls.
 """
 
 from __future__ import annotations
@@ -17,22 +25,19 @@ from collections import defaultdict, deque
 from typing import Any
 
 import numpy as np
-from scipy import stats
+from scipy.special import ndtr, ndtri
 
-from caligo.core.constraints import check_constraints
-from caligo.core.determinism import record_rng
+from caligo.core.constraints import evaluate_compiled_constraints
+from caligo.core.rng import entity_key
+from caligo.generator._vector import Batch, CompiledEntity
 from caligo.core.schema import (
-    CPTDependency,
-    ConditionalDistributionDependency,
     DistributionSpec,
     EntitySpec,
     FieldSpec,
-    GaussianCopulaDependency,
     GenerationPolicy,
     PortableModel,
 )
-from caligo.core.semantic import email_from_full_name, generate_semantic
-from caligo.privacy.engine import project_to_psd_correlation
+from caligo.core.semantic import email_from_full_name
 
 
 class UnsatisfiableConditionError(ValueError):
@@ -45,7 +50,7 @@ def inverse_cdf_scalar(dist: DistributionSpec, u: float) -> Any:
 
     if dist.kind == "normal":
         assert dist.mean is not None and dist.std is not None
-        val = float(stats.norm.ppf(u, loc=dist.mean, scale=max(dist.std, 1e-9)))
+        val = float(dist.mean + max(dist.std, 1e-9) * ndtri(u))
         if dist.min is not None:
             val = max(dist.min, val)
         if dist.max is not None:
@@ -68,7 +73,7 @@ def inverse_cdf_scalar(dist: DistributionSpec, u: float) -> Any:
 
     if dist.kind == "lognormal":
         assert dist.mu is not None and dist.sigma is not None
-        val = float(np.exp(stats.norm.ppf(u, loc=dist.mu, scale=max(dist.sigma, 1e-9))))
+        val = float(np.exp(dist.mu + max(dist.sigma, 1e-9) * ndtri(u)))
         if dist.min is not None:
             val = max(dist.min, val)
         if dist.max is not None:
@@ -123,76 +128,6 @@ def _format_numeric(val: float, fspec: FieldSpec) -> int | float:
     if fspec.max is not None and res_f > fspec.max:
         res_f = fspec.max
     return res_f
-
-
-def _sample_field_independent(
-    fname: str,
-    fspec: FieldSpec,
-    rng: np.random.Generator,
-    record_index: int,
-    parent_counts: dict[str, int],
-) -> Any:
-    if fspec.primary_key:
-        if fspec.type == "integer":
-            return record_index
-        return generate_semantic(fspec.generator or "uuid", rng, record_index)
-
-    if fspec.nullable and fspec.null_rate > 0 and float(rng.random()) < fspec.null_rate:
-        return None
-
-    if fspec.reference:
-        parent_ent = fspec.reference.split(".")[0]
-        p_count = max(1, parent_counts.get(parent_ent, 1))
-        return int(rng.integers(1, p_count + 1))
-
-    if fspec.type == "object":
-        obj: dict[str, Any] = {}
-        for sub_name, sub_spec in (fspec.fields or {}).items():
-            obj[sub_name] = _sample_field_independent(
-                f"{fname}.{sub_name}", sub_spec, rng, record_index, parent_counts
-            )
-        return obj
-
-    if fspec.type == "array":
-        if fspec.length_probabilities:
-            lens = list(fspec.length_probabilities.keys())
-            probs = np.array(list(fspec.length_probabilities.values()), dtype=float)
-            probs = probs / probs.sum()
-            length = int(rng.choice(lens, p=probs))
-        else:
-            length = int(rng.integers(fspec.min_items, max(fspec.min_items, fspec.max_items) + 1))
-        item_spec = fspec.item_field or FieldSpec(type="string", generator="skill")
-        return [
-            _sample_field_independent(
-                f"{fname}[{i}]", item_spec, rng, record_index * 100 + i, parent_counts
-            )
-            for i in range(length)
-        ]
-
-    if fspec.generator:
-        return generate_semantic(fspec.generator, rng, record_index)
-
-    if fspec.distribution is not None:
-        raw = inverse_cdf_scalar(fspec.distribution, float(rng.random()))
-        if fspec.type in {"integer", "float"} and isinstance(raw, (int, float)):
-            return _format_numeric(float(raw), fspec)
-        return raw
-
-    if fspec.type == "integer":
-        return int(rng.integers(int(fspec.min or 0), int(fspec.max or 100) + 1))
-    if fspec.type == "float":
-        lo = fspec.min if fspec.min is not None else 0.0
-        hi = fspec.max if fspec.max is not None else 1.0
-        return round(float(rng.uniform(lo, hi)), fspec.decimals or 4)
-    if fspec.type == "boolean":
-        return bool(rng.random() < 0.5)
-    return generate_semantic("code", rng, record_index)
-
-
-def _cholesky_for_matrix(matrix: list[list[float]]) -> np.ndarray:
-    arr = np.array(matrix, dtype=float)
-    psd = project_to_psd_correlation(arr)
-    return np.linalg.cholesky(psd)
 
 
 def _matches_conditions(record: dict[str, Any], conditions: dict[str, Any] | None) -> bool:
@@ -282,134 +217,246 @@ def _topological_entity_order(model: PortableModel) -> list[str]:
     return order
 
 
-def _generate_single_attempt(
-    model_digest: str,
-    entity_name: str,
-    entity: EntitySpec,
-    dataset_seed: int,
-    record_index: int,
-    attempt: int,
+# ---------------------------------------------------------------------------
+# Compiled-entity cache and vectorized batch kernel
+# ---------------------------------------------------------------------------
+_COMPILED_CACHE: dict[tuple[int, str, str], tuple[EntitySpec, CompiledEntity]] = {}
+
+
+def get_compiled_entity(model: PortableModel, entity_name: str) -> CompiledEntity:
+    """Return the compiled artifacts for an entity, compiling (and caching) them once."""
+    entity = model.entities[entity_name]
+    cache_key = (id(entity), entity_name, model.model_digest)
+    cached = _COMPILED_CACHE.get(cache_key)
+    if cached is not None and cached[0] is entity:
+        return cached[1]
+    compiled = CompiledEntity(entity)
+    if len(_COMPILED_CACHE) > 256:
+        _COMPILED_CACHE.clear()
+    _COMPILED_CACHE[cache_key] = (entity, compiled)
+    return compiled
+
+
+def _apply_nulls(vals: list[Any], mask: np.ndarray | None) -> list[Any]:
+    if mask is None or not mask.any():
+        return vals
+    return [None if m else v for m, v in zip(mask.tolist(), vals)]
+
+
+def _generate_batch(
+    compiled: CompiledEntity,
+    key: int,
+    ids: np.ndarray,
+    attempt: np.ndarray,
     parent_counts: dict[str, int],
-    cholesky_cache: dict[str, np.ndarray],
-) -> dict[str, Any]:
-    rng = record_rng(model_digest, entity_name, dataset_seed, record_index, f"att:{attempt}")
-    record: dict[str, Any] = {}
-
-    cpt_deps = [d for d in entity.dependencies if isinstance(d, CPTDependency)]
-    cond_deps = [d for d in entity.dependencies if isinstance(d, ConditionalDistributionDependency)]
-    copula_deps = [d for d in entity.dependencies if isinstance(d, GaussianCopulaDependency)]
-
-    cpt_targets = {d.target for d in cpt_deps}
-    cond_by_target = {d.target: d for d in cond_deps}
-    copula_fields = {f for d in copula_deps for f in d.fields}
+) -> list[dict[str, Any]]:
+    """Vectorized generation of one attempt for a batch of record ids."""
+    b = Batch(key, ids, attempt, parent_counts)
+    n = b.n
+    fields = compiled.fields
+    cols: dict[str, list[Any]] = {}
 
     # Phase 1: Independent scalar/PK/FK/nested/parent categorical fields
-    for fname, fspec in entity.fields.items():
-        if fname in cpt_targets or fname in copula_fields or fname in cond_by_target:
-            continue
-        record[fname] = _sample_field_independent(fname, fspec, rng, record_index, parent_counts)
+    for fname in compiled.independent:
+        cols[fname] = fields[fname].sample(b)
 
     # Phase 2: Discrete-on-Discrete CPT dependencies
-    for dep in cpt_deps:
-        fspec = entity.fields[dep.target]
-        if fspec.nullable and fspec.null_rate > 0 and float(rng.random()) < fspec.null_rate:
-            record[dep.target] = None
-            continue
-        parent_key = "|".join(str(record.get(p, "")) for p in dep.parents)
-        weights = dep.table.get(parent_key)
-        if weights:
-            cats = list(weights.keys())
-            probs = np.array(list(weights.values()), dtype=float)
-            s = probs.sum()
-            if s > 0:
-                probs = probs / s
-                u = float(rng.random())
-                idx = min(int(np.searchsorted(np.cumsum(probs), u, side="right")), len(cats) - 1)
-                record[dep.target] = cats[idx]
+    for cpt in compiled.cpts:
+        dep = cpt.dep
+        target = cpt.target
+        null_mask = target.null_mask(b)
+        parent_cols = [cols.get(p) for p in dep.parents]
+        keys = [
+            "|".join(str(pc[r] if pc is not None else "") for pc in parent_cols)
+            for r in range(n)
+        ] if dep.parents else [""] * n
+        groups: dict[str, list[int]] = defaultdict(list)
+        fallback_rows: list[int] = []
+        out: list[Any] = [None] * n
+        for r, k in enumerate(keys):
+            if null_mask is not None and null_mask[r]:
                 continue
-        # Fallback to marginal if parent combination absent
-        record[dep.target] = _sample_field_independent(dep.target, fspec, rng, record_index, parent_counts)
-
-    # Phase 3: Continuous-on-Continuous Gaussian Copula (respecting conditional marginals & per-category matrices)
-    for idx_c, dep in enumerate(copula_deps):
-        cache_key = f"copula:{idx_c}"
-        if dep.condition_field and dep.per_category_correlations:
-            cat_val = str(record.get(dep.condition_field, ""))
-            if cat_val in dep.per_category_correlations:
-                cache_key = f"copula:{idx_c}:{cat_val}"
-                if cache_key not in cholesky_cache:
-                    cholesky_cache[cache_key] = _cholesky_for_matrix(dep.per_category_correlations[cat_val])
-        if cache_key not in cholesky_cache:
-            cholesky_cache[cache_key] = _cholesky_for_matrix(dep.correlation_matrix)
-
-        L = cholesky_cache[cache_key]
-        eps = rng.standard_normal(len(dep.fields))
-        z = L @ eps
-        u_vec = stats.norm.cdf(z)
-
-        for f, u_val in zip(dep.fields, u_vec):
-            fspec = entity.fields[f]
-            if fspec.nullable and fspec.null_rate > 0 and float(rng.random()) < fspec.null_rate:
-                record[f] = None
-                continue
-            # Use conditional distribution if this field also has one conditioned on a discrete parent
-            dist_to_use = fspec.distribution
-            if f in cond_by_target:
-                cdep = cond_by_target[f]
-                pval = str(record.get(cdep.parent, ""))
-                if pval in cdep.distributions:
-                    dist_to_use = cdep.distributions[pval]
-            if dist_to_use is not None:
-                raw = inverse_cdf_scalar(dist_to_use, float(u_val))
-                if fspec.type in {"integer", "float"} and isinstance(raw, (int, float)):
-                    record[f] = _format_numeric(float(raw), fspec)
-                else:
-                    record[f] = raw
+            if k in cpt.table:
+                groups[k].append(r)
             else:
-                record[f] = _sample_field_independent(f, fspec, rng, record_index, parent_counts)
+                fallback_rows.append(r)
+        u = b.uniform(cpt.stream)
+        for k, rows in groups.items():
+            cats, cum = cpt.table[k]
+            idx = np.searchsorted(cum, u[rows], side="right")
+            np.minimum(idx, len(cats) - 1, out=idx)
+            for r, i in zip(rows, idx.tolist()):
+                out[r] = cats[i]
+        if fallback_rows:
+            fb = target.sample(b)
+            for r in fallback_rows:
+                out[r] = fb[r]
+        cols[dep.target] = out
+
+    # Phase 3: Continuous-on-Continuous Gaussian Copula
+    for cop in compiled.copulas:
+        dep = cop.dep
+        eps = np.column_stack([ndtri(b.uniform(s)) for s in cop.normal_streams]) if n else np.zeros((0, cop.dim))
+        if cop.cat_chol and dep.condition_field:
+            cond_col = cols.get(dep.condition_field)
+            z = np.empty((n, cop.dim))
+            row_groups: dict[str | None, list[int]] = defaultdict(list)
+            for r in range(n):
+                cat_val = str(cond_col[r]) if cond_col is not None else ""
+                row_groups[cat_val if cat_val in cop.cat_chol else None].append(r)
+            for cat, rows in row_groups.items():
+                L = cop.base_chol if cat is None else cop.cat_chol[cat]
+                z[rows] = eps[rows] @ L.T
+        else:
+            z = eps @ cop.base_chol.T
+        u_mat = ndtr(z)
+
+        for j, f in enumerate(cop.fields):
+            cf = fields[f]
+            fspec = cf.fspec
+            null_stream = cop.null_streams[j]
+            null_mask = (b.uniform(null_stream) < fspec.null_rate) if null_stream is not None else None
+            u_col = u_mat[:, j]
+            base_dist = cf.dist
+            table = cop.cond_tables[j]
+            out = [None] * n
+            if table is None:
+                if base_dist is not None:
+                    vals = cf.from_uniform(u_col, base_dist)
+                    out = _apply_nulls(vals, null_mask)
+                else:
+                    fb = cf.sample(b)
+                    out = _apply_nulls(fb, null_mask)
+            else:
+                parent = cop.cond_parents[j]
+                pcol = cols.get(parent) if parent is not None else None
+                by_dist: dict[int, list[int]] = defaultdict(list)
+                dist_objs: list[CompiledDist | None] = []
+                fallback_rows = []
+                for r in range(n):
+                    if null_mask is not None and null_mask[r]:
+                        continue
+                    pval = str(pcol[r]) if pcol is not None else ""
+                    d = table.get(pval, base_dist)
+                    if d is None:
+                        fallback_rows.append(r)
+                        continue
+                    k = next((i for i, dd in enumerate(dist_objs) if dd is d), None)
+                    if k is None:
+                        dist_objs.append(d)
+                        k = len(dist_objs) - 1
+                    by_dist[k].append(r)
+                for k, rows in by_dist.items():
+                    d = dist_objs[k]
+                    assert d is not None
+                    vals = cf.from_uniform(u_col[rows], d)
+                    for r, v in zip(rows, vals):
+                        out[r] = v
+                if fallback_rows:
+                    fb = cf.sample(b)
+                    for r in fallback_rows:
+                        out[r] = fb[r]
+            cols[f] = out
 
     # Phase 4: Remaining Conditional Distributions (not already handled inside Copula)
-    for dep in cond_deps:
-        if dep.target in record:
+    for cond in compiled.conds:
+        dep = cond.dep
+        if dep.target in cols:
             continue
-        fspec = entity.fields[dep.target]
-        if fspec.nullable and fspec.null_rate > 0 and float(rng.random()) < fspec.null_rate:
-            record[dep.target] = None
-            continue
-        pval = str(record.get(dep.parent, ""))
-        dist_to_use = dep.distributions.get(pval, fspec.distribution)
-        if dist_to_use is not None:
-            raw = inverse_cdf_scalar(dist_to_use, float(rng.random()))
-            if fspec.type in {"integer", "float"} and isinstance(raw, (int, float)):
-                record[dep.target] = _format_numeric(float(raw), fspec)
+        cf = cond.target
+        null_mask = cf.null_mask(b)
+        pcol = cols.get(dep.parent)
+        u = b.uniform(cond.stream)
+        out = [None] * n
+        by_dist_rows: dict[int, list[int]] = defaultdict(list)
+        dist_list: list[CompiledDist] = []
+        fallback_rows = []
+        for r in range(n):
+            if null_mask is not None and null_mask[r]:
+                continue
+            pval = str(pcol[r]) if pcol is not None else ""
+            d = cond.table.get(pval, cf.dist)
+            if d is None:
+                fallback_rows.append(r)
+                continue
+            k = next((i for i, dd in enumerate(dist_list) if dd is d), None)
+            if k is None:
+                dist_list.append(d)
+                k = len(dist_list) - 1
+            by_dist_rows[k].append(r)
+        for k, rows in by_dist_rows.items():
+            vals = cf.from_uniform(u[rows], dist_list[k])
+            for r, v in zip(rows, vals):
+                out[r] = v
+        if fallback_rows:
+            fb = cf.sample(b)
+            for r in fallback_rows:
+                out[r] = fb[r]
+        cols[dep.target] = out
+
+    names = compiled.field_names
+    records = [{f: cols[f][r] for f in names} for r in range(n)]
+
+    if compiled.name_field is not None and compiled.email_fields:
+        for r, rec in enumerate(records):
+            full_name = rec.get(compiled.name_field)
+            if not isinstance(full_name, str) or not full_name.strip():
+                continue
+            for fname in compiled.email_fields:
+                if isinstance(rec.get(fname), str):
+                    rec[fname] = email_from_full_name(full_name, int(ids[r]))
+    return records
+
+
+def _accepts(compiled: CompiledEntity, rec: dict[str, Any], conditions: dict[str, Any] | None) -> bool:
+    if compiled.constraints and evaluate_compiled_constraints(compiled.constraints, rec):
+        return False
+    return _matches_conditions(rec, conditions)
+
+
+def generate_records_by_ids(
+    model: PortableModel,
+    entity_name: str,
+    record_ids: list[int] | np.ndarray,
+    seed: int = 42,
+    parent_counts: dict[str, int] | None = None,
+    conditions: dict[str, Any] | None = None,
+    max_attempts: int = 500,
+) -> list[dict[str, Any]]:
+    """Generate records for arbitrary record ids (any order) with the vectorized kernel."""
+    if entity_name not in model.entities:
+        raise KeyError(f"Unknown entity '{entity_name}' in model '{model.model_id}'")
+    ids = np.asarray(list(record_ids), dtype=np.int64)
+    if ids.size and int(ids.min()) < 1:
+        raise ValueError("record_id must be >= 1")
+    compiled = get_compiled_entity(model, entity_name)
+    p_counts = {e: spec.count for e, spec in model.entities.items()}
+    if parent_counts:
+        p_counts.update(parent_counts)
+    key = entity_key(model.model_digest, entity_name, seed)
+
+    results: list[dict[str, Any] | None] = [None] * len(ids)
+    pending = np.arange(len(ids))
+    attempts = np.zeros(len(ids), dtype=np.int64)
+    for _ in range(max_attempts):
+        if len(pending) == 0:
+            break
+        recs = _generate_batch(compiled, key, ids[pending], attempts[pending], p_counts)
+        still: list[int] = []
+        for pos, rec in zip(pending.tolist(), recs):
+            if _accepts(compiled, rec, conditions):
+                results[pos] = rec
             else:
-                record[dep.target] = raw
-        else:
-            record[dep.target] = _sample_field_independent(dep.target, fspec, rng, record_index, parent_counts)
-
-    _align_email_with_name(entity, record, record_index)
-
-    # Preserve canonical field ordering
-    return {fname: record.get(fname) for fname in entity.fields}
-
-
-def _align_email_with_name(entity: EntitySpec, record: dict[str, Any], record_index: int) -> None:
-    """Make 'email'-generated fields consistent with the record's full name.
-
-    If the entity has exactly one field produced by the full_name generator,
-    every field produced by the email generator is derived from that name.
-    The derivation is a pure function of the generated name and record index, so
-    per-record determinism and stateless record-by-ID generation are preserved.
-    """
-    name_fields = [f for f, fs in entity.fields.items() if fs.generator == "full_name"]
-    if len(name_fields) != 1:
-        return
-    full_name = record.get(name_fields[0])
-    if not isinstance(full_name, str) or not full_name.strip():
-        return
-    for fname, fspec in entity.fields.items():
-        if fspec.generator == "email" and isinstance(record.get(fname), str):
-            record[fname] = email_from_full_name(full_name, record_index)
+                still.append(pos)
+                attempts[pos] += 1
+        pending = np.asarray(still, dtype=np.int64)
+    if len(pending):
+        first_bad = int(ids[pending[0]])
+        raise UnsatisfiableConditionError(
+            f"Could not satisfy constraints/conditions for '{entity_name}' record {first_bad} "
+            f"within {max_attempts} attempts"
+        )
+    return [r for r in results if r is not None]
 
 
 def generate_record(
@@ -426,33 +473,15 @@ def generate_record(
         raise KeyError(f"Unknown entity '{entity_name}' in model '{model.model_id}'")
     if record_id < 1:
         raise ValueError("record_id must be >= 1")
-
-    entity = model.entities[entity_name]
-    p_counts = {e: spec.count for e, spec in model.entities.items()}
-    if parent_counts:
-        p_counts.update(parent_counts)
-
-    cholesky_cache: dict[str, np.ndarray] = {}
-    for attempt in range(max_attempts):
-        rec = _generate_single_attempt(
-            model_digest=model.model_digest,
-            entity_name=entity_name,
-            entity=entity,
-            dataset_seed=seed,
-            record_index=record_id,
-            attempt=attempt,
-            parent_counts=p_counts,
-            cholesky_cache=cholesky_cache,
-        )
-        if check_constraints(entity.constraints, rec):
-            continue
-        if not _matches_conditions(rec, conditions):
-            continue
-        return rec
-
-    raise UnsatisfiableConditionError(
-        f"Could not satisfy constraints/conditions for '{entity_name}' record {record_id} within {max_attempts} attempts"
-    )
+    return generate_records_by_ids(
+        model,
+        entity_name,
+        [record_id],
+        seed=seed,
+        parent_counts=parent_counts,
+        conditions=conditions,
+        max_attempts=max_attempts,
+    )[0]
 
 
 def generate_dataset(
@@ -473,38 +502,19 @@ def generate_dataset(
     total_records = 0
 
     for ent_name in order:
-        ent = model.entities[ent_name]
         count = parent_counts[ent_name]
-        conds = pol.conditions.get(ent_name)
-        cholesky_cache: dict[str, np.ndarray] = {}
-        rows: list[dict[str, Any]] = []
-
-        for rec_id in range(1, count + 1):
-            satisfied = None
-            for attempt in range(pol.max_rejection_attempts):
-                rec = _generate_single_attempt(
-                    model_digest=model.model_digest,
-                    entity_name=ent_name,
-                    entity=ent,
-                    dataset_seed=pol.seed,
-                    record_index=rec_id,
-                    attempt=attempt,
-                    parent_counts=parent_counts,
-                    cholesky_cache=cholesky_cache,
-                )
-                if check_constraints(ent.constraints, rec):
-                    continue
-                if not _matches_conditions(rec, conds):
-                    continue
-                satisfied = rec
-                break
-            if satisfied is None:
-                raise UnsatisfiableConditionError(
-                    f"Could not satisfy constraints/conditions for '{ent_name}' record {rec_id} "
-                    f"within {pol.max_rejection_attempts} attempts"
-                )
-            rows.append(satisfied)
-
+        try:
+            rows = generate_records_by_ids(
+                model,
+                ent_name,
+                np.arange(1, count + 1),
+                seed=pol.seed,
+                parent_counts=parent_counts,
+                conditions=pol.conditions.get(ent_name),
+                max_attempts=pol.max_rejection_attempts,
+            )
+        except UnsatisfiableConditionError as exc:
+            raise exc
         data[ent_name] = rows
         total_records += len(rows)
 

@@ -132,3 +132,23 @@ def evaluate_constraint(expr: str, record: dict[str, Any]) -> bool:
 def check_constraints(constraints: list[str], record: dict[str, Any]) -> list[str]:
     """Return the list of violated constraint expressions for a record."""
     return [expr for expr in constraints if not evaluate_constraint(expr, record)]
+
+
+def compile_constraints(constraints: list[str]) -> list[tuple[str, ast.Expression]]:
+    """Parse and validate constraint expressions once so evaluation can reuse the ASTs."""
+    return [(expr, validate_expression(expr)) for expr in constraints]
+
+
+def evaluate_compiled_constraints(
+    compiled: list[tuple[str, ast.Expression]], record: dict[str, Any]
+) -> list[str]:
+    """Return violated constraint expressions, using pre-parsed ASTs (same semantics as check_constraints)."""
+    violated: list[str] = []
+    for expr, tree in compiled:
+        try:
+            ok = bool(_eval_node(tree, record))
+        except (KeyError, TypeError, ZeroDivisionError):
+            ok = False
+        if not ok:
+            violated.append(expr)
+    return violated

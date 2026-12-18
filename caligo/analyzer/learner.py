@@ -22,6 +22,7 @@ from typing import Any
 
 import numpy as np
 from scipy import stats
+from scipy.special import ndtri
 
 from caligo.core.schema import (
     CPTDependency,
@@ -44,16 +45,24 @@ from caligo.privacy.engine import (
 
 
 def _histogram_cdf(x: np.ndarray, edges: np.ndarray, probs: np.ndarray) -> np.ndarray:
-    """Evaluate piecewise-linear CDF of a histogram distribution at points x."""
-    cdf = np.zeros_like(x, dtype=float)
+    """Evaluate piecewise-linear CDF of a histogram distribution at points x (vectorized)."""
+    x = np.asarray(x, dtype=float)
+    edges = np.asarray(edges, dtype=float)
     cum = np.concatenate([[0.0], np.cumsum(probs)])
-    for i in range(len(probs)):
-        lo, hi = edges[i], edges[i + 1]
-        in_bin = (x >= lo) & (x < hi)
-        if hi > lo:
-            cdf[in_bin] = cum[i] + probs[i] * ((x[in_bin] - lo) / (hi - lo))
-        else:
-            cdf[in_bin] = cum[i + 1]
+    n_bins = len(probs)
+    # Bin i covers [edges[i], edges[i+1]); later bins overwrite earlier ones, as in the sequential loop.
+    idx = np.searchsorted(edges, x, side="right") - 1
+    idx = np.clip(idx, 0, n_bins - 1)
+    lo = edges[idx]
+    hi = edges[idx + 1]
+    width = hi - lo
+    safe_width = np.where(width > 0, width, 1.0)
+    inside = (x >= lo) & (x < hi)
+    interp = cum[idx] + probs[idx] * ((x - lo) / safe_width)
+    degenerate = cum[idx + 1]
+    cdf = np.where(inside, np.where(width > 0, interp, degenerate), 0.0)
+    # Points below the first edge are outside every bin (and idx was clipped to 0).
+    cdf = np.where(x < edges[0], 0.0, cdf)
     cdf[x >= edges[-1]] = 1.0
     return cdf
 
@@ -116,7 +125,7 @@ def _ad_passes(values: np.ndarray, dist_name: str) -> bool:
             if vmax <= vmin:
                 return False
             u = np.clip((values - vmin) / (vmax - vmin), 1e-4, 1.0 - 1e-4)
-            z = stats.norm.ppf(u)
+            z = ndtri(u)
             res = stats.anderson(z, dist="norm", method="interpolate")
             return bool(res.pvalue >= 0.05)
     except Exception:
@@ -236,41 +245,56 @@ def _cramers_v(xs: list[Any], ys: list[Any]) -> float:
 def _eta_squared(cats: list[Any], nums: list[Any]) -> float:
     """Compute ANOVA eta-squared (variance of continuous target explained by categorical parent)."""
     groups: dict[Any, list[float]] = defaultdict(list)
-    all_vals: list[float] = []
     for c, y in zip(cats, nums):
         if c is not None and isinstance(y, (int, float)) and not isinstance(y, bool):
             groups[c].append(float(y))
-            all_vals.append(float(y))
-    if len(groups) < 2 or len(all_vals) < 15:
+    n_total = sum(len(g) for g in groups.values())
+    if len(groups) < 2 or n_total < 15:
         return 0.0
+    all_vals = np.concatenate([np.asarray(g, dtype=float) for g in groups.values()])
     grand_mean = float(np.mean(all_vals))
-    ss_total = sum((v - grand_mean) ** 2 for v in all_vals)
+    ss_total = float(np.sum((all_vals - grand_mean) ** 2))
     if ss_total <= 1e-12:
         return 0.0
-    ss_between = sum(len(g) * (float(np.mean(g)) - grand_mean) ** 2 for g in groups.values())
+    ss_between = 0.0
+    for g in groups.values():
+        ss_between += len(g) * (float(np.mean(g)) - grand_mean) ** 2
     return float(ss_between / ss_total)
 
 
+def _numeric_column(values: list[Any]) -> np.ndarray:
+    """Convert a raw column to float array with non-numeric / boolean / missing entries as NaN."""
+    return np.array(
+        [float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else np.nan for v in values],
+        dtype=float,
+    )
+
+
 def _fit_gaussian_copula_matrix(
-    records: list[dict[str, Any]], fields: list[str]
+    records: list[dict[str, Any]],
+    fields: list[str],
+    columns: dict[str, list[Any]] | None = None,
+    row_index: np.ndarray | None = None,
 ) -> np.ndarray:
-    """Estimate Gaussian Copula correlation matrix via empirical rank-CDF -> norm.ppf."""
+    """Estimate Gaussian Copula correlation matrix via empirical rank-CDF -> norm.ppf.
+
+    ``columns`` may supply pre-extracted raw columns (one list per field) to avoid re-scanning
+    ``records``; ``row_index`` optionally restricts the estimation to a subset of rows.
+    """
     cols = []
     for f in fields:
-        arr = np.array(
-            [
-                float(r[f]) if isinstance(r.get(f), (int, float)) and not isinstance(r.get(f), bool) else np.nan
-                for r in records
-            ],
-            dtype=float,
-        )
+        if columns is not None and f in columns:
+            raw = columns[f] if row_index is None else [columns[f][i] for i in row_index]
+        else:
+            raw = [r.get(f) for r in records]
+        arr = _numeric_column(raw)
         # Impute NaNs with column median for copula estimation
         med = float(np.nanmedian(arr)) if not np.all(np.isnan(arr)) else 0.0
         arr = np.where(np.isnan(arr), med, arr)
         # Empirical rank CDF mapped to (0, 1) -> standard normal latent space
         ranks = stats.rankdata(arr, method="average")
         u = ranks / (len(arr) + 1.0)
-        z = stats.norm.ppf(np.clip(u, 1e-5, 1.0 - 1e-5))
+        z = ndtri(np.clip(u, 1e-5, 1.0 - 1e-5))
         cols.append(z)
 
     z_mat = np.vstack(cols)  # shape (d, n)
@@ -419,11 +443,13 @@ def learn_portable_model(
             raise ValueError(f"Entity '{ent_name}' has no records to learn from")
 
         field_names = [k for k in records[0].keys() if k not in excluded]
+        # Extract every column once per entity; reused by marginal fitting and dependency learning.
+        columns: dict[str, list[Any]] = {fname: [r.get(fname) for r in records] for fname in field_names}
         ent_fit_notes: dict[str, Any] = {}
         fields: dict[str, FieldSpec] = {}
 
         for fname in field_names:
-            vals = [r.get(fname) for r in records]
+            vals = columns[fname]
             # Check FK reference across other entities
             fk_target = None
             if fname.endswith("_id") and fname != "id":
@@ -476,7 +502,7 @@ def learn_portable_model(
             for i in range(len(cat_fields)):
                 for j in range(i + 1, len(cat_fields)):
                     a, b = cat_fields[i], cat_fields[j]
-                    v = _cramers_v([r.get(a) for r in records], [r.get(b) for r in records])
+                    v = _cramers_v(columns[a], columns[b])
                     if v >= 0.15:
                         pairs_scored.append((v, a, b))
             pairs_scored.sort(reverse=True)
@@ -485,15 +511,15 @@ def learn_portable_model(
                     continue
                 allowed_parent = set(fields[parent].distribution.categories or [])  # type: ignore[union-attr]
                 allowed_target = set(fields[target].distribution.categories or [])  # type: ignore[union-attr]
+                allowed_parent_str = {str(c) for c in allowed_parent}
+                allowed_target_str = {str(c) for c in allowed_target}
                 cond_counts: dict[str, Counter[str]] = defaultdict(Counter)
-                for r in records:
-                    pv = r.get(parent)
-                    tv = r.get(target)
+                for pv, tv in zip(columns[parent], columns[target]):
                     if pv is None or tv is None:
                         continue
                     p_key = str(pv if pv in allowed_parent else "__OTHER__")
                     t_key = str(tv if tv in allowed_target else "__OTHER__")
-                    if p_key in {str(c) for c in allowed_parent} and t_key in {str(c) for c in allowed_target}:
+                    if p_key in allowed_parent_str and t_key in allowed_target_str:
                         cond_counts[p_key][t_key] += 1
                 table: dict[str, dict[str, float]] = {}
                 for p_key, ctr in cond_counts.items():
@@ -512,7 +538,7 @@ def learn_portable_model(
                 best_eta = 0.0
                 best_cat = None
                 for cat in cat_fields:
-                    eta = _eta_squared([r.get(cat) for r in records], [r.get(cf) for r in records])
+                    eta = _eta_squared(columns[cat], columns[cf])
                     if eta > best_eta:
                         best_eta = eta
                         best_cat = cat
@@ -522,11 +548,9 @@ def learn_portable_model(
                     for cat_val in allowed_cats:
                         sub_vals = np.array(
                             [
-                                float(r[cf])
-                                for r in records
-                                if r.get(best_cat) == cat_val
-                                and isinstance(r.get(cf), (int, float))
-                                and not isinstance(r.get(cf), bool)
+                                float(v)
+                                for c, v in zip(columns[best_cat], columns[cf])
+                                if c == cat_val and isinstance(v, (int, float)) and not isinstance(v, bool)
                             ],
                             dtype=float,
                         )
@@ -547,16 +571,22 @@ def learn_portable_model(
 
         # 3. Continuous-on-Continuous: Gaussian Copula (with optional per-category correlations)
         if len(cont_fields) >= 2:
-            corr = _fit_gaussian_copula_matrix(records, cont_fields)
+            corr = _fit_gaussian_copula_matrix(records, cont_fields, columns=columns)
             per_cat_corrs: dict[str, list[list[float]]] | None = None
             cond_field_for_copula: str | None = None
             if best_condition_parent:
                 allowed_cats = list(fields[best_condition_parent].distribution.categories or [])  # type: ignore[union-attr]
                 sub_corrs: dict[str, list[list[float]]] = {}
                 for cat_val in allowed_cats:
-                    sub_recs = [r for r in records if r.get(best_condition_parent) == cat_val]
-                    if len(sub_recs) >= max(20, len(cont_fields) * 4):
-                        sc = _fit_gaussian_copula_matrix(sub_recs, cont_fields)
+                    sub_idx = np.flatnonzero(
+                        np.fromiter(
+                            (c == cat_val for c in columns[best_condition_parent]),
+                            dtype=bool,
+                            count=len(records),
+                        )
+                    )
+                    if len(sub_idx) >= max(20, len(cont_fields) * 4):
+                        sc = _fit_gaussian_copula_matrix([], cont_fields, columns=columns, row_index=sub_idx)
                         sub_corrs[str(cat_val)] = [[round(float(x), 4) for x in row] for row in sc]
                 if len(sub_corrs) >= 2:
                     cond_field_for_copula = best_condition_parent

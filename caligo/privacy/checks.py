@@ -15,19 +15,96 @@ and do NOT constitute a formal Differential Privacy proof.
 from __future__ import annotations
 
 import json
+import math
 from collections import Counter
 from typing import Any
 
 import numpy as np
 
 
-def _canonical_record_key(rec: dict[str, Any], exclude_keys: set[str]) -> str:
-    filtered = {
-        k: (round(v, 4) if isinstance(v, float) else v)
-        for k, v in sorted(rec.items())
-        if k not in exclude_keys
-    }
-    return json.dumps(filtered, sort_keys=True, default=str)
+def _float_token(v: float) -> Any:
+    # json.dumps writes "-0.0" for negative zero, so keep its sign; NaN/Infinity are emitted as NaN/Infinity.
+    if v != v:  # NaN: distinct NaN objects must compare equal, as the JSON token "NaN" does
+        return "NaN"
+    if v == 0.0 and math.copysign(1.0, v) < 0:
+        return "-0.0"
+    return v
+
+
+def _canonical_value(v: Any) -> Any:
+    """Convert a JSON-like value into a hashable, type-tagged canonical form.
+
+    Mirrors ``json.dumps(..., sort_keys=True, default=str)`` equality semantics:
+    dicts are ordered by key, lists/tuples are equivalent, bools are distinct from ints,
+    ints and floats are distinct (``1`` vs ``1.0``), ``-0.0`` is distinct from ``0.0``, and non-serializable objects
+    fall back to ``str(v)``.
+    """
+    t = type(v)
+    if v is None:
+        return ("n",)
+    if t is bool:
+        return ("b", v)
+    if t is int:
+        return ("i", v)
+    if t is float:
+        return ("f", _float_token(v))
+    if t is str:
+        return ("s", v)
+    if t is dict:
+        return ("d", tuple(sorted(((_json_key(k), _canonical_value(val)) for k, val in v.items()), key=lambda kv: kv[0])))
+    if t is list or t is tuple:
+        return ("l", tuple(_canonical_value(x) for x in v))
+    if isinstance(v, bool):
+        return ("b", bool(v))
+    if isinstance(v, int):
+        return ("i", int(v))
+    if isinstance(v, float):
+        return ("f", _float_token(float(v)))
+    if isinstance(v, str):
+        return ("s", str(v))
+    if isinstance(v, dict):
+        return ("d", tuple(sorted(((_json_key(k), _canonical_value(val)) for k, val in v.items()), key=lambda kv: kv[0])))
+    if isinstance(v, (list, tuple)):
+        return ("l", tuple(_canonical_value(x) for x in v))
+    return ("s", str(v))
+
+
+def _json_key(k: Any) -> str:
+    """JSON object keys are coerced to strings exactly as json.dumps does."""
+    if isinstance(k, str):
+        return k
+    if k is None:
+        return "null"
+    if isinstance(k, bool):
+        return "true" if k else "false"
+    if isinstance(k, int):
+        return int.__repr__(k)
+    if isinstance(k, float):
+        return json.dumps(k)
+    raise TypeError(f"keys must be str, int, float, bool or None, not {type(k).__name__}")
+
+
+def _canonical_record_key(rec: dict[str, Any], exclude_keys: set[str]) -> Any:
+    """Canonical hashable key for a record; top-level floats are rounded to 4 decimals."""
+    try:
+        return tuple(
+            sorted(
+                (
+                    (k, _canonical_value(round(v, 4) if isinstance(v, float) else v))
+                    for k, v in rec.items()
+                    if k not in exclude_keys
+                ),
+                key=lambda kv: kv[0],
+            )
+        )
+    except TypeError:
+        # Unusual key types that cannot be ordered like json: fall back to the JSON string key.
+        filtered = {
+            k: (round(v, 4) if isinstance(v, float) else v)
+            for k, v in sorted(rec.items())
+            if k not in exclude_keys
+        }
+        return json.dumps(filtered, sort_keys=True, default=str)
 
 
 def compute_exact_match_rate(
@@ -61,7 +138,12 @@ def _numeric_matrix(
     return np.array(rows, dtype=float)
 
 
-def _min_l2_distances(query: np.ndarray, ref: np.ndarray, exclude_self: bool = False, chunk_size: int = 512) -> np.ndarray:
+_KDTREE_MAX_DIM = 20
+
+
+def _min_l2_distances_cdist(
+    query: np.ndarray, ref: np.ndarray, exclude_self: bool = False, chunk_size: int = 512
+) -> np.ndarray:
     """Chunked nearest-neighbor Euclidean distances (via cdist, exact 0.0 on identical rows)."""
     from scipy.spatial.distance import cdist
 
@@ -75,6 +157,60 @@ def _min_l2_distances(query: np.ndarray, ref: np.ndarray, exclude_self: bool = F
             dists[np.arange(end - start), idx] = np.inf
         mins[start:end] = np.min(dists, axis=1)
     return mins
+
+
+def _min_l2_distances(query: np.ndarray, ref: np.ndarray, exclude_self: bool = False, chunk_size: int = 512) -> np.ndarray:
+    """Nearest-neighbor Euclidean distances from each query row to ``ref``.
+
+    Fast path uses ``scipy.spatial.cKDTree``. Falls back to chunked ``cdist`` when the
+    dimensionality is high, the inputs contain non-finite values, or the tree query fails.
+    With ``exclude_self=True`` (query is ``ref``), the row's own index is excluded, exactly
+    as the brute-force implementation does.
+    """
+    n_q = query.shape[0]
+    if n_q == 0:
+        return np.empty(0, dtype=float)
+    n_ref = ref.shape[0]
+    if n_ref == 0 or (exclude_self and n_ref <= 1):
+        return np.full(n_q, np.inf, dtype=float)
+    dim = ref.shape[1] if ref.ndim == 2 else 1
+    if dim <= _KDTREE_MAX_DIM and np.all(np.isfinite(query)) and np.all(np.isfinite(ref)):
+        try:
+            from scipy.spatial import cKDTree
+
+            tree = cKDTree(np.ascontiguousarray(ref, dtype=float))
+            q = np.ascontiguousarray(query, dtype=float)
+            if not exclude_self:
+                dists, idx = tree.query(q, k=1)
+                dists = np.asarray(dists, dtype=float)
+                idx = np.asarray(idx)
+                # Guarantee exact 0.0 for identical rows (bootstrap copies), independent of tree arithmetic.
+                exact = np.all(ref[idx] == query, axis=1)
+                dists[exact] = 0.0
+                return dists
+            k = min(2, n_ref)
+            dists, idx = tree.query(q, k=k)
+            dists = np.atleast_2d(np.asarray(dists, dtype=float))
+            idx = np.atleast_2d(np.asarray(idx))
+            if dists.shape[0] != n_q:
+                dists, idx = dists.T, idx.T
+            rows = np.arange(n_q)[:, None]
+            # Exclude only the same index (duplicate rows at other indices still count, distance 0).
+            masked = np.where(idx == rows, np.inf, dists)
+            best = np.min(masked, axis=1)
+            # If the self index was not among the k returned neighbours, some other row was closer
+            # or tied at distance 0 among duplicates; the nearest returned distance is then valid.
+            self_seen = np.any(idx == rows, axis=1)
+            best = np.where(self_seen, best, np.min(dists, axis=1))
+            same = np.zeros(n_q, dtype=bool)
+            for j in range(k):
+                valid = (idx[:, j] != rows[:, 0]) & (idx[:, j] < n_ref)
+                same |= valid & np.all(ref[np.minimum(idx[:, j], n_ref - 1)] == query, axis=1)
+            best[same] = 0.0
+            return best
+        except Exception:
+            pass
+    return _min_l2_distances_cdist(query, ref, exclude_self=exclude_self, chunk_size=chunk_size)
 
 
 def compute_dcr_ratio(
