@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caligo — Synthetic Data Platform</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>Caligo</strong>
+      <span class="badge">v0.1.0 · Offline-First</span>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="models">1. Models &amp; Design</button>
+      <button class="tab" data-tab="learn">2. Learn (Analyzer)</button>
+      <button class="tab" data-tab="inspect">3. Schema &amp; Relations</button>
+      <button class="tab" data-tab="generate">4. Generate &amp; Mock API</button>
+      <button class="tab" data-tab="evaluate">5. Evaluation Center</button>
+    </nav>
+    <div class="header-actions">
+      <button id="btn-demo" class="btn secondary">Load Demo Model</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden"></div>
+
+    <!-- TAB 1: MODELS & DESIGN -->
+    <section id="tab-models" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2>Saved Portable Models</h2>
+            <button id="btn-refresh-models" class="btn small">Refresh</button>
+          </div>
+          <div id="models-list" class="list">Loading...</div>
+        </div>
+
+        <div class="card">
+          <h2>Design / Import Portable Model (YAML or JSON)</h2>
+          <p class="muted">Create a new revision from a declarative specification or import a <code>.caligo.yaml</code> file.</p>
+          <textarea id="design-yaml" rows="16" placeholder="Paste portable model YAML or JSON here..."></textarea>
+          <div class="row">
+            <button id="btn-design-save" class="btn primary">Save Design Model</button>
+            <button id="btn-import-model" class="btn secondary">Import Artifact</button>
+            <button id="btn-load-template" class="btn small">Insert Starter YAML</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: LEARN (ANALYZER) -->
+    <section id="tab-learn" class="panel">
+      <div class="card">
+        <h2>Learn Portable Model from Data (Analyzer)</h2>
+        <p class="muted">Fits Normal / Uniform / Exponential marginals via KS + Anderson-Darling (with iterative Histogram fallback), Gaussian Copula, CPT, Conditional Distributions, and Privacy masking.</p>
+        <div class="form-row">
+          <label>Model ID <input id="learn-model-id" value="learned_employees" /></label>
+          <label>Entity Name <input id="learn-entity" value="employees" /></label>
+          <label>Input Format
+            <select id="learn-format">
+              <option value="json">JSON (records or multi-table)</option>
+              <option value="csv">CSV</option>
+            </select>
+          </label>
+          <label>Privacy Profile
+            <select id="learn-profile">
+              <option value="balanced" selected>balanced (default)</option>
+              <option value="fidelity">fidelity (minimal noise)</option>
+              <option value="privacy">privacy (strong clipping &amp; noise)</option>
+            </select>
+          </label>
+        </div>
+        <textarea id="learn-data" rows="12" placeholder="Paste JSON records, multi-table JSON, or CSV..."></textarea>
+        <div class="row">
+          <button id="btn-learn-run" class="btn primary">Run Analyzer &amp; Save Model</button>
+          <button id="btn-learn-sample" class="btn secondary">Fill Sample Source Dataset</button>
+        </div>
+        <pre id="learn-output" class="code-out hidden"></pre>
+      </div>
+    </section>
+
+    <!-- TAB 3: SCHEMA & RELATIONSHIPS INSPECTOR -->
+    <section id="tab-inspect" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Schema, Distributions &amp; Relationships Inspector</h2>
+          <div class="row">
+            <select id="inspect-model-select"></select>
+            <button id="btn-inspect-load" class="btn primary small">Inspect</button>
+            <button id="btn-export-yaml" class="btn secondary small">Export .caligo.yaml</button>
+          </div>
+        </div>
+        <div id="inspect-body" class="inspect-body">Select a model to inspect.</div>
+      </div>
+    </section>
+
+    <!-- TAB 4: GENERATE & MOCK API -->
+    <section id="tab-generate" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>Batch &amp; Conditional Generation</h2>
+          <div class="form-row">
+            <label>Model <select id="gen-model-select"></select></label>
+            <label>Entity <select id="gen-entity-select"></select></label>
+            <label>Rows <input id="gen-size" type="number" value="20" min="1" max="5000" /></label>
+            <label>Seed <input id="gen-seed" type="number" value="42" min="0" /></label>
+          </div>
+          <label>Optional Conditional Query (e.g. <code>age_gt=40&amp;role_eq=Engineer</code>)
+            <input id="gen-conditions" placeholder="age_gt=35" />
+          </label>
+          <div class="row">
+            <button id="btn-gen-run" class="btn primary">Generate</button>
+            <button id="btn-gen-download" class="btn secondary">Download JSON</button>
+          </div>
+          <div id="gen-meta" class="muted"></div>
+          <pre id="gen-output" class="code-out"></pre>
+        </div>
+
+        <div class="card">
+          <h2>Stateless Record-by-ID (Deterministic Seed per Record)</h2>
+          <p class="muted">Generates a single record directly from <code>(model_digest, entity, seed, record_id)</code> without materializing prior records.</p>
+          <div class="form-row">
+            <label>Record ID <input id="rec-id" type="number" value="7" min="1" /></label>
+            <label>Seed <input id="rec-seed" type="number" value="42" min="0" /></label>
+          </div>
+          <div class="row">
+            <button id="btn-rec-fetch" class="btn primary">Fetch Deterministic Record</button>
+          </div>
+          <pre id="rec-output" class="code-out"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: EVALUATION CENTER -->
+    <section id="tab-evaluate" class="panel">
+      <div class="card">
+        <div class="card-head">
+          <h2>Evaluation &amp; Explainability Center</h2>
+          <div class="row">
+            <select id="eval-model-select"></select>
+            <label class="inline">Seed <input id="eval-seed" type="number" value="42" min="0" style="width:80px" /></label>
+            <button id="btn-eval-offline" class="btn secondary">Evaluate (Model-Only Offline)</button>
+            <button id="btn-eval-source" class="btn primary">Evaluate vs Source Data</button>
+          </div>
+        </div>
+        <p class="muted">Evaluates statistical fidelity (KS &le; 0.10, TVD &le; 0.10, Correlation Error &le; 0.10, Conditional Error &le; 0.15, Coverage &ge; 95%), privacy (Exact Match = 0, DCR &ge; 0.90, Outlier Leakage = 0%), and correctness (Determinism &amp; Validity = 100%).</p>
+        <div id="eval-summary"></div>
+        <div id="eval-cards" class="cards-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

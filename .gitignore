@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime data
+data/
+*.caligo.tmp
+
+# OS / Editors
+.DS_Store
+.vscode/
+.idea/
+
+# Local downloaded reference specs
+docs/reference/
+.tmp_smoke/
