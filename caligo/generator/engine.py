@@ -31,7 +31,7 @@ from caligo.core.schema import (
     GenerationPolicy,
     PortableModel,
 )
-from caligo.core.semantic import generate_semantic
+from caligo.core.semantic import email_from_full_name, generate_semantic
 from caligo.privacy.engine import project_to_psd_correlation
 
 
@@ -387,8 +387,29 @@ def _generate_single_attempt(
         else:
             record[dep.target] = _sample_field_independent(dep.target, fspec, rng, record_index, parent_counts)
 
+    _align_email_with_name(entity, record, record_index)
+
     # Preserve canonical field ordering
     return {fname: record.get(fname) for fname in entity.fields}
+
+
+def _align_email_with_name(entity: EntitySpec, record: dict[str, Any], record_index: int) -> None:
+    """Make 'email'-generated fields consistent with the record's full name.
+
+    If the entity has exactly one field produced by the full_name generator,
+    every field produced by the email generator is derived from that name.
+    The derivation is a pure function of the generated name and record index, so
+    per-record determinism and stateless record-by-ID generation are preserved.
+    """
+    name_fields = [f for f, fs in entity.fields.items() if fs.generator == "full_name"]
+    if len(name_fields) != 1:
+        return
+    full_name = record.get(name_fields[0])
+    if not isinstance(full_name, str) or not full_name.strip():
+        return
+    for fname, fspec in entity.fields.items():
+        if fspec.generator == "email" and isinstance(record.get(fname), str):
+            record[fname] = email_from_full_name(full_name, record_index)
 
 
 def generate_record(

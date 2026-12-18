@@ -114,52 +114,80 @@ document.getElementById("btn-demo").addEventListener("click", async () => {
   }
 });
 
+const STARTER_TOML = `version = "1.0"
+model_id = "custom_users"
+description = "Minimal designed model with Gaussian Copula and constraints"
+
+[entities.users]
+count = 50
+constraints = ["age >= 18", "spend >= 0"]
+
+[entities.users.fields.id]
+type = "integer"
+primary_key = true
+
+[entities.users.fields.full_name]
+type = "string"
+generator = "full_name"
+pii = true
+
+[entities.users.fields.email]
+type = "string"
+generator = "email"
+pii = true
+
+[entities.users.fields.tier]
+type = "categorical"
+
+[entities.users.fields.tier.distribution]
+kind = "categorical"
+categories = ["Free", "Pro", "Enterprise"]
+probabilities = [0.5, 0.35, 0.15]
+
+[entities.users.fields.age]
+type = "integer"
+min = 18
+max = 70
+
+[entities.users.fields.age.distribution]
+kind = "normal"
+mean = 34
+std = 9
+min = 18
+max = 70
+
+[entities.users.fields.spend]
+type = "float"
+min = 0
+max = 5000
+decimals = 2
+
+[entities.users.fields.spend.distribution]
+kind = "exponential"
+rate = 0.004
+loc = 10
+min = 0
+max = 5000
+
+[[entities.users.dependencies]]
+type = "gaussian_copula"
+fields = ["age", "spend"]
+correlation_matrix = [[1.0, 0.55], [0.55, 1.0]]
+`;
+
 document.getElementById("btn-load-template").addEventListener("click", () => {
-  document.getElementById("design-yaml").value = `version: "1.0"
-model_id: custom_users
-description: Minimal designed model with Gaussian Copula and constraints
-entities:
-  users:
-    count: 50
-    fields:
-      id: { type: integer, primary_key: true }
-      full_name: { type: string, generator: full_name, pii: true }
-      tier:
-        type: categorical
-        distribution:
-          kind: categorical
-          categories: [Free, Pro, Enterprise]
-          probabilities: [0.5, 0.35, 0.15]
-      age:
-        type: integer
-        min: 18
-        max: 70
-        distribution: { kind: normal, mean: 34, std: 9, min: 18, max: 70 }
-      spend:
-        type: float
-        min: 0
-        max: 5000
-        decimals: 2
-        distribution: { kind: exponential, rate: 0.004, loc: 10, min: 0, max: 5000 }
-    dependencies:
-      - type: gaussian_copula
-        fields: [age, spend]
-        correlation_matrix:
-          - [1.0, 0.55]
-          - [0.55, 1.0]
-    constraints:
-      - age >= 18
-      - spend >= 0`;
+  document.getElementById("design-text").value = STARTER_TOML;
 });
 
 document.getElementById("btn-design-save").addEventListener("click", async () => {
-  const yaml_text = document.getElementById("design-yaml").value.trim();
-  if (!yaml_text) return toast("Paste YAML or JSON first");
+  const text = document.getElementById("design-text").value.trim();
+  if (!text) return toast("Paste TOML or JSON first");
+  const body = text.startsWith("{") ? { json_text: text } : { toml_text: text };
   try {
     const res = await api("/api/v1/models/design", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ yaml_text }),
+      body: JSON.stringify(body),
     });
     toast(`Saved ${res.model.model_id} v${res.model.revision}`);
     await refreshModels();
@@ -169,8 +197,8 @@ document.getElementById("btn-design-save").addEventListener("click", async () =>
 });
 
 document.getElementById("btn-import-model").addEventListener("click", async () => {
-  const content = document.getElementById("design-yaml").value.trim();
-  if (!content) return toast("Paste exported .caligo.yaml content first");
+  const content = document.getElementById("design-text").value.trim();
+  if (!content) return toast("Paste exported .caligo.toml or .caligo.json content first");
   try {
     const res = await api("/api/v1/models/import", {
       method: "POST",
@@ -288,21 +316,24 @@ document.getElementById("btn-inspect-load").addEventListener("click", () => {
   inspectModel(document.getElementById("inspect-model-select").value);
 });
 
-document.getElementById("btn-export-yaml").addEventListener("click", async () => {
+async function exportModel(fmt) {
   const mid = document.getElementById("inspect-model-select").value;
   if (!mid) return;
   try {
-    const yamlText = await api(`/api/v1/models/${mid}/export?format=yaml`);
-    const blob = new Blob([yamlText], { type: "application/x-yaml" });
+    const text = await api(`/api/v1/models/${mid}/export?format=${fmt}`);
+    const blob = new Blob([text], { type: fmt === "json" ? "application/json" : "application/toml" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
-    a.download = `${mid}.caligo.yaml`;
+    a.download = `${mid}.caligo.${fmt}`;
     a.click();
-    toast(`Exported ${mid}.caligo.yaml`);
+    toast(`Exported ${mid}.caligo.${fmt}`);
   } catch (e) {
     toast("Export failed: " + e.message);
   }
-});
+}
+
+document.getElementById("btn-export-toml").addEventListener("click", () => exportModel("toml"));
+document.getElementById("btn-export-json").addEventListener("click", () => exportModel("json"));
 
 // Generate tab
 document.getElementById("btn-gen-run").addEventListener("click", async () => {

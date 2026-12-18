@@ -29,26 +29,85 @@
 
     <!-- TAB 1: MODELS & DESIGN -->
     <section id="tab-models" class="panel active">
-      <div class="grid-2">
-        <div class="card">
-          <div class="card-head">
-            <h2>Saved Portable Models</h2>
-            <button id="btn-refresh-models" class="btn small">Refresh</button>
-          </div>
-          <div id="models-list" class="list">Loading...</div>
+      <div class="card">
+        <div class="card-head">
+          <h2>Saved Portable Models</h2>
+          <button id="btn-refresh-models" class="btn small">Refresh</button>
+        </div>
+        <div id="models-list" class="list">Loading...</div>
+      </div>
+
+      <!-- Interactive model builder -->
+      <div class="card" id="builder">
+        <div class="card-head">
+          <h2>Design a New Model (Schema Builder)</h2>
+          <button id="btn-builder-example" class="btn small">Load Example</button>
+        </div>
+        <p class="muted">Define each field independently (type, range, distribution), then add relationships between fields: correlation for continuous–continuous (Gaussian Copula), an affinity / conditional-probability grid for categorical–categorical (CPT), and per-category distributions for categorical→continuous. The result is saved as a portable <code>.caligo.toml</code> model.</p>
+
+        <div class="form-row">
+          <label>Model ID <input id="b-model-id" value="my_model" /></label>
+          <label>Description <input id="b-description" placeholder="Optional" /></label>
+          <label>Entity Name <input id="b-entity" value="records" /></label>
+          <label>Default Rows <input id="b-count" type="number" value="100" min="1" /></label>
         </div>
 
-        <div class="card">
-          <h2>Design / Import Portable Model (YAML or JSON)</h2>
-          <p class="muted">Create a new revision from a declarative specification or import a <code>.caligo.yaml</code> file.</p>
-          <textarea id="design-yaml" rows="16" placeholder="Paste portable model YAML or JSON here..."></textarea>
-          <div class="row">
-            <button id="btn-design-save" class="btn primary">Save Design Model</button>
-            <button id="btn-import-model" class="btn secondary">Import Artifact</button>
-            <button id="btn-load-template" class="btn small">Insert Starter YAML</button>
+        <h3>1. Fields</h3>
+        <div id="b-fields"></div>
+        <div class="row"><button id="btn-b-add-field" class="btn secondary small">+ Add Field</button></div>
+
+        <h3>2. Relationships</h3>
+
+        <div class="rel-block">
+          <div class="card-head">
+            <strong>Continuous ↔ Continuous — correlation (Gaussian Copula)</strong>
+            <button id="btn-b-add-corr" class="btn secondary small">+ Add Correlation</button>
           </div>
+          <p class="muted">Each pair gets a correlation strength between −1 and 1. Pairs sharing fields are combined into one correlation matrix.</p>
+          <div id="b-corr"></div>
+          <div id="b-corr-matrix"></div>
         </div>
+
+        <div class="rel-block">
+          <div class="card-head">
+            <strong>Categorical ↔ Categorical — affinity / conditional probability grid (CPT)</strong>
+            <button id="btn-b-add-cpt" class="btn secondary small">+ Add Affinity Grid</button>
+          </div>
+          <p class="muted">Rows are parent categories, columns are child categories. Enter affinity weights (0 = almost never … 10 = very strong); each row is normalized to probabilities.</p>
+          <div id="b-cpt"></div>
+        </div>
+
+        <div class="rel-block">
+          <div class="card-head">
+            <strong>Categorical → Continuous — conditional distribution</strong>
+            <button id="btn-b-add-cond" class="btn secondary small">+ Add Conditional Distribution</button>
+          </div>
+          <p class="muted">Choose a categorical parent and a continuous target; set the target's mean and standard deviation for each parent category.</p>
+          <div id="b-cond"></div>
+        </div>
+
+        <h3>3. Hard Constraints (optional)</h3>
+        <textarea id="b-constraints" rows="3" placeholder="One per line, e.g.&#10;age >= 18&#10;experience <= age - 18"></textarea>
+
+        <div class="row">
+          <button id="btn-b-preview" class="btn secondary">Preview .caligo.toml</button>
+          <button id="btn-b-save" class="btn primary">Save Designed Model</button>
+        </div>
+        <div id="b-errors" class="errors hidden"></div>
+        <pre id="b-preview" class="code-out hidden"></pre>
       </div>
+
+      <!-- Raw TOML / JSON (secondary) -->
+      <details class="card">
+        <summary><strong>Advanced: Design / Import from raw TOML or JSON</strong></summary>
+        <p class="muted">Paste a declarative TOML specification or an exported <code>.caligo.toml</code> / <code>.caligo.json</code> artifact.</p>
+        <textarea id="design-text" rows="16" placeholder="Paste portable model TOML or JSON here..."></textarea>
+        <div class="row">
+          <button id="btn-design-save" class="btn primary">Save Design Model</button>
+          <button id="btn-import-model" class="btn secondary">Import Artifact</button>
+          <button id="btn-load-template" class="btn small">Insert Starter TOML</button>
+        </div>
+      </details>
     </section>
 
     <!-- TAB 2: LEARN (ANALYZER) -->
@@ -90,7 +149,8 @@
           <div class="row">
             <select id="inspect-model-select"></select>
             <button id="btn-inspect-load" class="btn primary small">Inspect</button>
-            <button id="btn-export-yaml" class="btn secondary small">Export .caligo.yaml</button>
+            <button id="btn-export-toml" class="btn secondary small">Export .caligo.toml</button>
+            <button id="btn-export-json" class="btn secondary small">Export .caligo.json</button>
           </div>
         </div>
         <div id="inspect-body" class="inspect-body">Select a model to inspect.</div>
@@ -154,5 +214,6 @@
   </main>
 
   <script src="/static/app.js"></script>
+  <script src="/static/builder.js"></script>
 </body>
 </html>

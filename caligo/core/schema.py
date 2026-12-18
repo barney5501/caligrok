@@ -1,12 +1,12 @@
 """Canonical Data Model, Portable Model artifact, PrivacyPolicy, and GenerationPolicy.
 
 Aligned with Caligo System Specification and the 10.12 Detailed Specification PDF:
-- Unified declarative YAML/JSON representation for Learn, Design, and Hybrid modes.
+- Unified declarative TOML/JSON representation for Learn, Design, and Hybrid modes.
 - Continuous marginals: normal, uniform, exponential, lognormal, histogram fallback.
 - Multivariate dependencies: Gaussian Copula (including optional conditional correlation
   matrices), Conditional Probability Tables (CPT), and Conditional Distributions.
 - Relational (PK/FK references) and Nested (object / array) field support.
-- Safe serialization only (Pydantic v2 JSON/YAML; never pickle, never raw records/secrets).
+- Safe serialization only (Pydantic v2 TOML/JSON; never pickle, never raw records/secrets).
 """
 
 from __future__ import annotations
@@ -262,7 +262,7 @@ class ModelMetadata(BaseModel):
 
 
 class PortableModel(BaseModel):
-    """Top-level portable model artifact (.caligo.yaml / .caligo.json)."""
+    """Top-level portable model artifact (.caligo.toml / .caligo.json)."""
 
     version: str = "1.0"
     model_id: str = Field(min_length=1, pattern=r"^[a-zA-Z0-9_-]+$")

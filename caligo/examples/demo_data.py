@@ -6,6 +6,8 @@ from typing import Any
 
 import numpy as np
 
+from caligo.core.semantic import FIRST_NAMES, LAST_NAMES, email_from_full_name
+
 from caligo.core.schema import (
     CPTDependency,
     ConditionalDistributionDependency,
@@ -154,6 +156,11 @@ def build_demo_source_dataset(n_employees: int = 200, seed: int = 1234) -> dict[
     L = np.linalg.cholesky(cov)
 
     for i in range(1, n_employees + 1):
+        # Synthetic source names; the email is derived from the same name.
+        full_name = (
+            f"{FIRST_NAMES[int(rng.integers(0, len(FIRST_NAMES)))]} "
+            f"{LAST_NAMES[int(rng.integers(0, len(LAST_NAMES)))]}"
+        )
         role = str(rng.choice(roles, p=role_probs))
         sen_probs = {"Engineer": [0.25, 0.4, 0.35], "Data Scientist": [0.2, 0.45, 0.35], "QA": [0.4, 0.4, 0.2], "Product": [0.15, 0.45, 0.4]}[role]
         seniority = str(rng.choice(["Junior", "Mid", "Senior"], p=sen_probs))
@@ -166,8 +173,8 @@ def build_demo_source_dataset(n_employees: int = 200, seed: int = 1234) -> dict[
 
         emps.append({
             "id": i,
-            "full_name": f"RealPerson {i}",
-            "email": f"person{i}@realcorp.internal",
+            "full_name": full_name,
+            "email": email_from_full_name(full_name, i),
             "department_id": int(rng.integers(1, len(depts) + 1)),
             "role": role,
             "seniority": seniority,

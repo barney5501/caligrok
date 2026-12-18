@@ -22,8 +22,8 @@ def test_full_api_lifecycle(tmp_path: Path):
     assert r.status_code == 200
     demo_source = r.json()["sample_source_data"]
 
-    # 3. Export portable YAML and re-import under a new revision (round-trip)
-    exp = client.get("/api/v1/models/employee_management/export?format=yaml")
+    # 3. Export portable TOML and re-import under a new revision (round-trip)
+    exp = client.get("/api/v1/models/employee_management/export?format=toml")
     assert exp.status_code == 200
     assert "employee_management" in exp.text
 

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import uuid
 import numpy as np
 
@@ -88,3 +89,13 @@ def generate_semantic(generator_name: str, rng: np.random.Generator, index: int 
         num = int(rng.integers(10000, 99999))
         return f"CAL-{num}"
     return f"syn_{generator_name}_{index}"
+
+
+def email_from_full_name(full_name: str, record_index: int) -> str:
+    """Derive a deterministic synthetic email from a record's full name.
+
+    Example: ("Itay Azulay", 7) -> "itay.azulay7@synthetic.caligo.local".
+    """
+    parts = [re.sub(r"[^a-z0-9]", "", part.lower()) for part in full_name.split()]
+    local = ".".join(p for p in parts if p) or "user"
+    return f"{local}{record_index}@synthetic.caligo.local"

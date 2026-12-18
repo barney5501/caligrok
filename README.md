@@ -6,7 +6,7 @@
 
 - **Three Modeling Modes (Unified Portable Format)**:
   - **Learn (Analyzer)**: Infers schemas, univariate marginals, multivariate dependencies, relational FKs, and nested structures from CSV or JSON.
-  - **Design**: Declarative YAML/JSON model creation without source records.
+  - **Design**: Declarative TOML/JSON model creation without source records, via the interactive Web UI **Schema Builder** or raw TOML/JSON.
   - **Hybrid**: Learn from data, inspect/edit the portable model, and save immutable revisions.
 - **Faithful Statistical Modeling (per 10.12 Specification)**:
   - Continuous marginals fitted via `scipy.stats` (`normal`, `uniform`, `exponential`) using **Kolmogorov–Smirnov (KS)** and **Anderson–Darling (AD)** goodness-of-fit, falling back to **iterative Histogram-Based Sampling**.
@@ -42,10 +42,10 @@ Open `http://127.0.0.1:8000/` for the minimal offline-first Web UI, or `http://1
 ## Standalone Offline CLI
 
 ```bash
-caligo analyze  --input sample.csv --output model.caligo.yaml --model-id demo --profile balanced
-caligo validate --model model.caligo.yaml
-caligo generate --model model.caligo.yaml --rows 100 --seed 42 --output synthetic.json
-caligo evaluate --model model.caligo.yaml --source source.json --seed 42
+caligo analyze  --input sample.csv --output model.caligo.toml --model-id demo --profile balanced
+caligo validate --model model.caligo.toml
+caligo generate --model model.caligo.toml --rows 100 --seed 42 --output synthetic.json
+caligo evaluate --model model.caligo.toml --source source.json --seed 42
 ```
 
 ## Key REST API Endpoints
@@ -53,11 +53,12 @@ caligo evaluate --model model.caligo.yaml --source source.json --seed 42
 ### Versioned Management & Evaluation API (`/api/v1`)
 - `GET  /api/v1/health` — Health check
 - `GET  /api/v1/models` — List saved models
-- `POST /api/v1/models/design` — Save designed model (JSON or YAML)
+- `POST /api/v1/models/design` — Save designed model (JSON object, `toml_text`, or `json_text`)
+- `POST /api/v1/models/preview` — Validate a designed model and return its TOML without saving
 - `POST /api/v1/models/learn` — Learn model from CSV or JSON with `PrivacyPolicy`
 - `GET  /api/v1/models/{model_id}` — Inspect model & sanitizer audit
-- `GET  /api/v1/models/{model_id}/export?format=yaml|json` — Export portable artifact
-- `POST /api/v1/models/import` — Safely import & validate portable artifact
+- `GET  /api/v1/models/{model_id}/export?format=toml|json` — Export portable artifact
+- `POST /api/v1/models/import` — Safely import & validate portable TOML or JSON artifact
 - `POST /api/v1/models/{model_id}/validate` — Run Model Sanitizer
 - `POST /api/v1/models/{model_id}/generate` — Deterministic batch generation
 - `GET  /api/v1/models/{model_id}/entities/{entity}/record/{record_id}?seed=42` — Stateless record-by-ID
@@ -69,6 +70,20 @@ caligo evaluate --model model.caligo.yaml --source source.json --seed 42
 - `GET /entities/{id}/generate?size=100&seed=2260&age_gt=40` — Batch & conditional generation
 - `GET /entities/{id}/record/{record_id}?seed=2260` — Stateless deterministic record
 - `GET /entities/{id}/config` — Retrieve entity portable configuration
+
+## Portable Model Format
+
+TOML is the primary portable format (`.caligo.toml`), matching the configuration examples in the "אפיון נורמלי" spec; JSON (`.caligo.json`) remains a secondary option. TOML has no null value, so unset optional fields are omitted on write and restored from their defaults on load; `model -> TOML -> model` round trips preserve exact equality and `model_digest`. Reading uses stdlib `tomllib`, writing uses `tomli-w`.
+
+## Schema Builder (Web UI, Tab 1)
+
+- **Fields** defined independently: name, type (`integer`, `float`, `categorical`, `boolean`, `string`), distribution and parameters (`normal`: mean/std/min/max; `uniform`: low/high; `exponential`: rate/location/min/max; `categorical`: categories + optional probabilities; `string`: semantic generator such as `full_name`/`email`), primary-key and PII flags.
+- **Continuous ↔ continuous**: correlation pairs (−1…1), combined into one Gaussian Copula matrix and shown as a heatmap.
+- **Categorical ↔ categorical**: affinity grid (parent rows × child columns); each row's weights are normalized to the CPT probabilities.
+- **Categorical → continuous**: per-category mean/std of the target (conditional distribution).
+- Optional hard constraints, **Preview .caligo.toml**, and **Save Designed Model**. Raw TOML/JSON design and import remain available in a collapsed panel.
+
+Semantic consistency: when an entity has one `full_name` field, `email` fields are derived from that name (e.g. `Itay Azulay`, record 7 → `itay.azulay7@synthetic.caligo.local`).
 
 ## Project Layout
 

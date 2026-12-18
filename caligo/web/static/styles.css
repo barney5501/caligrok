@@ -142,3 +142,20 @@ th { background: #f1f5f9; }
 .pill.NOT_TESTED { background: var(--na-bg); color: var(--na); }
 
 .heatmap td { text-align: center; font-family: monospace; font-weight: 600; }
+
+/* Schema builder */
+.field-row, .rel-card { border: 1px solid var(--border); border-radius: 6px; padding: 10px; margin-top: 8px; background: #fbfcfe; }
+.field-head, .rel-row { display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap; }
+.field-head label, .rel-row label { min-width: 130px; }
+.field-params { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; align-items: flex-end; }
+.field-params label { min-width: 120px; }
+.field-params label.wide { min-width: 260px; flex: 1; }
+label.check { flex-direction: row; align-items: center; gap: 6px; min-width: auto; padding-bottom: 7px; }
+label.check input { width: auto; }
+.rel-block { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 12px; }
+.btn.danger { color: var(--fail); border-color: #fecaca; }
+.errors { margin-top: 10px; padding: 8px 12px; border-radius: 6px; background: var(--fail-bg); color: var(--fail); font-size: 13px; }
+.errors ul { margin: 4px 0 0 18px; padding: 0; }
+.grid-edit input { width: 80px; text-align: center; padding: 4px; }
+.grid-edit td { text-align: center; }
+details.card summary { cursor: pointer; font-size: 15px; }

@@ -1,20 +1,21 @@
-"""Local file-based Portable Model Registry with immutable revisions and safe YAML/JSON I/O.
+"""Local file-based Portable Model Registry with immutable revisions and safe TOML/JSON I/O.
 
-Never uses pickle or arbitrary code execution. Validates every model via Pydantic v2
-and verifies SHA-256 digest integrity on import/load.
+Portable artifacts are stored as `v<revision>.caligo.toml` (TOML is the primary
+format; JSON is supported for import/export). Never uses pickle or arbitrary code
+execution. Validates every model via Pydantic v2 and verifies SHA-256 digest
+integrity on import/load. Legacy `v<revision>.caligo.yaml` files from earlier
+versions are migrated to TOML once, on registry startup.
 """
 
 from __future__ import annotations
 
-import json
 import os
 import shutil
 from pathlib import Path
-from typing import Any, Literal
-
-import yaml
+from typing import Any
 
 from caligo.core.schema import PortableModel
+from caligo.core.serialization import ModelFormat, dumps_model, loads_model
 
 MAX_IMPORT_BYTES = 5 * 1024 * 1024  # 5 MB safety limit
 
@@ -26,12 +27,34 @@ def default_data_dir() -> Path:
     return Path(__file__).resolve().parents[2] / "data" / "models"
 
 
+def _migrate_legacy_yaml(root: Path) -> list[str]:
+    """Convert legacy .caligo.yaml revisions to .caligo.toml (skipped if PyYAML is absent)."""
+    legacy = sorted(root.glob("*/v*.caligo.yaml"))
+    if not legacy:
+        return []
+    try:
+        import yaml  # optional: only needed to read pre-TOML artifacts
+    except ImportError:
+        return []
+    migrated: list[str] = []
+    for path in legacy:
+        target = path.with_name(path.name.replace(".caligo.yaml", ".caligo.toml"))
+        if not target.exists():
+            raw = yaml.safe_load(path.read_text(encoding="utf-8"))
+            model = PortableModel.model_validate(raw)
+            target.write_text(dumps_model(model, "toml"), encoding="utf-8")
+        path.unlink()
+        migrated.append(str(target))
+    return migrated
+
+
 class ModelRegistry:
-    """Stores immutable PortableModel revisions as safe YAML files on disk."""
+    """Stores immutable PortableModel revisions as safe TOML files on disk."""
 
     def __init__(self, root_dir: Path | str | None = None) -> None:
         self.root = Path(root_dir) if root_dir else default_data_dir()
         self.root.mkdir(parents=True, exist_ok=True)
+        _migrate_legacy_yaml(self.root)
 
     def _model_dir(self, model_id: str) -> Path:
         if not model_id or "/" in model_id or ".." in model_id:
@@ -43,7 +66,7 @@ class ModelRegistry:
         if not mdir.exists():
             return []
         revs = []
-        for p in mdir.glob("v*.caligo.yaml"):
+        for p in mdir.glob("v*.caligo.toml"):
             try:
                 revs.append(int(p.name.split(".")[0][1:]))
             except ValueError:
@@ -60,9 +83,8 @@ class ModelRegistry:
         saved.revision = next_rev
         saved.model_digest = saved.compute_digest()
 
-        path = mdir / f"v{next_rev}.caligo.yaml"
-        payload = saved.model_dump(mode="json")
-        path.write_text(yaml.safe_dump(payload, sort_keys=False, allow_unicode=True), encoding="utf-8")
+        path = mdir / f"v{next_rev}.caligo.toml"
+        path.write_text(dumps_model(saved, "toml"), encoding="utf-8")
         return saved
 
     def get(self, model_id: str, revision: int | None = None) -> PortableModel:
@@ -70,11 +92,10 @@ class ModelRegistry:
         if not revs:
             raise FileNotFoundError(f"Model '{model_id}' not found")
         rev = revision if revision is not None else max(revs)
-        path = self._model_dir(model_id) / f"v{rev}.caligo.yaml"
+        path = self._model_dir(model_id) / f"v{rev}.caligo.toml"
         if not path.exists():
             raise FileNotFoundError(f"Model '{model_id}' revision {rev} not found")
-        raw = yaml.safe_load(path.read_text(encoding="utf-8"))
-        return PortableModel.model_validate(raw)
+        return loads_model(path.read_text(encoding="utf-8"))
 
     def list_models(self) -> list[dict[str, Any]]:
         results: list[dict[str, Any]] = []
@@ -107,21 +128,15 @@ class ModelRegistry:
         shutil.rmtree(mdir)
         return True
 
-    def export_text(self, model_id: str, fmt: Literal["yaml", "json"] = "yaml", revision: int | None = None) -> str:
-        model = self.get(model_id, revision)
-        data = model.model_dump(mode="json")
-        if fmt == "json":
-            return json.dumps(data, indent=2, ensure_ascii=False)
-        return yaml.safe_dump(data, sort_keys=False, allow_unicode=True)
+    def export_text(
+        self, model_id: str, fmt: ModelFormat = "toml", revision: int | None = None
+    ) -> str:
+        return dumps_model(self.get(model_id, revision), fmt)
 
     def import_text(self, content: str) -> PortableModel:
         if len(content.encode("utf-8")) > MAX_IMPORT_BYTES:
             raise ValueError("Import artifact exceeds 5 MB safety limit")
-        raw = yaml.safe_load(content)
-        if not isinstance(raw, dict):
-            raise ValueError("Invalid portable model format: expected YAML/JSON mapping")
-        model = PortableModel.model_validate(raw)
-        # Recompute digest if blank, or verify if provided
+        model = loads_model(content)
         if model.model_digest and model.model_digest != model.compute_digest():
             raise ValueError(
                 f"Portable model digest mismatch (file={model.model_digest}, computed={model.compute_digest()})"

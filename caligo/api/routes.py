@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Literal
 
-import yaml
+from caligo.core.serialization import ModelFormat, dumps_model, loads_model_dict
 from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
@@ -33,7 +33,8 @@ def get_registry(request: Request) -> ModelRegistry:
 
 class DesignModelRequest(BaseModel):
     model: PortableModel | None = None
-    yaml_text: str | None = None
+    toml_text: str | None = None
+    json_text: str | None = None
 
 
 class LearnModelRequest(BaseModel):
@@ -84,15 +85,14 @@ def list_models(request: Request) -> dict[str, Any]:
 def design_model(body: DesignModelRequest, request: Request) -> dict[str, Any]:
     reg = get_registry(request)
     try:
-        if body.yaml_text:
-            raw = yaml.safe_load(body.yaml_text)
-            if not isinstance(raw, dict):
-                raise ValueError("YAML must represent a mapping")
-            model = PortableModel.model_validate(raw)
-        elif body.model is not None:
+        if body.model is not None:
             model = body.model
+        elif body.toml_text:
+            model = PortableModel.model_validate(loads_model_dict(body.toml_text))
+        elif body.json_text:
+            model = PortableModel.model_validate(loads_model_dict(body.json_text))
         else:
-            raise ValueError("Provide either 'model' or 'yaml_text'")
+            raise ValueError("Provide one of 'model', 'toml_text', or 'json_text'")
     except Exception as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
@@ -103,6 +103,24 @@ def design_model(body: DesignModelRequest, request: Request) -> dict[str, Any]:
 
     saved = reg.save(model)
     return {"model": saved.model_dump(mode="json"), "audit": audit}
+
+
+@api_router.post("/models/preview")
+def preview_model(body: DesignModelRequest) -> PlainTextResponse:
+    """Validate a designed model and return its portable TOML without saving it."""
+    try:
+        if body.model is not None:
+            model = body.model
+        elif body.toml_text:
+            model = PortableModel.model_validate(loads_model_dict(body.toml_text))
+        elif body.json_text:
+            model = PortableModel.model_validate(loads_model_dict(body.json_text))
+        else:
+            raise ValueError("Provide one of 'model', 'toml_text', or 'json_text'")
+    except Exception as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    model.model_digest = model.compute_digest()
+    return PlainTextResponse(content=dumps_model(model, "toml"), media_type="application/toml")
 
 
 @api_router.post("/models/learn", status_code=201)
@@ -176,7 +194,7 @@ def delete_model(model_id: str, request: Request) -> dict[str, Any]:
 def export_model(
     model_id: str,
     request: Request,
-    format: Literal["yaml", "json"] = "yaml",
+    format: ModelFormat = "toml",
     revision: int | None = None,
 ) -> PlainTextResponse:
     reg = get_registry(request)
@@ -190,7 +208,7 @@ def export_model(
         raise HTTPException(status_code=400, detail={"message": "Export blocked by Model Sanitizer", "audit": audit})
 
     text = reg.export_text(model_id, fmt=format, revision=revision)
-    media = "application/x-yaml" if format == "yaml" else "application/json"
+    media = "application/toml" if format == "toml" else "application/json"
     return PlainTextResponse(content=text, media_type=media)
 
 
