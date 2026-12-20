@@ -1,13 +1,13 @@
 dataset,rule,source_baseline,method,agreement_mean,agreement_std
-Workforce,experience_le_age_minus_18,1.0,Independent Sampling,0.9074,0.0033
+Workforce,experience_le_age_minus_18,1.0,Independent Sampling,0.9128,0.0136
 Workforce,experience_le_age_minus_18,1.0,Bootstrap (rows),1.0,0.0
-Workforce,experience_le_age_minus_18,1.0,Caligo,0.9972,0.002
+Workforce,experience_le_age_minus_18,1.0,Caligo,0.9967,0.0017
 Workforce,experience_le_age_minus_18,1.0,SDV GaussianCopula,0.9967,0.0019
-Workforce,experience_le_age_minus_18,1.0,SDV CTGAN,0.9161,0.0168
-Workforce,experience_le_age_minus_18,1.0,SDV TVAE,0.9874,0.0137
-Credit,credit_approval_rule,1.0,Independent Sampling,0.4929,0.0213
+Workforce,experience_le_age_minus_18,1.0,SDV CTGAN,0.9211,0.0435
+Workforce,experience_le_age_minus_18,1.0,SDV TVAE,0.9893,0.0109
+Credit,credit_approval_rule,1.0,Independent Sampling,0.4947,0.0055
 Credit,credit_approval_rule,1.0,Bootstrap (rows),1.0,0.0
-Credit,credit_approval_rule,1.0,Caligo,0.7196,0.015
+Credit,credit_approval_rule,1.0,Caligo,0.698,0.0114
 Credit,credit_approval_rule,1.0,SDV GaussianCopula,0.6444,0.0092
-Credit,credit_approval_rule,1.0,SDV CTGAN,0.7016,0.0357
-Credit,credit_approval_rule,1.0,SDV TVAE,0.8544,0.0459
+Credit,credit_approval_rule,1.0,SDV CTGAN,0.6862,0.0527
+Credit,credit_approval_rule,1.0,SDV TVAE,0.858,0.0232

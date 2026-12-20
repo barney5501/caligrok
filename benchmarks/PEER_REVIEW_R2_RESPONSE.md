@@ -1,8 +1,10 @@
 # Caligo — Response to the Consolidated Round 2 Peer Review
 
-*Caligo benchmark suite, Round 2 revision. All numbers below are quoted from the saved files in
-`benchmarks/results/`; environment, commit and checksum details are in
-`benchmarks/results/reproducibility_manifest.json`.*
+**Historical results at `3559a0e`.** The R3 response supersedes the privacy claims below.
+The original singling-out denominators, unequal-size correction and naive inference baseline
+were unreliable. The joint controls were confounded. The raw CPT comparison is exploratory,
+including the reductions observed under fidelity. Refer to the original commit for the R2 tables.
+
 
 Commits:
 - Reviewed revision (pre-optimization): `5c84d29`
@@ -89,11 +91,9 @@ example, Adult KS 0.292556 post-optimization vs. 0.2968 in the current `nb2_base
 Exact-match rate is 0.0 before and after on all four datasets.
 
 The optimized engine replaced the per-record PCG64 stream with a counter-based SplitMix64 PRNG.
-The same seed therefore produces **different individual rows** than before, but the rows are still
-statistically equivalent. The metric differences above are consistent with ordinary sampling
-variation: all are small, and none changes a threshold verdict. Covtype conditional error rose from
-0.1456 to 0.155734, which stays above the 0.15 threshold, and Covtype already failed on missing
-groups.
+The same seed produces different rows. Statistical equivalence was not tested.
+Covtype conditional error crossed the 0.15 threshold, rising from 0.1456 to 0.155734.
+Missing groups already prevented a joint pass.
 
 ### Timing
 

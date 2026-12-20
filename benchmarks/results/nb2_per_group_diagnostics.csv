@@ -1,61 +1,61 @@
 dataset,method,split,relation,group,n_ref,n_syn,ref_weight,error,status
-Workforce,Independent Sampling,0,department->role,Data,335,337,0.1861,0.3387,scored
-Workforce,Independent Sampling,0,department->role,Engineering,496,531,0.2756,0.242,scored
-Workforce,Independent Sampling,0,department->role,Operations,222,181,0.1233,0.1869,scored
-Workforce,Independent Sampling,0,department->role,Product,260,255,0.1444,0.2883,scored
-Workforce,Independent Sampling,0,department->role,QA,300,306,0.1667,0.4515,scored
-Workforce,Independent Sampling,0,department->role,Security,187,190,0.1039,0.1982,scored
-Workforce,Independent Sampling,0,department->work_mode,Data,335,337,0.1861,0.2103,scored
-Workforce,Independent Sampling,0,department->work_mode,Engineering,496,531,0.2756,0.1061,scored
-Workforce,Independent Sampling,0,department->work_mode,Operations,222,181,0.1233,0.2468,scored
-Workforce,Independent Sampling,0,department->work_mode,Product,260,255,0.1444,0.0064,scored
-Workforce,Independent Sampling,0,department->work_mode,QA,300,306,0.1667,0.0346,scored
-Workforce,Independent Sampling,0,department->work_mode,Security,187,190,0.1039,0.3482,scored
-Workforce,Independent Sampling,0,seniority->salary,Junior,573,507,0.3183,0.6054,scored
-Workforce,Independent Sampling,0,seniority->salary,Lead,138,150,0.0767,0.7026,scored
-Workforce,Independent Sampling,0,seniority->salary,Mid,667,683,0.3706,0.2493,scored
-Workforce,Independent Sampling,0,seniority->salary,Senior,422,460,0.2344,0.5177,scored
-Workforce,Independent Sampling,0,work_mode->role,Hybrid,707,750,0.3928,0.0588,scored
-Workforce,Independent Sampling,0,work_mode->role,Office,675,652,0.375,0.038,scored
-Workforce,Independent Sampling,0,work_mode->role,Remote,418,398,0.2322,0.0313,scored
-Workforce,Independent Sampling,1,department->role,Data,331,332,0.1839,0.3753,scored
-Workforce,Independent Sampling,1,department->role,Engineering,539,542,0.2994,0.3305,scored
-Workforce,Independent Sampling,1,department->role,Operations,196,200,0.1089,0.1719,scored
-Workforce,Independent Sampling,1,department->role,Product,242,279,0.1344,0.3465,scored
-Workforce,Independent Sampling,1,department->role,QA,302,267,0.1678,0.493,scored
-Workforce,Independent Sampling,1,department->role,Security,190,180,0.1056,0.1456,scored
-Workforce,Independent Sampling,1,department->work_mode,Data,331,332,0.1839,0.194,scored
-Workforce,Independent Sampling,1,department->work_mode,Engineering,539,542,0.2994,0.163,scored
-Workforce,Independent Sampling,1,department->work_mode,Operations,196,200,0.1089,0.2421,scored
-Workforce,Independent Sampling,1,department->work_mode,Product,242,279,0.1344,0.0371,scored
-Workforce,Independent Sampling,1,department->work_mode,QA,302,267,0.1678,0.0687,scored
-Workforce,Independent Sampling,1,department->work_mode,Security,190,180,0.1056,0.3719,scored
-Workforce,Independent Sampling,1,seniority->salary,Junior,539,520,0.2994,0.5898,scored
-Workforce,Independent Sampling,1,seniority->salary,Lead,150,157,0.0833,0.7695,scored
-Workforce,Independent Sampling,1,seniority->salary,Mid,678,682,0.3767,0.2429,scored
-Workforce,Independent Sampling,1,seniority->salary,Senior,433,441,0.2406,0.4972,scored
-Workforce,Independent Sampling,1,work_mode->role,Hybrid,724,742,0.4022,0.0464,scored
-Workforce,Independent Sampling,1,work_mode->role,Office,653,655,0.3628,0.0226,scored
-Workforce,Independent Sampling,1,work_mode->role,Remote,423,403,0.235,0.096,scored
-Workforce,Independent Sampling,2,department->role,Data,335,348,0.1861,0.4204,scored
-Workforce,Independent Sampling,2,department->role,Engineering,506,540,0.2811,0.3245,scored
-Workforce,Independent Sampling,2,department->role,Operations,203,198,0.1128,0.1932,scored
-Workforce,Independent Sampling,2,department->role,Product,246,250,0.1367,0.3073,scored
-Workforce,Independent Sampling,2,department->role,QA,322,287,0.1789,0.4886,scored
-Workforce,Independent Sampling,2,department->role,Security,188,177,0.1044,0.2052,scored
-Workforce,Independent Sampling,2,department->work_mode,Data,335,348,0.1861,0.237,scored
-Workforce,Independent Sampling,2,department->work_mode,Engineering,506,540,0.2811,0.1002,scored
-Workforce,Independent Sampling,2,department->work_mode,Operations,203,198,0.1128,0.2972,scored
-Workforce,Independent Sampling,2,department->work_mode,Product,246,250,0.1367,0.0646,scored
-Workforce,Independent Sampling,2,department->work_mode,QA,322,287,0.1789,0.063,scored
-Workforce,Independent Sampling,2,department->work_mode,Security,188,177,0.1044,0.2691,scored
-Workforce,Independent Sampling,2,seniority->salary,Junior,534,580,0.2967,0.5694,scored
-Workforce,Independent Sampling,2,seniority->salary,Lead,148,124,0.0822,0.7644,scored
-Workforce,Independent Sampling,2,seniority->salary,Mid,666,662,0.37,0.2088,scored
-Workforce,Independent Sampling,2,seniority->salary,Senior,452,434,0.2511,0.5084,scored
-Workforce,Independent Sampling,2,work_mode->role,Hybrid,724,703,0.4022,0.0488,scored
-Workforce,Independent Sampling,2,work_mode->role,Office,659,666,0.3661,0.0264,scored
-Workforce,Independent Sampling,2,work_mode->role,Remote,417,431,0.2317,0.0809,scored
+Workforce,Independent Sampling,0,department->role,Data,335,317,0.1861,0.3055,scored
+Workforce,Independent Sampling,0,department->role,Engineering,496,537,0.2756,0.258,scored
+Workforce,Independent Sampling,0,department->role,Operations,222,175,0.1233,0.1442,scored
+Workforce,Independent Sampling,0,department->role,Product,260,255,0.1444,0.2844,scored
+Workforce,Independent Sampling,0,department->role,QA,300,319,0.1667,0.4457,scored
+Workforce,Independent Sampling,0,department->role,Security,187,197,0.1039,0.2259,scored
+Workforce,Independent Sampling,0,department->work_mode,Data,335,317,0.1861,0.2115,scored
+Workforce,Independent Sampling,0,department->work_mode,Engineering,496,537,0.2756,0.059,scored
+Workforce,Independent Sampling,0,department->work_mode,Operations,222,175,0.1233,0.2142,scored
+Workforce,Independent Sampling,0,department->work_mode,Product,260,255,0.1444,0.0317,scored
+Workforce,Independent Sampling,0,department->work_mode,QA,300,319,0.1667,0.1086,scored
+Workforce,Independent Sampling,0,department->work_mode,Security,187,197,0.1039,0.3663,scored
+Workforce,Independent Sampling,0,seniority->salary,Junior,573,533,0.3183,0.5606,scored
+Workforce,Independent Sampling,0,seniority->salary,Lead,138,153,0.0767,0.7509,scored
+Workforce,Independent Sampling,0,seniority->salary,Mid,667,723,0.3706,0.2263,scored
+Workforce,Independent Sampling,0,seniority->salary,Senior,422,391,0.2344,0.5437,scored
+Workforce,Independent Sampling,0,work_mode->role,Hybrid,707,751,0.3928,0.0198,scored
+Workforce,Independent Sampling,0,work_mode->role,Office,675,611,0.375,0.0603,scored
+Workforce,Independent Sampling,0,work_mode->role,Remote,418,438,0.2322,0.0491,scored
+Workforce,Independent Sampling,1,department->role,Data,331,315,0.1839,0.3755,scored
+Workforce,Independent Sampling,1,department->role,Engineering,539,554,0.2994,0.3187,scored
+Workforce,Independent Sampling,1,department->role,Operations,196,207,0.1089,0.1815,scored
+Workforce,Independent Sampling,1,department->role,Product,242,263,0.1344,0.3297,scored
+Workforce,Independent Sampling,1,department->role,QA,302,297,0.1678,0.4962,scored
+Workforce,Independent Sampling,1,department->role,Security,190,164,0.1056,0.2558,scored
+Workforce,Independent Sampling,1,department->work_mode,Data,331,315,0.1839,0.2508,scored
+Workforce,Independent Sampling,1,department->work_mode,Engineering,539,554,0.2994,0.171,scored
+Workforce,Independent Sampling,1,department->work_mode,Operations,196,207,0.1089,0.2255,scored
+Workforce,Independent Sampling,1,department->work_mode,Product,242,263,0.1344,0.0388,scored
+Workforce,Independent Sampling,1,department->work_mode,QA,302,297,0.1678,0.1676,scored
+Workforce,Independent Sampling,1,department->work_mode,Security,190,164,0.1056,0.3333,scored
+Workforce,Independent Sampling,1,seniority->salary,Junior,539,522,0.2994,0.5487,scored
+Workforce,Independent Sampling,1,seniority->salary,Lead,150,150,0.0833,0.7867,scored
+Workforce,Independent Sampling,1,seniority->salary,Mid,678,703,0.3767,0.2287,scored
+Workforce,Independent Sampling,1,seniority->salary,Senior,433,425,0.2406,0.5657,scored
+Workforce,Independent Sampling,1,work_mode->role,Hybrid,724,722,0.4022,0.0559,scored
+Workforce,Independent Sampling,1,work_mode->role,Office,653,671,0.3628,0.0446,scored
+Workforce,Independent Sampling,1,work_mode->role,Remote,423,407,0.235,0.1021,scored
+Workforce,Independent Sampling,2,department->role,Data,335,336,0.1861,0.4067,scored
+Workforce,Independent Sampling,2,department->role,Engineering,506,514,0.2811,0.3243,scored
+Workforce,Independent Sampling,2,department->role,Operations,203,190,0.1128,0.2103,scored
+Workforce,Independent Sampling,2,department->role,Product,246,277,0.1367,0.2994,scored
+Workforce,Independent Sampling,2,department->role,QA,322,292,0.1789,0.4546,scored
+Workforce,Independent Sampling,2,department->role,Security,188,191,0.1044,0.1233,scored
+Workforce,Independent Sampling,2,department->work_mode,Data,335,336,0.1861,0.1858,scored
+Workforce,Independent Sampling,2,department->work_mode,Engineering,506,514,0.2811,0.1107,scored
+Workforce,Independent Sampling,2,department->work_mode,Operations,203,190,0.1128,0.3148,scored
+Workforce,Independent Sampling,2,department->work_mode,Product,246,277,0.1367,0.0611,scored
+Workforce,Independent Sampling,2,department->work_mode,QA,322,292,0.1789,0.0624,scored
+Workforce,Independent Sampling,2,department->work_mode,Security,188,191,0.1044,0.2566,scored
+Workforce,Independent Sampling,2,seniority->salary,Junior,534,536,0.2967,0.539,scored
+Workforce,Independent Sampling,2,seniority->salary,Lead,148,151,0.0822,0.7601,scored
+Workforce,Independent Sampling,2,seniority->salary,Mid,666,669,0.37,0.1971,scored
+Workforce,Independent Sampling,2,seniority->salary,Senior,452,444,0.2511,0.5219,scored
+Workforce,Independent Sampling,2,work_mode->role,Hybrid,724,734,0.4022,0.038,scored
+Workforce,Independent Sampling,2,work_mode->role,Office,659,652,0.3661,0.0346,scored
+Workforce,Independent Sampling,2,work_mode->role,Remote,417,414,0.2317,0.0704,scored
 Workforce,Bootstrap (rows),0,department->role,Data,335,347,0.1861,0.0669,scored
 Workforce,Bootstrap (rows),0,department->role,Engineering,496,527,0.2756,0.0272,scored
 Workforce,Bootstrap (rows),0,department->role,Operations,222,210,0.1233,0.0768,scored
@@ -113,63 +113,63 @@ Workforce,Bootstrap (rows),2,seniority->salary,Senior,452,421,0.2511,0.0889,scor
 Workforce,Bootstrap (rows),2,work_mode->role,Hybrid,724,732,0.4022,0.0354,scored
 Workforce,Bootstrap (rows),2,work_mode->role,Office,659,642,0.3661,0.0503,scored
 Workforce,Bootstrap (rows),2,work_mode->role,Remote,417,426,0.2317,0.0597,scored
-Workforce,Caligo,0,department->role,Data,335,338,0.1861,0.0616,scored
-Workforce,Caligo,0,department->role,Engineering,496,569,0.2756,0.0422,scored
-Workforce,Caligo,0,department->role,Operations,222,183,0.1233,0.0789,scored
-Workforce,Caligo,0,department->role,Product,260,268,0.1444,0.0454,scored
-Workforce,Caligo,0,department->role,QA,300,292,0.1667,0.0236,scored
-Workforce,Caligo,0,department->role,Security,187,150,0.1039,0.0539,scored
-Workforce,Caligo,0,department->work_mode,Data,335,338,0.1861,0.0513,scored
-Workforce,Caligo,0,department->work_mode,Engineering,496,569,0.2756,0.0138,scored
-Workforce,Caligo,0,department->work_mode,Operations,222,183,0.1233,0.0788,scored
-Workforce,Caligo,0,department->work_mode,Product,260,268,0.1444,0.0568,scored
-Workforce,Caligo,0,department->work_mode,QA,300,292,0.1667,0.0118,scored
-Workforce,Caligo,0,department->work_mode,Security,187,150,0.1039,0.0794,scored
-Workforce,Caligo,0,seniority->salary,Junior,573,533,0.3183,0.0926,scored
-Workforce,Caligo,0,seniority->salary,Lead,138,153,0.0767,0.1334,scored
-Workforce,Caligo,0,seniority->salary,Mid,667,689,0.3706,0.0493,scored
-Workforce,Caligo,0,seniority->salary,Senior,422,425,0.2344,0.0645,scored
-Workforce,Caligo,0,work_mode->role,Hybrid,707,738,0.3928,0.03,scored
-Workforce,Caligo,0,work_mode->role,Office,675,658,0.375,0.0117,scored
-Workforce,Caligo,0,work_mode->role,Remote,418,404,0.2322,0.0209,scored
-Workforce,Caligo,1,department->role,Data,331,333,0.1839,0.0637,scored
-Workforce,Caligo,1,department->role,Engineering,539,510,0.2994,0.0506,scored
-Workforce,Caligo,1,department->role,Operations,196,201,0.1089,0.0378,scored
-Workforce,Caligo,1,department->role,Product,242,273,0.1344,0.0776,scored
-Workforce,Caligo,1,department->role,QA,302,306,0.1678,0.0706,scored
-Workforce,Caligo,1,department->role,Security,190,177,0.1056,0.0665,scored
-Workforce,Caligo,1,department->work_mode,Data,331,333,0.1839,0.0379,scored
-Workforce,Caligo,1,department->work_mode,Engineering,539,510,0.2994,0.0454,scored
-Workforce,Caligo,1,department->work_mode,Operations,196,201,0.1089,0.0882,scored
-Workforce,Caligo,1,department->work_mode,Product,242,273,0.1344,0.0858,scored
-Workforce,Caligo,1,department->work_mode,QA,302,306,0.1678,0.0505,scored
-Workforce,Caligo,1,department->work_mode,Security,190,177,0.1056,0.0117,scored
-Workforce,Caligo,1,seniority->salary,Junior,539,531,0.2994,0.1021,scored
-Workforce,Caligo,1,seniority->salary,Lead,150,169,0.0833,0.1275,scored
-Workforce,Caligo,1,seniority->salary,Mid,678,660,0.3767,0.0261,scored
-Workforce,Caligo,1,seniority->salary,Senior,433,440,0.2406,0.0713,scored
-Workforce,Caligo,1,work_mode->role,Hybrid,724,718,0.4022,0.0495,scored
-Workforce,Caligo,1,work_mode->role,Office,653,670,0.3628,0.0391,scored
-Workforce,Caligo,1,work_mode->role,Remote,423,412,0.235,0.0149,scored
-Workforce,Caligo,2,department->role,Data,335,315,0.1861,0.0579,scored
-Workforce,Caligo,2,department->role,Engineering,506,538,0.2811,0.0523,scored
-Workforce,Caligo,2,department->role,Operations,203,199,0.1128,0.0463,scored
-Workforce,Caligo,2,department->role,Product,246,265,0.1367,0.0269,scored
-Workforce,Caligo,2,department->role,QA,322,310,0.1789,0.0187,scored
-Workforce,Caligo,2,department->role,Security,188,173,0.1044,0.0679,scored
-Workforce,Caligo,2,department->work_mode,Data,335,315,0.1861,0.0244,scored
-Workforce,Caligo,2,department->work_mode,Engineering,506,538,0.2811,0.0197,scored
-Workforce,Caligo,2,department->work_mode,Operations,203,199,0.1128,0.0627,scored
-Workforce,Caligo,2,department->work_mode,Product,246,265,0.1367,0.0343,scored
-Workforce,Caligo,2,department->work_mode,QA,322,310,0.1789,0.0415,scored
-Workforce,Caligo,2,department->work_mode,Security,188,173,0.1044,0.0523,scored
-Workforce,Caligo,2,seniority->salary,Junior,534,555,0.2967,0.0697,scored
-Workforce,Caligo,2,seniority->salary,Lead,148,136,0.0822,0.1622,scored
-Workforce,Caligo,2,seniority->salary,Mid,666,689,0.37,0.0459,scored
-Workforce,Caligo,2,seniority->salary,Senior,452,420,0.2511,0.0994,scored
-Workforce,Caligo,2,work_mode->role,Hybrid,724,739,0.4022,0.0161,scored
-Workforce,Caligo,2,work_mode->role,Office,659,655,0.3661,0.022,scored
-Workforce,Caligo,2,work_mode->role,Remote,417,406,0.2317,0.0529,scored
+Workforce,Caligo,0,department->role,Data,335,334,0.1861,0.0168,scored
+Workforce,Caligo,0,department->role,Engineering,496,548,0.2756,0.0192,scored
+Workforce,Caligo,0,department->role,Operations,222,196,0.1233,0.087,scored
+Workforce,Caligo,0,department->role,Product,260,248,0.1444,0.0454,scored
+Workforce,Caligo,0,department->role,QA,300,288,0.1667,0.0486,scored
+Workforce,Caligo,0,department->role,Security,187,186,0.1039,0.0368,scored
+Workforce,Caligo,0,department->work_mode,Data,335,334,0.1861,0.055,scored
+Workforce,Caligo,0,department->work_mode,Engineering,496,548,0.2756,0.0372,scored
+Workforce,Caligo,0,department->work_mode,Operations,222,196,0.1233,0.1188,scored
+Workforce,Caligo,0,department->work_mode,Product,260,248,0.1444,0.0299,scored
+Workforce,Caligo,0,department->work_mode,QA,300,288,0.1667,0.0274,scored
+Workforce,Caligo,0,department->work_mode,Security,187,186,0.1039,0.0211,scored
+Workforce,Caligo,0,seniority->salary,Junior,573,543,0.3183,0.0681,scored
+Workforce,Caligo,0,seniority->salary,Lead,138,127,0.0767,0.1375,scored
+Workforce,Caligo,0,seniority->salary,Mid,667,667,0.3706,0.066,scored
+Workforce,Caligo,0,seniority->salary,Senior,422,463,0.2344,0.0676,scored
+Workforce,Caligo,0,work_mode->role,Hybrid,707,728,0.3928,0.0457,scored
+Workforce,Caligo,0,work_mode->role,Office,675,669,0.375,0.0318,scored
+Workforce,Caligo,0,work_mode->role,Remote,418,403,0.2322,0.0226,scored
+Workforce,Caligo,1,department->role,Data,331,329,0.1839,0.0693,scored
+Workforce,Caligo,1,department->role,Engineering,539,512,0.2994,0.0324,scored
+Workforce,Caligo,1,department->role,Operations,196,209,0.1089,0.0891,scored
+Workforce,Caligo,1,department->role,Product,242,257,0.1344,0.1254,scored
+Workforce,Caligo,1,department->role,QA,302,310,0.1678,0.0554,scored
+Workforce,Caligo,1,department->role,Security,190,183,0.1056,0.0439,scored
+Workforce,Caligo,1,department->work_mode,Data,331,329,0.1839,0.0133,scored
+Workforce,Caligo,1,department->work_mode,Engineering,539,512,0.2994,0.0525,scored
+Workforce,Caligo,1,department->work_mode,Operations,196,209,0.1089,0.0599,scored
+Workforce,Caligo,1,department->work_mode,Product,242,257,0.1344,0.025,scored
+Workforce,Caligo,1,department->work_mode,QA,302,310,0.1678,0.0696,scored
+Workforce,Caligo,1,department->work_mode,Security,190,183,0.1056,0.0113,scored
+Workforce,Caligo,1,seniority->salary,Junior,539,525,0.2994,0.0773,scored
+Workforce,Caligo,1,seniority->salary,Lead,150,145,0.0833,0.1347,scored
+Workforce,Caligo,1,seniority->salary,Mid,678,698,0.3767,0.0515,scored
+Workforce,Caligo,1,seniority->salary,Senior,433,432,0.2406,0.058,scored
+Workforce,Caligo,1,work_mode->role,Hybrid,724,714,0.4022,0.0655,scored
+Workforce,Caligo,1,work_mode->role,Office,653,674,0.3628,0.0238,scored
+Workforce,Caligo,1,work_mode->role,Remote,423,412,0.235,0.0343,scored
+Workforce,Caligo,2,department->role,Data,335,321,0.1861,0.0423,scored
+Workforce,Caligo,2,department->role,Engineering,506,532,0.2811,0.0574,scored
+Workforce,Caligo,2,department->role,Operations,203,203,0.1128,0.0739,scored
+Workforce,Caligo,2,department->role,Product,246,274,0.1367,0.0141,scored
+Workforce,Caligo,2,department->role,QA,322,289,0.1789,0.0305,scored
+Workforce,Caligo,2,department->role,Security,188,181,0.1044,0.0625,scored
+Workforce,Caligo,2,department->work_mode,Data,335,321,0.1861,0.0595,scored
+Workforce,Caligo,2,department->work_mode,Engineering,506,532,0.2811,0.0342,scored
+Workforce,Caligo,2,department->work_mode,Operations,203,203,0.1128,0.0246,scored
+Workforce,Caligo,2,department->work_mode,Product,246,274,0.1367,0.0366,scored
+Workforce,Caligo,2,department->work_mode,QA,322,289,0.1789,0.0479,scored
+Workforce,Caligo,2,department->work_mode,Security,188,181,0.1044,0.0756,scored
+Workforce,Caligo,2,seniority->salary,Junior,534,581,0.2967,0.0648,scored
+Workforce,Caligo,2,seniority->salary,Lead,148,151,0.0822,0.1622,scored
+Workforce,Caligo,2,seniority->salary,Mid,666,655,0.37,0.041,scored
+Workforce,Caligo,2,seniority->salary,Senior,452,413,0.2511,0.0606,scored
+Workforce,Caligo,2,work_mode->role,Hybrid,724,722,0.4022,0.0233,scored
+Workforce,Caligo,2,work_mode->role,Office,659,690,0.3661,0.0246,scored
+Workforce,Caligo,2,work_mode->role,Remote,417,388,0.2317,0.0314,scored
 Workforce,SDV GaussianCopula,0,department->role,Data,335,317,0.1861,0.296,scored
 Workforce,SDV GaussianCopula,0,department->role,Engineering,496,589,0.2756,0.2537,scored
 Workforce,SDV GaussianCopula,0,department->role,Operations,222,192,0.1233,0.1626,scored
@@ -227,150 +227,150 @@ Workforce,SDV GaussianCopula,2,seniority->salary,Senior,452,450,0.2511,0.5693,sc
 Workforce,SDV GaussianCopula,2,work_mode->role,Hybrid,724,761,0.4022,0.0306,scored
 Workforce,SDV GaussianCopula,2,work_mode->role,Office,659,680,0.3661,0.014,scored
 Workforce,SDV GaussianCopula,2,work_mode->role,Remote,417,359,0.2317,0.0877,scored
-Workforce,SDV CTGAN,0,department->role,Data,335,321,0.1861,0.1845,scored
-Workforce,SDV CTGAN,0,department->role,Engineering,496,477,0.2756,0.1766,scored
-Workforce,SDV CTGAN,0,department->role,Operations,222,125,0.1233,0.2115,scored
-Workforce,SDV CTGAN,0,department->role,Product,260,368,0.1444,0.124,scored
-Workforce,SDV CTGAN,0,department->role,QA,300,345,0.1667,0.1006,scored
-Workforce,SDV CTGAN,0,department->role,Security,187,164,0.1039,0.1423,scored
-Workforce,SDV CTGAN,0,department->work_mode,Data,335,321,0.1861,0.1178,scored
-Workforce,SDV CTGAN,0,department->work_mode,Engineering,496,477,0.2756,0.0697,scored
-Workforce,SDV CTGAN,0,department->work_mode,Operations,222,125,0.1233,0.1579,scored
-Workforce,SDV CTGAN,0,department->work_mode,Product,260,368,0.1444,0.1613,scored
-Workforce,SDV CTGAN,0,department->work_mode,QA,300,345,0.1667,0.1062,scored
-Workforce,SDV CTGAN,0,department->work_mode,Security,187,164,0.1039,0.2044,scored
-Workforce,SDV CTGAN,0,seniority->salary,Junior,573,648,0.3183,0.5253,scored
-Workforce,SDV CTGAN,0,seniority->salary,Lead,138,192,0.0767,0.7117,scored
-Workforce,SDV CTGAN,0,seniority->salary,Mid,667,406,0.3706,0.1569,scored
-Workforce,SDV CTGAN,0,seniority->salary,Senior,422,554,0.2344,0.4651,scored
-Workforce,SDV CTGAN,0,work_mode->role,Hybrid,707,647,0.3928,0.0617,scored
-Workforce,SDV CTGAN,0,work_mode->role,Office,675,777,0.375,0.1068,scored
-Workforce,SDV CTGAN,0,work_mode->role,Remote,418,376,0.2322,0.0885,scored
-Workforce,SDV CTGAN,1,department->role,Data,331,239,0.1839,0.1253,scored
-Workforce,SDV CTGAN,1,department->role,Engineering,539,507,0.2994,0.1665,scored
-Workforce,SDV CTGAN,1,department->role,Operations,196,466,0.1089,0.2429,scored
-Workforce,SDV CTGAN,1,department->role,Product,242,205,0.1344,0.3284,scored
-Workforce,SDV CTGAN,1,department->role,QA,302,236,0.1678,0.1701,scored
-Workforce,SDV CTGAN,1,department->role,Security,190,147,0.1056,0.2227,scored
-Workforce,SDV CTGAN,1,department->work_mode,Data,331,239,0.1839,0.1558,scored
-Workforce,SDV CTGAN,1,department->work_mode,Engineering,539,507,0.2994,0.1636,scored
-Workforce,SDV CTGAN,1,department->work_mode,Operations,196,466,0.1089,0.085,scored
-Workforce,SDV CTGAN,1,department->work_mode,Product,242,205,0.1344,0.0154,scored
-Workforce,SDV CTGAN,1,department->work_mode,QA,302,236,0.1678,0.0935,scored
-Workforce,SDV CTGAN,1,department->work_mode,Security,190,147,0.1056,0.0318,scored
-Workforce,SDV CTGAN,1,seniority->salary,Junior,539,392,0.2994,0.3404,scored
-Workforce,SDV CTGAN,1,seniority->salary,Lead,150,266,0.0833,0.744,scored
-Workforce,SDV CTGAN,1,seniority->salary,Mid,678,862,0.3767,0.2135,scored
-Workforce,SDV CTGAN,1,seniority->salary,Senior,433,280,0.2406,0.4887,scored
-Workforce,SDV CTGAN,1,work_mode->role,Hybrid,724,640,0.4022,0.1479,scored
-Workforce,SDV CTGAN,1,work_mode->role,Office,653,811,0.3628,0.0792,scored
-Workforce,SDV CTGAN,1,work_mode->role,Remote,423,349,0.235,0.0553,scored
-Workforce,SDV CTGAN,2,department->role,Data,335,281,0.1861,0.2046,scored
-Workforce,SDV CTGAN,2,department->role,Engineering,506,713,0.2811,0.2773,scored
-Workforce,SDV CTGAN,2,department->role,Operations,203,195,0.1128,0.0561,scored
-Workforce,SDV CTGAN,2,department->role,Product,246,296,0.1367,0.2474,scored
-Workforce,SDV CTGAN,2,department->role,QA,322,182,0.1789,0.318,scored
-Workforce,SDV CTGAN,2,department->role,Security,188,133,0.1044,0.24,scored
-Workforce,SDV CTGAN,2,department->work_mode,Data,335,281,0.1861,0.1903,scored
-Workforce,SDV CTGAN,2,department->work_mode,Engineering,506,713,0.2811,0.1785,scored
-Workforce,SDV CTGAN,2,department->work_mode,Operations,203,195,0.1128,0.3046,scored
-Workforce,SDV CTGAN,2,department->work_mode,Product,246,296,0.1367,0.1519,scored
-Workforce,SDV CTGAN,2,department->work_mode,QA,322,182,0.1789,0.2198,scored
-Workforce,SDV CTGAN,2,department->work_mode,Security,188,133,0.1044,0.2648,scored
-Workforce,SDV CTGAN,2,seniority->salary,Junior,534,565,0.2967,0.3984,scored
-Workforce,SDV CTGAN,2,seniority->salary,Lead,148,198,0.0822,0.7609,scored
-Workforce,SDV CTGAN,2,seniority->salary,Mid,666,715,0.37,0.1729,scored
-Workforce,SDV CTGAN,2,seniority->salary,Senior,452,322,0.2511,0.4776,scored
-Workforce,SDV CTGAN,2,work_mode->role,Hybrid,724,456,0.4022,0.1284,scored
-Workforce,SDV CTGAN,2,work_mode->role,Office,659,675,0.3661,0.1052,scored
-Workforce,SDV CTGAN,2,work_mode->role,Remote,417,669,0.2317,0.1095,scored
-Workforce,SDV TVAE,0,department->role,Data,335,319,0.1861,0.1582,scored
-Workforce,SDV TVAE,0,department->role,Engineering,496,737,0.2756,0.2689,scored
-Workforce,SDV TVAE,0,department->role,Operations,222,82,0.1233,0.4145,scored
-Workforce,SDV TVAE,0,department->role,Product,260,211,0.1444,0.1048,scored
-Workforce,SDV TVAE,0,department->role,QA,300,403,0.1667,0.2719,scored
-Workforce,SDV TVAE,0,department->role,Security,187,48,0.1039,0.197,scored
-Workforce,SDV TVAE,0,department->work_mode,Data,335,319,0.1861,0.1816,scored
-Workforce,SDV TVAE,0,department->work_mode,Engineering,496,737,0.2756,0.3176,scored
-Workforce,SDV TVAE,0,department->work_mode,Operations,222,82,0.1233,0.1705,scored
-Workforce,SDV TVAE,0,department->work_mode,Product,260,211,0.1444,0.2154,scored
-Workforce,SDV TVAE,0,department->work_mode,QA,300,403,0.1667,0.3516,scored
-Workforce,SDV TVAE,0,department->work_mode,Security,187,48,0.1039,0.1611,scored
-Workforce,SDV TVAE,0,seniority->salary,Junior,573,496,0.3183,0.2816,scored
-Workforce,SDV TVAE,0,seniority->salary,Lead,138,114,0.0767,0.1846,scored
-Workforce,SDV TVAE,0,seniority->salary,Mid,667,718,0.3706,0.0355,scored
-Workforce,SDV TVAE,0,seniority->salary,Senior,422,472,0.2344,0.1099,scored
-Workforce,SDV TVAE,0,work_mode->role,Hybrid,707,939,0.3928,0.2787,scored
-Workforce,SDV TVAE,0,work_mode->role,Office,675,587,0.375,0.3458,scored
-Workforce,SDV TVAE,0,work_mode->role,Remote,418,274,0.2322,0.3254,scored
-Workforce,SDV TVAE,1,department->role,Data,331,224,0.1839,0.121,scored
-Workforce,SDV TVAE,1,department->role,Engineering,539,773,0.2994,0.242,scored
-Workforce,SDV TVAE,1,department->role,Operations,196,86,0.1089,0.3658,scored
-Workforce,SDV TVAE,1,department->role,Product,242,343,0.1344,0.1898,scored
-Workforce,SDV TVAE,1,department->role,QA,302,335,0.1678,0.251,scored
-Workforce,SDV TVAE,1,department->role,Security,190,39,0.1056,0.3556,scored
-Workforce,SDV TVAE,1,department->work_mode,Data,331,224,0.1839,0.256,scored
-Workforce,SDV TVAE,1,department->work_mode,Engineering,539,773,0.2994,0.1858,scored
-Workforce,SDV TVAE,1,department->work_mode,Operations,196,86,0.1089,0.2345,scored
-Workforce,SDV TVAE,1,department->work_mode,Product,242,343,0.1344,0.3462,scored
-Workforce,SDV TVAE,1,department->work_mode,QA,302,335,0.1678,0.35,scored
-Workforce,SDV TVAE,1,department->work_mode,Security,190,39,0.1056,0.0896,scored
-Workforce,SDV TVAE,1,seniority->salary,Junior,539,538,0.2994,0.2068,scored
-Workforce,SDV TVAE,1,seniority->salary,Lead,150,58,0.0833,0.2214,scored
-Workforce,SDV TVAE,1,seniority->salary,Mid,678,707,0.3767,0.0718,scored
-Workforce,SDV TVAE,1,seniority->salary,Senior,433,497,0.2406,0.0566,scored
-Workforce,SDV TVAE,1,work_mode->role,Hybrid,724,964,0.4022,0.1368,scored
-Workforce,SDV TVAE,1,work_mode->role,Office,653,685,0.3628,0.2588,scored
-Workforce,SDV TVAE,1,work_mode->role,Remote,423,151,0.235,0.3328,scored
-Workforce,SDV TVAE,2,department->role,Data,335,324,0.1861,0.1403,scored
-Workforce,SDV TVAE,2,department->role,Engineering,506,591,0.2811,0.2002,scored
-Workforce,SDV TVAE,2,department->role,Operations,203,134,0.1128,0.2762,scored
-Workforce,SDV TVAE,2,department->role,Product,246,216,0.1367,0.1631,scored
-Workforce,SDV TVAE,2,department->role,QA,322,369,0.1789,0.2486,scored
-Workforce,SDV TVAE,2,department->role,Security,188,166,0.1044,0.3138,scored
-Workforce,SDV TVAE,2,department->work_mode,Data,335,324,0.1861,0.1909,scored
-Workforce,SDV TVAE,2,department->work_mode,Engineering,506,591,0.2811,0.2973,scored
-Workforce,SDV TVAE,2,department->work_mode,Operations,203,134,0.1128,0.0529,scored
-Workforce,SDV TVAE,2,department->work_mode,Product,246,216,0.1367,0.2166,scored
-Workforce,SDV TVAE,2,department->work_mode,QA,322,369,0.1789,0.5564,scored
-Workforce,SDV TVAE,2,department->work_mode,Security,188,166,0.1044,0.1732,scored
-Workforce,SDV TVAE,2,seniority->salary,Junior,534,440,0.2967,0.3131,scored
-Workforce,SDV TVAE,2,seniority->salary,Lead,148,121,0.0822,0.418,scored
-Workforce,SDV TVAE,2,seniority->salary,Mid,666,838,0.37,0.0415,scored
-Workforce,SDV TVAE,2,seniority->salary,Senior,452,401,0.2511,0.0486,scored
-Workforce,SDV TVAE,2,work_mode->role,Hybrid,724,822,0.4022,0.2164,scored
-Workforce,SDV TVAE,2,work_mode->role,Office,659,728,0.3661,0.3464,scored
-Workforce,SDV TVAE,2,work_mode->role,Remote,417,250,0.2317,0.3165,scored
-Credit,Independent Sampling,0,education->employment,Bachelor,634,604,0.4227,0.0965,scored
-Credit,Independent Sampling,0,education->employment,High School,520,513,0.3467,0.0526,scored
-Credit,Independent Sampling,0,education->employment,Master,270,294,0.18,0.0825,scored
-Credit,Independent Sampling,0,education->employment,PhD,76,89,0.0507,0.0587,scored
-Credit,Independent Sampling,0,employment->income,Contract,174,197,0.116,0.2419,scored
-Credit,Independent Sampling,0,employment->income,Salaried,1002,949,0.668,0.111,scored
-Credit,Independent Sampling,0,employment->income,Self-employed,217,241,0.1447,0.2312,scored
-Credit,Independent Sampling,0,employment->income,Unemployed,107,113,0.0713,0.794,scored
-Credit,Independent Sampling,0,approved->credit_score,no,683,700,0.4553,0.3314,scored
-Credit,Independent Sampling,0,approved->credit_score,yes,817,800,0.5447,0.2825,scored
-Credit,Independent Sampling,1,education->employment,Bachelor,645,582,0.43,0.0735,scored
-Credit,Independent Sampling,1,education->employment,High School,517,550,0.3447,0.0921,scored
-Credit,Independent Sampling,1,education->employment,Master,257,278,0.1713,0.1093,scored
-Credit,Independent Sampling,1,education->employment,PhD,81,90,0.054,0.0802,scored
-Credit,Independent Sampling,1,employment->income,Contract,190,202,0.1267,0.2801,scored
-Credit,Independent Sampling,1,employment->income,Salaried,997,960,0.6647,0.1267,scored
-Credit,Independent Sampling,1,employment->income,Self-employed,209,231,0.1393,0.1467,scored
-Credit,Independent Sampling,1,employment->income,Unemployed,104,107,0.0693,0.7928,scored
-Credit,Independent Sampling,1,approved->credit_score,no,682,719,0.4547,0.2948,scored
-Credit,Independent Sampling,1,approved->credit_score,yes,818,781,0.5453,0.2883,scored
-Credit,Independent Sampling,2,education->employment,Bachelor,622,606,0.4147,0.0313,scored
-Credit,Independent Sampling,2,education->employment,High School,521,527,0.3473,0.0621,scored
-Credit,Independent Sampling,2,education->employment,Master,277,274,0.1847,0.1401,scored
-Credit,Independent Sampling,2,education->employment,PhD,80,93,0.0533,0.0853,scored
-Credit,Independent Sampling,2,employment->income,Contract,189,231,0.126,0.1972,scored
-Credit,Independent Sampling,2,employment->income,Salaried,976,949,0.6507,0.1426,scored
-Credit,Independent Sampling,2,employment->income,Self-employed,233,211,0.1553,0.1648,scored
-Credit,Independent Sampling,2,employment->income,Unemployed,102,109,0.068,0.721,scored
-Credit,Independent Sampling,2,approved->credit_score,no,701,686,0.4673,0.3079,scored
-Credit,Independent Sampling,2,approved->credit_score,yes,799,814,0.5327,0.2907,scored
+Workforce,SDV CTGAN,0,department->role,Data,335,381,0.1861,0.2566,scored
+Workforce,SDV CTGAN,0,department->role,Engineering,496,346,0.2756,0.0947,scored
+Workforce,SDV CTGAN,0,department->role,Operations,222,191,0.1233,0.1919,scored
+Workforce,SDV CTGAN,0,department->role,Product,260,228,0.1444,0.104,scored
+Workforce,SDV CTGAN,0,department->role,QA,300,510,0.1667,0.0953,scored
+Workforce,SDV CTGAN,0,department->role,Security,187,144,0.1039,0.1119,scored
+Workforce,SDV CTGAN,0,department->work_mode,Data,335,381,0.1861,0.2132,scored
+Workforce,SDV CTGAN,0,department->work_mode,Engineering,496,346,0.2756,0.2209,scored
+Workforce,SDV CTGAN,0,department->work_mode,Operations,222,191,0.1233,0.1906,scored
+Workforce,SDV CTGAN,0,department->work_mode,Product,260,228,0.1444,0.2143,scored
+Workforce,SDV CTGAN,0,department->work_mode,QA,300,510,0.1667,0.2229,scored
+Workforce,SDV CTGAN,0,department->work_mode,Security,187,144,0.1039,0.2444,scored
+Workforce,SDV CTGAN,0,seniority->salary,Junior,573,775,0.3183,0.4802,scored
+Workforce,SDV CTGAN,0,seniority->salary,Lead,138,193,0.0767,0.6446,scored
+Workforce,SDV CTGAN,0,seniority->salary,Mid,667,478,0.3706,0.2275,scored
+Workforce,SDV CTGAN,0,seniority->salary,Senior,422,354,0.2344,0.3107,scored
+Workforce,SDV CTGAN,0,work_mode->role,Hybrid,707,404,0.3928,0.0951,scored
+Workforce,SDV CTGAN,0,work_mode->role,Office,675,978,0.375,0.1351,scored
+Workforce,SDV CTGAN,0,work_mode->role,Remote,418,418,0.2322,0.0622,scored
+Workforce,SDV CTGAN,1,department->role,Data,331,565,0.1839,0.1303,scored
+Workforce,SDV CTGAN,1,department->role,Engineering,539,316,0.2994,0.1781,scored
+Workforce,SDV CTGAN,1,department->role,Operations,196,240,0.1089,0.0719,scored
+Workforce,SDV CTGAN,1,department->role,Product,242,287,0.1344,0.1769,scored
+Workforce,SDV CTGAN,1,department->role,QA,302,206,0.1678,0.2737,scored
+Workforce,SDV CTGAN,1,department->role,Security,190,186,0.1056,0.0988,scored
+Workforce,SDV CTGAN,1,department->work_mode,Data,331,565,0.1839,0.1515,scored
+Workforce,SDV CTGAN,1,department->work_mode,Engineering,539,316,0.2994,0.154,scored
+Workforce,SDV CTGAN,1,department->work_mode,Operations,196,240,0.1089,0.2291,scored
+Workforce,SDV CTGAN,1,department->work_mode,Product,242,287,0.1344,0.093,scored
+Workforce,SDV CTGAN,1,department->work_mode,QA,302,206,0.1678,0.101,scored
+Workforce,SDV CTGAN,1,department->work_mode,Security,190,186,0.1056,0.1464,scored
+Workforce,SDV CTGAN,1,seniority->salary,Junior,539,286,0.2994,0.54,scored
+Workforce,SDV CTGAN,1,seniority->salary,Lead,150,231,0.0833,0.4189,scored
+Workforce,SDV CTGAN,1,seniority->salary,Mid,678,767,0.3767,0.4666,scored
+Workforce,SDV CTGAN,1,seniority->salary,Senior,433,516,0.2406,0.2039,scored
+Workforce,SDV CTGAN,1,work_mode->role,Hybrid,724,504,0.4022,0.1079,scored
+Workforce,SDV CTGAN,1,work_mode->role,Office,653,650,0.3628,0.0695,scored
+Workforce,SDV CTGAN,1,work_mode->role,Remote,423,646,0.235,0.2235,scored
+Workforce,SDV CTGAN,2,department->role,Data,335,282,0.1861,0.1565,scored
+Workforce,SDV CTGAN,2,department->role,Engineering,506,519,0.2811,0.3088,scored
+Workforce,SDV CTGAN,2,department->role,Operations,203,233,0.1128,0.0753,scored
+Workforce,SDV CTGAN,2,department->role,Product,246,328,0.1367,0.2185,scored
+Workforce,SDV CTGAN,2,department->role,QA,322,276,0.1789,0.0787,scored
+Workforce,SDV CTGAN,2,department->role,Security,188,162,0.1044,0.2444,scored
+Workforce,SDV CTGAN,2,department->work_mode,Data,335,282,0.1861,0.2528,scored
+Workforce,SDV CTGAN,2,department->work_mode,Engineering,506,519,0.2811,0.1553,scored
+Workforce,SDV CTGAN,2,department->work_mode,Operations,203,233,0.1128,0.1584,scored
+Workforce,SDV CTGAN,2,department->work_mode,Product,246,328,0.1367,0.1169,scored
+Workforce,SDV CTGAN,2,department->work_mode,QA,322,276,0.1789,0.1641,scored
+Workforce,SDV CTGAN,2,department->work_mode,Security,188,162,0.1044,0.1046,scored
+Workforce,SDV CTGAN,2,seniority->salary,Junior,534,585,0.2967,0.3539,scored
+Workforce,SDV CTGAN,2,seniority->salary,Lead,148,140,0.0822,0.5257,scored
+Workforce,SDV CTGAN,2,seniority->salary,Mid,666,348,0.37,0.259,scored
+Workforce,SDV CTGAN,2,seniority->salary,Senior,452,727,0.2511,0.4823,scored
+Workforce,SDV CTGAN,2,work_mode->role,Hybrid,724,620,0.4022,0.1665,scored
+Workforce,SDV CTGAN,2,work_mode->role,Office,659,864,0.3661,0.1167,scored
+Workforce,SDV CTGAN,2,work_mode->role,Remote,417,316,0.2317,0.0885,scored
+Workforce,SDV TVAE,0,department->role,Data,335,325,0.1861,0.1582,scored
+Workforce,SDV TVAE,0,department->role,Engineering,496,722,0.2756,0.2732,scored
+Workforce,SDV TVAE,0,department->role,Operations,222,95,0.1233,0.4533,scored
+Workforce,SDV TVAE,0,department->role,Product,260,212,0.1444,0.0916,scored
+Workforce,SDV TVAE,0,department->role,QA,300,404,0.1667,0.2497,scored
+Workforce,SDV TVAE,0,department->role,Security,187,42,0.1039,0.2587,scored
+Workforce,SDV TVAE,0,department->work_mode,Data,335,325,0.1861,0.1818,scored
+Workforce,SDV TVAE,0,department->work_mode,Engineering,496,722,0.2756,0.3321,scored
+Workforce,SDV TVAE,0,department->work_mode,Operations,222,95,0.1233,0.2355,scored
+Workforce,SDV TVAE,0,department->work_mode,Product,260,212,0.1444,0.2154,scored
+Workforce,SDV TVAE,0,department->work_mode,QA,300,404,0.1667,0.2903,scored
+Workforce,SDV TVAE,0,department->work_mode,Security,187,42,0.1039,0.1909,scored
+Workforce,SDV TVAE,0,seniority->salary,Junior,573,508,0.3183,0.2665,scored
+Workforce,SDV TVAE,0,seniority->salary,Lead,138,108,0.0767,0.2585,scored
+Workforce,SDV TVAE,0,seniority->salary,Mid,667,704,0.3706,0.0518,scored
+Workforce,SDV TVAE,0,seniority->salary,Senior,422,480,0.2344,0.1031,scored
+Workforce,SDV TVAE,0,work_mode->role,Hybrid,707,982,0.3928,0.2748,scored
+Workforce,SDV TVAE,0,work_mode->role,Office,675,552,0.375,0.3683,scored
+Workforce,SDV TVAE,0,work_mode->role,Remote,418,266,0.2322,0.3254,scored
+Workforce,SDV TVAE,1,department->role,Data,331,275,0.1839,0.1226,scored
+Workforce,SDV TVAE,1,department->role,Engineering,539,802,0.2994,0.2314,scored
+Workforce,SDV TVAE,1,department->role,Operations,196,64,0.1089,0.2899,scored
+Workforce,SDV TVAE,1,department->role,Product,242,325,0.1344,0.1612,scored
+Workforce,SDV TVAE,1,department->role,QA,302,322,0.1678,0.25,scored
+Workforce,SDV TVAE,1,department->role,Security,190,12,0.1056,0.3684,scored
+Workforce,SDV TVAE,1,department->work_mode,Data,331,275,0.1839,0.3497,scored
+Workforce,SDV TVAE,1,department->work_mode,Engineering,539,802,0.2994,0.2675,scored
+Workforce,SDV TVAE,1,department->work_mode,Operations,196,64,0.1089,0.2312,scored
+Workforce,SDV TVAE,1,department->work_mode,Product,242,325,0.1344,0.3435,scored
+Workforce,SDV TVAE,1,department->work_mode,QA,302,322,0.1678,0.3542,scored
+Workforce,SDV TVAE,1,department->work_mode,Security,190,12,0.1056,0.0965,scored
+Workforce,SDV TVAE,1,seniority->salary,Junior,539,532,0.2994,0.2139,scored
+Workforce,SDV TVAE,1,seniority->salary,Lead,150,70,0.0833,0.2105,scored
+Workforce,SDV TVAE,1,seniority->salary,Mid,678,713,0.3767,0.0588,scored
+Workforce,SDV TVAE,1,seniority->salary,Senior,433,485,0.2406,0.0575,scored
+Workforce,SDV TVAE,1,work_mode->role,Hybrid,724,1004,0.4022,0.1809,scored
+Workforce,SDV TVAE,1,work_mode->role,Office,653,701,0.3628,0.3016,scored
+Workforce,SDV TVAE,1,work_mode->role,Remote,423,95,0.235,0.2837,scored
+Workforce,SDV TVAE,2,department->role,Data,335,325,0.1861,0.1403,scored
+Workforce,SDV TVAE,2,department->role,Engineering,506,586,0.2811,0.2234,scored
+Workforce,SDV TVAE,2,department->role,Operations,203,170,0.1128,0.3573,scored
+Workforce,SDV TVAE,2,department->role,Product,246,257,0.1367,0.281,scored
+Workforce,SDV TVAE,2,department->role,QA,322,324,0.1789,0.153,scored
+Workforce,SDV TVAE,2,department->role,Security,188,138,0.1044,0.3391,scored
+Workforce,SDV TVAE,2,department->work_mode,Data,335,325,0.1861,0.191,scored
+Workforce,SDV TVAE,2,department->work_mode,Engineering,506,586,0.2811,0.2849,scored
+Workforce,SDV TVAE,2,department->work_mode,Operations,203,170,0.1128,0.0504,scored
+Workforce,SDV TVAE,2,department->work_mode,Product,246,257,0.1367,0.3733,scored
+Workforce,SDV TVAE,2,department->work_mode,QA,322,324,0.1789,0.55,scored
+Workforce,SDV TVAE,2,department->work_mode,Security,188,138,0.1044,0.2646,scored
+Workforce,SDV TVAE,2,seniority->salary,Junior,534,437,0.2967,0.2818,scored
+Workforce,SDV TVAE,2,seniority->salary,Lead,148,116,0.0822,0.4485,scored
+Workforce,SDV TVAE,2,seniority->salary,Mid,666,840,0.37,0.0551,scored
+Workforce,SDV TVAE,2,seniority->salary,Senior,452,407,0.2511,0.06,scored
+Workforce,SDV TVAE,2,work_mode->role,Hybrid,724,898,0.4022,0.1857,scored
+Workforce,SDV TVAE,2,work_mode->role,Office,659,666,0.3661,0.2495,scored
+Workforce,SDV TVAE,2,work_mode->role,Remote,417,236,0.2317,0.3165,scored
+Credit,Independent Sampling,0,education->employment,Bachelor,634,614,0.4227,0.0807,scored
+Credit,Independent Sampling,0,education->employment,High School,520,526,0.3467,0.0753,scored
+Credit,Independent Sampling,0,education->employment,Master,270,290,0.18,0.0953,scored
+Credit,Independent Sampling,0,education->employment,PhD,76,70,0.0507,0.0256,scored
+Credit,Independent Sampling,0,employment->income,Contract,174,196,0.116,0.2601,scored
+Credit,Independent Sampling,0,employment->income,Salaried,1002,970,0.668,0.157,scored
+Credit,Independent Sampling,0,employment->income,Self-employed,217,219,0.1447,0.224,scored
+Credit,Independent Sampling,0,employment->income,Unemployed,107,115,0.0713,0.7626,scored
+Credit,Independent Sampling,0,approved->credit_score,no,683,698,0.4553,0.3536,scored
+Credit,Independent Sampling,0,approved->credit_score,yes,817,802,0.5447,0.2905,scored
+Credit,Independent Sampling,1,education->employment,Bachelor,645,622,0.43,0.0506,scored
+Credit,Independent Sampling,1,education->employment,High School,517,539,0.3447,0.0787,scored
+Credit,Independent Sampling,1,education->employment,Master,257,269,0.1713,0.0541,scored
+Credit,Independent Sampling,1,education->employment,PhD,81,70,0.054,0.1303,scored
+Credit,Independent Sampling,1,employment->income,Contract,190,188,0.1267,0.2514,scored
+Credit,Independent Sampling,1,employment->income,Salaried,997,963,0.6647,0.1395,scored
+Credit,Independent Sampling,1,employment->income,Self-employed,209,243,0.1393,0.1685,scored
+Credit,Independent Sampling,1,employment->income,Unemployed,104,106,0.0693,0.764,scored
+Credit,Independent Sampling,1,approved->credit_score,no,682,715,0.4547,0.3209,scored
+Credit,Independent Sampling,1,approved->credit_score,yes,818,785,0.5453,0.2695,scored
+Credit,Independent Sampling,2,education->employment,Bachelor,622,625,0.4147,0.0494,scored
+Credit,Independent Sampling,2,education->employment,High School,521,534,0.3473,0.0703,scored
+Credit,Independent Sampling,2,education->employment,Master,277,255,0.1847,0.0854,scored
+Credit,Independent Sampling,2,education->employment,PhD,80,86,0.0533,0.018,scored
+Credit,Independent Sampling,2,employment->income,Contract,189,205,0.126,0.22,scored
+Credit,Independent Sampling,2,employment->income,Salaried,976,968,0.6507,0.1461,scored
+Credit,Independent Sampling,2,employment->income,Self-employed,233,216,0.1553,0.1722,scored
+Credit,Independent Sampling,2,employment->income,Unemployed,102,111,0.068,0.7676,scored
+Credit,Independent Sampling,2,approved->credit_score,no,701,695,0.4673,0.2903,scored
+Credit,Independent Sampling,2,approved->credit_score,yes,799,805,0.5327,0.3081,scored
 Credit,Bootstrap (rows),0,education->employment,Bachelor,634,595,0.4227,0.0205,scored
 Credit,Bootstrap (rows),0,education->employment,High School,520,530,0.3467,0.044,scored
 Credit,Bootstrap (rows),0,education->employment,Master,270,297,0.18,0.0283,scored
@@ -401,36 +401,36 @@ Credit,Bootstrap (rows),2,employment->income,Self-employed,233,231,0.1553,0.1013
 Credit,Bootstrap (rows),2,employment->income,Unemployed,102,100,0.068,0.1161,scored
 Credit,Bootstrap (rows),2,approved->credit_score,no,701,679,0.4673,0.0418,scored
 Credit,Bootstrap (rows),2,approved->credit_score,yes,799,821,0.5327,0.046,scored
-Credit,Caligo,0,education->employment,Bachelor,634,637,0.4227,0.1007,scored
-Credit,Caligo,0,education->employment,High School,520,542,0.3467,0.0839,scored
-Credit,Caligo,0,education->employment,Master,270,254,0.18,0.0705,scored
-Credit,Caligo,0,education->employment,PhD,76,67,0.0507,0.1451,scored
-Credit,Caligo,0,employment->income,Contract,174,181,0.116,0.1043,scored
-Credit,Caligo,0,employment->income,Salaried,1002,965,0.668,0.0543,scored
-Credit,Caligo,0,employment->income,Self-employed,217,221,0.1447,0.1043,scored
-Credit,Caligo,0,employment->income,Unemployed,107,133,0.0713,0.2804,scored
-Credit,Caligo,0,approved->credit_score,no,683,739,0.4553,0.1198,scored
-Credit,Caligo,0,approved->credit_score,yes,817,761,0.5447,0.0574,scored
-Credit,Caligo,1,education->employment,Bachelor,645,631,0.43,0.0712,scored
-Credit,Caligo,1,education->employment,High School,517,497,0.3447,0.0889,scored
-Credit,Caligo,1,education->employment,Master,257,284,0.1713,0.1346,scored
-Credit,Caligo,1,education->employment,PhD,81,88,0.054,0.0411,scored
-Credit,Caligo,1,employment->income,Contract,190,209,0.1267,0.0876,scored
-Credit,Caligo,1,employment->income,Salaried,997,954,0.6647,0.0455,scored
-Credit,Caligo,1,employment->income,Self-employed,209,237,0.1393,0.0904,scored
-Credit,Caligo,1,employment->income,Unemployed,104,100,0.0693,0.25,scored
-Credit,Caligo,1,approved->credit_score,no,682,687,0.4547,0.0694,scored
-Credit,Caligo,1,approved->credit_score,yes,818,813,0.5453,0.057,scored
-Credit,Caligo,2,education->employment,Bachelor,622,626,0.4147,0.0532,scored
-Credit,Caligo,2,education->employment,High School,521,522,0.3473,0.0714,scored
-Credit,Caligo,2,education->employment,Master,277,265,0.1847,0.0661,scored
-Credit,Caligo,2,education->employment,PhD,80,87,0.0533,0.0514,scored
-Credit,Caligo,2,employment->income,Contract,189,175,0.126,0.128,scored
-Credit,Caligo,2,employment->income,Salaried,976,971,0.6507,0.0391,scored
-Credit,Caligo,2,employment->income,Self-employed,233,232,0.1553,0.1136,scored
-Credit,Caligo,2,employment->income,Unemployed,102,122,0.068,0.3333,scored
-Credit,Caligo,2,approved->credit_score,no,701,693,0.4673,0.0437,scored
-Credit,Caligo,2,approved->credit_score,yes,799,807,0.5327,0.0555,scored
+Credit,Caligo,0,education->employment,Bachelor,634,593,0.4227,0.0646,scored
+Credit,Caligo,0,education->employment,High School,520,557,0.3467,0.0717,scored
+Credit,Caligo,0,education->employment,Master,270,268,0.18,0.1028,scored
+Credit,Caligo,0,education->employment,PhD,76,82,0.0507,0.1367,scored
+Credit,Caligo,0,employment->income,Contract,174,208,0.116,0.0692,scored
+Credit,Caligo,0,employment->income,Salaried,1002,962,0.668,0.0469,scored
+Credit,Caligo,0,employment->income,Self-employed,217,220,0.1447,0.0495,scored
+Credit,Caligo,0,employment->income,Unemployed,107,110,0.0713,0.2804,scored
+Credit,Caligo,0,approved->credit_score,no,683,673,0.4553,0.0731,scored
+Credit,Caligo,0,approved->credit_score,yes,817,827,0.5447,0.0472,scored
+Credit,Caligo,1,education->employment,Bachelor,645,647,0.43,0.0876,scored
+Credit,Caligo,1,education->employment,High School,517,499,0.3447,0.0645,scored
+Credit,Caligo,1,education->employment,Master,257,268,0.1713,0.13,scored
+Credit,Caligo,1,education->employment,PhD,81,86,0.054,0.0583,scored
+Credit,Caligo,1,employment->income,Contract,190,194,0.1267,0.0837,scored
+Credit,Caligo,1,employment->income,Salaried,997,938,0.6647,0.0574,scored
+Credit,Caligo,1,employment->income,Self-employed,209,245,0.1393,0.0849,scored
+Credit,Caligo,1,employment->income,Unemployed,104,123,0.0693,0.25,scored
+Credit,Caligo,1,approved->credit_score,no,682,731,0.4547,0.0858,scored
+Credit,Caligo,1,approved->credit_score,yes,818,769,0.5453,0.0455,scored
+Credit,Caligo,2,education->employment,Bachelor,622,613,0.4147,0.0649,scored
+Credit,Caligo,2,education->employment,High School,521,517,0.3473,0.081,scored
+Credit,Caligo,2,education->employment,Master,277,295,0.1847,0.1042,scored
+Credit,Caligo,2,education->employment,PhD,80,75,0.0533,0.0908,scored
+Credit,Caligo,2,employment->income,Contract,189,222,0.126,0.0647,scored
+Credit,Caligo,2,employment->income,Salaried,976,958,0.6507,0.0543,scored
+Credit,Caligo,2,employment->income,Self-employed,233,223,0.1553,0.0943,scored
+Credit,Caligo,2,employment->income,Unemployed,102,97,0.068,0.3333,scored
+Credit,Caligo,2,approved->credit_score,no,701,696,0.4673,0.0677,scored
+Credit,Caligo,2,approved->credit_score,yes,799,804,0.5327,0.0362,scored
 Credit,SDV GaussianCopula,0,education->employment,Bachelor,634,610,0.4227,0.0436,scored
 Credit,SDV GaussianCopula,0,education->employment,High School,520,508,0.3467,0.0698,scored
 Credit,SDV GaussianCopula,0,education->employment,Master,270,292,0.18,0.0698,scored
@@ -461,136 +461,136 @@ Credit,SDV GaussianCopula,2,employment->income,Self-employed,233,194,0.1553,0.15
 Credit,SDV GaussianCopula,2,employment->income,Unemployed,102,105,0.068,0.7591,scored
 Credit,SDV GaussianCopula,2,approved->credit_score,no,701,688,0.4673,0.1798,scored
 Credit,SDV GaussianCopula,2,approved->credit_score,yes,799,812,0.5327,0.1622,scored
-Credit,SDV CTGAN,0,education->employment,Bachelor,634,549,0.4227,0.2395,scored
-Credit,SDV CTGAN,0,education->employment,High School,520,517,0.3467,0.3255,scored
-Credit,SDV CTGAN,0,education->employment,Master,270,308,0.18,0.1292,scored
-Credit,SDV CTGAN,0,education->employment,PhD,76,126,0.0507,0.1786,scored
-Credit,SDV CTGAN,0,employment->income,Contract,174,252,0.116,0.1772,scored
-Credit,SDV CTGAN,0,employment->income,Salaried,1002,648,0.668,0.1245,scored
-Credit,SDV CTGAN,0,employment->income,Self-employed,217,424,0.1447,0.2043,scored
-Credit,SDV CTGAN,0,employment->income,Unemployed,107,176,0.0713,0.2084,scored
-Credit,SDV CTGAN,0,approved->credit_score,no,683,669,0.4553,0.1362,scored
-Credit,SDV CTGAN,0,approved->credit_score,yes,817,831,0.5447,0.1444,scored
-Credit,SDV CTGAN,1,education->employment,Bachelor,645,397,0.43,0.0543,scored
-Credit,SDV CTGAN,1,education->employment,High School,517,576,0.3447,0.0881,scored
-Credit,SDV CTGAN,1,education->employment,Master,257,396,0.1713,0.0605,scored
-Credit,SDV CTGAN,1,education->employment,PhD,81,131,0.054,0.1547,scored
-Credit,SDV CTGAN,1,employment->income,Contract,190,196,0.1267,0.1474,scored
-Credit,SDV CTGAN,1,employment->income,Salaried,997,973,0.6647,0.0892,scored
-Credit,SDV CTGAN,1,employment->income,Self-employed,209,215,0.1393,0.1098,scored
-Credit,SDV CTGAN,1,employment->income,Unemployed,104,116,0.0693,0.2573,scored
-Credit,SDV CTGAN,1,approved->credit_score,no,682,712,0.4547,0.2916,scored
-Credit,SDV CTGAN,1,approved->credit_score,yes,818,788,0.5453,0.1005,scored
-Credit,SDV CTGAN,2,education->employment,Bachelor,622,710,0.4147,0.1192,scored
-Credit,SDV CTGAN,2,education->employment,High School,521,494,0.3473,0.2419,scored
-Credit,SDV CTGAN,2,education->employment,Master,277,217,0.1847,0.1271,scored
-Credit,SDV CTGAN,2,education->employment,PhD,80,79,0.0533,0.1169,scored
-Credit,SDV CTGAN,2,employment->income,Contract,189,243,0.126,0.1311,scored
-Credit,SDV CTGAN,2,employment->income,Salaried,976,807,0.6507,0.0565,scored
-Credit,SDV CTGAN,2,employment->income,Self-employed,233,310,0.1553,0.1895,scored
-Credit,SDV CTGAN,2,employment->income,Unemployed,102,140,0.068,0.2028,scored
-Credit,SDV CTGAN,2,approved->credit_score,no,701,830,0.4673,0.1519,scored
-Credit,SDV CTGAN,2,approved->credit_score,yes,799,670,0.5327,0.1207,scored
-Credit,SDV TVAE,0,education->employment,Bachelor,634,859,0.4227,0.1819,scored
-Credit,SDV TVAE,0,education->employment,High School,520,641,0.3467,0.0544,scored
+Credit,SDV CTGAN,0,education->employment,Bachelor,634,572,0.4227,0.0859,scored
+Credit,SDV CTGAN,0,education->employment,High School,520,549,0.3467,0.194,scored
+Credit,SDV CTGAN,0,education->employment,Master,270,269,0.18,0.0327,scored
+Credit,SDV CTGAN,0,education->employment,PhD,76,110,0.0507,0.1208,scored
+Credit,SDV CTGAN,0,employment->income,Contract,174,213,0.116,0.146,scored
+Credit,SDV CTGAN,0,employment->income,Salaried,1002,861,0.668,0.0784,scored
+Credit,SDV CTGAN,0,employment->income,Self-employed,217,252,0.1447,0.2206,scored
+Credit,SDV CTGAN,0,employment->income,Unemployed,107,174,0.0713,0.2355,scored
+Credit,SDV CTGAN,0,approved->credit_score,no,683,657,0.4553,0.0885,scored
+Credit,SDV CTGAN,0,approved->credit_score,yes,817,843,0.5447,0.1937,scored
+Credit,SDV CTGAN,1,education->employment,Bachelor,645,434,0.43,0.0583,scored
+Credit,SDV CTGAN,1,education->employment,High School,517,604,0.3447,0.0346,scored
+Credit,SDV CTGAN,1,education->employment,Master,257,324,0.1713,0.0594,scored
+Credit,SDV CTGAN,1,education->employment,PhD,81,138,0.054,0.0923,scored
+Credit,SDV CTGAN,1,employment->income,Contract,190,138,0.1267,0.0916,scored
+Credit,SDV CTGAN,1,employment->income,Salaried,997,1026,0.6647,0.1682,scored
+Credit,SDV CTGAN,1,employment->income,Self-employed,209,220,0.1393,0.2725,scored
+Credit,SDV CTGAN,1,employment->income,Unemployed,104,116,0.0693,0.3176,scored
+Credit,SDV CTGAN,1,approved->credit_score,no,682,626,0.4547,0.1588,scored
+Credit,SDV CTGAN,1,approved->credit_score,yes,818,874,0.5453,0.2549,scored
+Credit,SDV CTGAN,2,education->employment,Bachelor,622,656,0.4147,0.048,scored
+Credit,SDV CTGAN,2,education->employment,High School,521,431,0.3473,0.244,scored
+Credit,SDV CTGAN,2,education->employment,Master,277,324,0.1847,0.1927,scored
+Credit,SDV CTGAN,2,education->employment,PhD,80,89,0.0533,0.1103,scored
+Credit,SDV CTGAN,2,employment->income,Contract,189,184,0.126,0.1734,scored
+Credit,SDV CTGAN,2,employment->income,Salaried,976,944,0.6507,0.0875,scored
+Credit,SDV CTGAN,2,employment->income,Self-employed,233,193,0.1553,0.1507,scored
+Credit,SDV CTGAN,2,employment->income,Unemployed,102,179,0.068,0.1995,scored
+Credit,SDV CTGAN,2,approved->credit_score,no,701,805,0.4673,0.1265,scored
+Credit,SDV CTGAN,2,approved->credit_score,yes,799,695,0.5327,0.1007,scored
+Credit,SDV TVAE,0,education->employment,Bachelor,634,954,0.4227,0.18,scored
+Credit,SDV TVAE,0,education->employment,High School,520,546,0.3467,0.0582,scored
 Credit,SDV TVAE,0,education->employment,Master,270,0,0.18,,insufficient_support
 Credit,SDV TVAE,0,education->employment,PhD,76,0,0.0507,,insufficient_support
-Credit,SDV TVAE,0,employment->income,Contract,174,110,0.116,0.3569,scored
-Credit,SDV TVAE,0,employment->income,Salaried,1002,1129,0.668,0.075,scored
-Credit,SDV TVAE,0,employment->income,Self-employed,217,103,0.1447,0.4648,scored
-Credit,SDV TVAE,0,employment->income,Unemployed,107,158,0.0713,0.0855,scored
-Credit,SDV TVAE,0,approved->credit_score,no,683,669,0.4553,0.0714,scored
-Credit,SDV TVAE,0,approved->credit_score,yes,817,831,0.5447,0.2317,scored
-Credit,SDV TVAE,1,education->employment,Bachelor,645,1024,0.43,0.2363,scored
-Credit,SDV TVAE,1,education->employment,High School,517,476,0.3447,0.1743,scored
+Credit,SDV TVAE,0,employment->income,Contract,174,87,0.116,0.4598,scored
+Credit,SDV TVAE,0,employment->income,Salaried,1002,1157,0.668,0.0993,scored
+Credit,SDV TVAE,0,employment->income,Self-employed,217,99,0.1447,0.4497,scored
+Credit,SDV TVAE,0,employment->income,Unemployed,107,157,0.0713,0.0942,scored
+Credit,SDV TVAE,0,approved->credit_score,no,683,700,0.4553,0.0665,scored
+Credit,SDV TVAE,0,approved->credit_score,yes,817,800,0.5447,0.2274,scored
+Credit,SDV TVAE,1,education->employment,Bachelor,645,1031,0.43,0.2376,scored
+Credit,SDV TVAE,1,education->employment,High School,517,469,0.3447,0.1834,scored
 Credit,SDV TVAE,1,education->employment,Master,257,0,0.1713,,insufficient_support
 Credit,SDV TVAE,1,education->employment,PhD,81,0,0.054,,insufficient_support
-Credit,SDV TVAE,1,employment->income,Contract,190,111,0.1267,0.2219,scored
-Credit,SDV TVAE,1,employment->income,Salaried,997,1188,0.6647,0.0561,scored
-Credit,SDV TVAE,1,employment->income,Self-employed,209,66,0.1393,0.5327,scored
-Credit,SDV TVAE,1,employment->income,Unemployed,104,135,0.0693,0.7779,scored
-Credit,SDV TVAE,1,approved->credit_score,no,682,679,0.4547,0.0564,scored
-Credit,SDV TVAE,1,approved->credit_score,yes,818,821,0.5453,0.2101,scored
-Credit,SDV TVAE,2,education->employment,Bachelor,622,880,0.4147,0.2723,scored
-Credit,SDV TVAE,2,education->employment,High School,521,619,0.3473,0.0865,scored
+Credit,SDV TVAE,1,employment->income,Contract,190,108,0.1267,0.227,scored
+Credit,SDV TVAE,1,employment->income,Salaried,997,1187,0.6647,0.0696,scored
+Credit,SDV TVAE,1,employment->income,Self-employed,209,66,0.1393,0.5423,scored
+Credit,SDV TVAE,1,employment->income,Unemployed,104,139,0.0693,0.8031,scored
+Credit,SDV TVAE,1,approved->credit_score,no,682,685,0.4547,0.0486,scored
+Credit,SDV TVAE,1,approved->credit_score,yes,818,815,0.5453,0.2276,scored
+Credit,SDV TVAE,2,education->employment,Bachelor,622,994,0.4147,0.2674,scored
+Credit,SDV TVAE,2,education->employment,High School,521,505,0.3473,0.1095,scored
 Credit,SDV TVAE,2,education->employment,Master,277,1,0.1847,,insufficient_support
 Credit,SDV TVAE,2,education->employment,PhD,80,0,0.0533,,insufficient_support
-Credit,SDV TVAE,2,employment->income,Contract,189,108,0.126,0.2315,scored
-Credit,SDV TVAE,2,employment->income,Salaried,976,1226,0.6507,0.074,scored
-Credit,SDV TVAE,2,employment->income,Self-employed,233,59,0.1553,0.3722,scored
-Credit,SDV TVAE,2,employment->income,Unemployed,102,107,0.068,0.7661,scored
-Credit,SDV TVAE,2,approved->credit_score,no,701,669,0.4673,0.0985,scored
-Credit,SDV TVAE,2,approved->credit_score,yes,799,831,0.5327,0.1353,scored
-Adult,Independent Sampling,0,education->income,10th,43,54,0.0287,0.0969,scored
-Adult,Independent Sampling,0,education->income,11th,46,66,0.0307,0.251,scored
+Credit,SDV TVAE,2,employment->income,Contract,189,94,0.126,0.2057,scored
+Credit,SDV TVAE,2,employment->income,Salaried,976,1271,0.6507,0.0589,scored
+Credit,SDV TVAE,2,employment->income,Self-employed,233,35,0.1553,0.3809,scored
+Credit,SDV TVAE,2,employment->income,Unemployed,102,100,0.068,0.7735,scored
+Credit,SDV TVAE,2,approved->credit_score,no,701,634,0.4673,0.1378,scored
+Credit,SDV TVAE,2,approved->credit_score,yes,799,866,0.5327,0.1896,scored
+Adult,Independent Sampling,0,education->income,10th,43,50,0.0287,0.2502,scored
+Adult,Independent Sampling,0,education->income,11th,46,63,0.0307,0.2957,scored
 Adult,Independent Sampling,0,education->income,12th,21,0,0.014,,insufficient_support
 Adult,Independent Sampling,0,education->income,1st-4th,5,0,0.0033,,insufficient_support
 Adult,Independent Sampling,0,education->income,5th-6th,13,0,0.0087,,insufficient_support
-Adult,Independent Sampling,0,education->income,7th-8th,34,25,0.0227,0.12,scored
+Adult,Independent Sampling,0,education->income,7th-8th,34,30,0.0227,0.2333,scored
 Adult,Independent Sampling,0,education->income,9th,28,0,0.0187,,insufficient_support
-Adult,Independent Sampling,0,education->income,Assoc-acdm,42,46,0.028,0.0207,scored
-Adult,Independent Sampling,0,education->income,Assoc-voc,71,76,0.0473,0.0335,scored
-Adult,Independent Sampling,0,education->income,Bachelors,237,252,0.158,0.1749,scored
+Adult,Independent Sampling,0,education->income,Assoc-acdm,42,38,0.028,0.104,scored
+Adult,Independent Sampling,0,education->income,Assoc-voc,71,59,0.0473,0.0122,scored
+Adult,Independent Sampling,0,education->income,Bachelors,237,253,0.158,0.1086,scored
 Adult,Independent Sampling,0,education->income,Doctorate,16,0,0.0107,,insufficient_support
-Adult,Independent Sampling,0,education->income,HS-grad,506,490,0.3373,0.0935,scored
-Adult,Independent Sampling,0,education->income,Masters,88,72,0.0587,0.3586,scored
+Adult,Independent Sampling,0,education->income,HS-grad,506,485,0.3373,0.0324,scored
+Adult,Independent Sampling,0,education->income,Masters,88,80,0.0587,0.3989,scored
 Adult,Independent Sampling,0,education->income,Prof-school,31,0,0.0207,,insufficient_support
-Adult,Independent Sampling,0,education->income,Some-college,316,314,0.2107,0.0114,scored
-Adult,Independent Sampling,0,marital_status->income,Divorced,194,203,0.1293,0.158,scored
-Adult,Independent Sampling,0,marital_status->income,Married-civ-spouse,684,683,0.456,0.2175,scored
+Adult,Independent Sampling,0,education->income,Some-college,316,319,0.2107,0.0052,scored
+Adult,Independent Sampling,0,marital_status->income,Divorced,194,191,0.1293,0.1377,scored
+Adult,Independent Sampling,0,marital_status->income,Married-civ-spouse,684,710,0.456,0.2339,scored
 Adult,Independent Sampling,0,marital_status->income,Married-spouse-absent,24,0,0.016,,insufficient_support
-Adult,Independent Sampling,0,marital_status->income,Never-married,500,482,0.3333,0.162,scored
-Adult,Independent Sampling,0,marital_status->income,Separated,52,56,0.0347,0.136,scored
-Adult,Independent Sampling,0,marital_status->income,Widowed,45,48,0.03,0.1611,scored
-Adult,Independent Sampling,0,sex->hours_per_week,Female,488,503,0.3253,0.2467,scored
-Adult,Independent Sampling,0,sex->hours_per_week,Male,1012,997,0.6747,0.2554,scored
-Adult,Independent Sampling,1,education->income,10th,42,54,0.028,0.2063,scored
-Adult,Independent Sampling,1,education->income,11th,63,55,0.042,0.2228,scored
+Adult,Independent Sampling,0,marital_status->income,Never-married,500,492,0.3333,0.2022,scored
+Adult,Independent Sampling,0,marital_status->income,Separated,52,43,0.0347,0.0666,scored
+Adult,Independent Sampling,0,marital_status->income,Widowed,45,41,0.03,0.155,scored
+Adult,Independent Sampling,0,sex->hours_per_week,Female,488,490,0.3253,0.289,scored
+Adult,Independent Sampling,0,sex->hours_per_week,Male,1012,1010,0.6747,0.2508,scored
+Adult,Independent Sampling,1,education->income,10th,42,54,0.028,0.1878,scored
+Adult,Independent Sampling,1,education->income,11th,63,56,0.042,0.2897,scored
 Adult,Independent Sampling,1,education->income,12th,18,0,0.012,,insufficient_support
 Adult,Independent Sampling,1,education->income,1st-4th,11,0,0.0073,,insufficient_support
 Adult,Independent Sampling,1,education->income,5th-6th,11,0,0.0073,,insufficient_support
-Adult,Independent Sampling,1,education->income,7th-8th,37,30,0.0247,0.2396,scored
+Adult,Independent Sampling,1,education->income,7th-8th,37,30,0.0247,0.1063,scored
 Adult,Independent Sampling,1,education->income,9th,29,0,0.0193,,insufficient_support
-Adult,Independent Sampling,1,education->income,Assoc-acdm,44,34,0.0293,0.0307,scored
-Adult,Independent Sampling,1,education->income,Assoc-voc,69,61,0.046,0.0005,scored
-Adult,Independent Sampling,1,education->income,Bachelors,227,261,0.1513,0.1695,scored
+Adult,Independent Sampling,1,education->income,Assoc-acdm,44,28,0.0293,0.1169,scored
+Adult,Independent Sampling,1,education->income,Assoc-voc,69,53,0.046,0.0388,scored
+Adult,Independent Sampling,1,education->income,Bachelors,227,241,0.1513,0.182,scored
 Adult,Independent Sampling,1,education->income,Doctorate,14,0,0.0093,,insufficient_support
-Adult,Independent Sampling,1,education->income,HS-grad,484,438,0.3227,0.111,scored
-Adult,Independent Sampling,1,education->income,Masters,77,94,0.0513,0.257,scored
+Adult,Independent Sampling,1,education->income,HS-grad,484,519,0.3227,0.0736,scored
+Adult,Independent Sampling,1,education->income,Masters,77,96,0.0513,0.3266,scored
 Adult,Independent Sampling,1,education->income,Preschool,5,0,0.0033,,insufficient_support
-Adult,Independent Sampling,1,education->income,Prof-school,24,33,0.016,0.6212,scored
-Adult,Independent Sampling,1,education->income,Some-college,345,350,0.23,0.0084,scored
-Adult,Independent Sampling,1,marital_status->income,Divorced,210,201,0.14,0.1475,scored
-Adult,Independent Sampling,1,marital_status->income,Married-civ-spouse,711,691,0.474,0.1711,scored
+Adult,Independent Sampling,1,education->income,Prof-school,24,44,0.016,0.697,scored
+Adult,Independent Sampling,1,education->income,Some-college,345,277,0.23,0.0837,scored
+Adult,Independent Sampling,1,marital_status->income,Divorced,210,182,0.14,0.2527,scored
+Adult,Independent Sampling,1,marital_status->income,Married-civ-spouse,711,678,0.474,0.2029,scored
 Adult,Independent Sampling,1,marital_status->income,Married-spouse-absent,20,0,0.0133,,insufficient_support
-Adult,Independent Sampling,1,marital_status->income,Never-married,450,496,0.3,0.236,scored
-Adult,Independent Sampling,1,marital_status->income,Separated,54,41,0.036,0.005,scored
-Adult,Independent Sampling,1,marital_status->income,Widowed,54,44,0.036,0.2029,scored
-Adult,Independent Sampling,1,sex->hours_per_week,Female,519,472,0.346,0.3129,scored
-Adult,Independent Sampling,1,sex->hours_per_week,Male,981,1028,0.654,0.2329,scored
-Adult,Independent Sampling,2,education->income,10th,41,46,0.0273,0.1442,scored
-Adult,Independent Sampling,2,education->income,11th,60,62,0.04,0.1613,scored
+Adult,Independent Sampling,1,marital_status->income,Never-married,450,523,0.3,0.2025,scored
+Adult,Independent Sampling,1,marital_status->income,Separated,54,35,0.036,0.3074,scored
+Adult,Independent Sampling,1,marital_status->income,Widowed,54,57,0.036,0.1179,scored
+Adult,Independent Sampling,1,sex->hours_per_week,Female,519,460,0.346,0.3145,scored
+Adult,Independent Sampling,1,sex->hours_per_week,Male,981,1040,0.654,0.2473,scored
+Adult,Independent Sampling,2,education->income,10th,41,41,0.0273,0.1707,scored
+Adult,Independent Sampling,2,education->income,11th,60,58,0.04,0.1552,scored
 Adult,Independent Sampling,2,education->income,12th,19,0,0.0127,,insufficient_support
 Adult,Independent Sampling,2,education->income,1st-4th,7,0,0.0047,,insufficient_support
 Adult,Independent Sampling,2,education->income,5th-6th,14,0,0.0093,,insufficient_support
-Adult,Independent Sampling,2,education->income,7th-8th,23,32,0.0153,0.394,scored
+Adult,Independent Sampling,2,education->income,7th-8th,23,45,0.0153,0.1565,scored
 Adult,Independent Sampling,2,education->income,9th,20,0,0.0133,,insufficient_support
-Adult,Independent Sampling,2,education->income,Assoc-acdm,39,45,0.026,0.0085,scored
-Adult,Independent Sampling,2,education->income,Assoc-voc,66,61,0.044,0.0723,scored
-Adult,Independent Sampling,2,education->income,Bachelors,245,265,0.1633,0.1208,scored
+Adult,Independent Sampling,2,education->income,Assoc-acdm,39,51,0.026,0.0633,scored
+Adult,Independent Sampling,2,education->income,Assoc-voc,66,70,0.044,0.0753,scored
+Adult,Independent Sampling,2,education->income,Bachelors,245,235,0.1633,0.1234,scored
 Adult,Independent Sampling,2,education->income,Doctorate,17,0,0.0113,,insufficient_support
-Adult,Independent Sampling,2,education->income,HS-grad,525,487,0.35,0.0708,scored
-Adult,Independent Sampling,2,education->income,Masters,82,79,0.0547,0.381,scored
+Adult,Independent Sampling,2,education->income,HS-grad,525,475,0.35,0.0952,scored
+Adult,Independent Sampling,2,education->income,Masters,82,89,0.0547,0.4544,scored
 Adult,Independent Sampling,2,education->income,Prof-school,30,0,0.02,,insufficient_support
-Adult,Independent Sampling,2,education->income,Some-college,311,310,0.2073,0.02,scored
-Adult,Independent Sampling,2,marital_status->income,Divorced,206,183,0.1373,0.1342,scored
-Adult,Independent Sampling,2,marital_status->income,Married-civ-spouse,703,697,0.4687,0.197,scored
+Adult,Independent Sampling,2,education->income,Some-college,311,325,0.2073,0.0123,scored
+Adult,Independent Sampling,2,marital_status->income,Divorced,206,186,0.1373,0.1471,scored
+Adult,Independent Sampling,2,marital_status->income,Married-civ-spouse,703,693,0.4687,0.223,scored
 Adult,Independent Sampling,2,marital_status->income,Married-spouse-absent,17,0,0.0113,,insufficient_support
-Adult,Independent Sampling,2,marital_status->income,Never-married,473,502,0.3153,0.1764,scored
-Adult,Independent Sampling,2,marital_status->income,Separated,58,41,0.0387,0.241,scored
-Adult,Independent Sampling,2,marital_status->income,Widowed,42,58,0.028,0.0353,scored
-Adult,Independent Sampling,2,sex->hours_per_week,Female,502,506,0.3347,0.2893,scored
-Adult,Independent Sampling,2,sex->hours_per_week,Male,998,994,0.6653,0.2582,scored
+Adult,Independent Sampling,2,marital_status->income,Never-married,473,498,0.3153,0.1802,scored
+Adult,Independent Sampling,2,marital_status->income,Separated,58,45,0.0387,0.2149,scored
+Adult,Independent Sampling,2,marital_status->income,Widowed,42,47,0.028,0.1499,scored
+Adult,Independent Sampling,2,sex->hours_per_week,Female,502,464,0.3347,0.2685,scored
+Adult,Independent Sampling,2,sex->hours_per_week,Male,998,1036,0.6653,0.2477,scored
 Adult,Bootstrap (rows),0,education->income,10th,43,35,0.0287,0.0159,scored
 Adult,Bootstrap (rows),0,education->income,11th,46,57,0.0307,0.0133,scored
 Adult,Bootstrap (rows),0,education->income,12th,21,19,0.014,0.0576,scored
@@ -661,76 +661,76 @@ Adult,Bootstrap (rows),2,marital_status->income,Separated,58,53,0.0387,0.0237,sc
 Adult,Bootstrap (rows),2,marital_status->income,Widowed,42,48,0.028,0.1488,scored
 Adult,Bootstrap (rows),2,sex->hours_per_week,Female,502,499,0.3347,0.0375,scored
 Adult,Bootstrap (rows),2,sex->hours_per_week,Male,998,1001,0.6653,0.0199,scored
-Adult,Caligo,0,education->income,10th,43,51,0.0287,0.1655,scored
-Adult,Caligo,0,education->income,11th,46,53,0.0307,0.2613,scored
+Adult,Caligo,0,education->income,10th,43,36,0.0287,0.2636,scored
+Adult,Caligo,0,education->income,11th,46,57,0.0307,0.259,scored
 Adult,Caligo,0,education->income,12th,21,0,0.014,,insufficient_support
 Adult,Caligo,0,education->income,1st-4th,5,0,0.0033,,insufficient_support
 Adult,Caligo,0,education->income,5th-6th,13,0,0.0087,,insufficient_support
-Adult,Caligo,0,education->income,7th-8th,34,22,0.0227,0.2727,scored
+Adult,Caligo,0,education->income,7th-8th,34,33,0.0227,0.2424,scored
 Adult,Caligo,0,education->income,9th,28,0,0.0187,,insufficient_support
-Adult,Caligo,0,education->income,Assoc-acdm,42,41,0.028,0.0058,scored
-Adult,Caligo,0,education->income,Assoc-voc,71,71,0.0473,0.0282,scored
-Adult,Caligo,0,education->income,Bachelors,237,274,0.158,0.1642,scored
+Adult,Caligo,0,education->income,Assoc-acdm,42,42,0.028,0.0238,scored
+Adult,Caligo,0,education->income,Assoc-voc,71,60,0.0473,0.0765,scored
+Adult,Caligo,0,education->income,Bachelors,237,269,0.158,0.1523,scored
 Adult,Caligo,0,education->income,Doctorate,16,0,0.0107,,insufficient_support
-Adult,Caligo,0,education->income,HS-grad,506,500,0.3373,0.0801,scored
-Adult,Caligo,0,education->income,Masters,88,82,0.0587,0.429,scored
+Adult,Caligo,0,education->income,HS-grad,506,483,0.3373,0.0519,scored
+Adult,Caligo,0,education->income,Masters,88,59,0.0587,0.3821,scored
 Adult,Caligo,0,education->income,Prof-school,31,0,0.0207,,insufficient_support
-Adult,Caligo,0,education->income,Some-college,316,290,0.2107,0.0227,scored
-Adult,Caligo,0,marital_status->income,Divorced,194,190,0.1293,0.0505,scored
-Adult,Caligo,0,marital_status->income,Married-civ-spouse,684,709,0.456,0.0019,scored
+Adult,Caligo,0,education->income,Some-college,316,350,0.2107,0.0534,scored
+Adult,Caligo,0,marital_status->income,Divorced,194,200,0.1293,0.0119,scored
+Adult,Caligo,0,marital_status->income,Married-civ-spouse,684,716,0.456,0.0194,scored
 Adult,Caligo,0,marital_status->income,Married-spouse-absent,24,0,0.016,,insufficient_support
-Adult,Caligo,0,marital_status->income,Never-married,500,491,0.3333,0.005,scored
-Adult,Caligo,0,marital_status->income,Separated,52,42,0.0347,0.0962,scored
-Adult,Caligo,0,marital_status->income,Widowed,45,43,0.03,0.0191,scored
-Adult,Caligo,0,sex->hours_per_week,Female,488,493,0.3253,0.2759,scored
-Adult,Caligo,0,sex->hours_per_week,Male,1012,1007,0.6747,0.2442,scored
-Adult,Caligo,1,education->income,10th,42,44,0.028,0.1104,scored
-Adult,Caligo,1,education->income,11th,63,67,0.042,0.2518,scored
+Adult,Caligo,0,marital_status->income,Never-married,500,461,0.3333,0.0188,scored
+Adult,Caligo,0,marital_status->income,Separated,52,42,0.0347,0.0247,scored
+Adult,Caligo,0,marital_status->income,Widowed,45,65,0.03,0.0188,scored
+Adult,Caligo,0,sex->hours_per_week,Female,488,511,0.3253,0.2691,scored
+Adult,Caligo,0,sex->hours_per_week,Male,1012,989,0.6747,0.2488,scored
+Adult,Caligo,1,education->income,10th,42,36,0.028,0.0675,scored
+Adult,Caligo,1,education->income,11th,63,54,0.042,0.2831,scored
 Adult,Caligo,1,education->income,12th,18,0,0.012,,insufficient_support
 Adult,Caligo,1,education->income,1st-4th,11,0,0.0073,,insufficient_support
 Adult,Caligo,1,education->income,5th-6th,11,0,0.0073,,insufficient_support
-Adult,Caligo,1,education->income,7th-8th,37,19,0.0247,0.2361,scored
+Adult,Caligo,1,education->income,7th-8th,37,23,0.0247,0.1904,scored
 Adult,Caligo,1,education->income,9th,29,0,0.0193,,insufficient_support
-Adult,Caligo,1,education->income,Assoc-acdm,44,40,0.0293,0.0045,scored
-Adult,Caligo,1,education->income,Assoc-voc,69,67,0.046,0.0521,scored
-Adult,Caligo,1,education->income,Bachelors,227,241,0.1513,0.1861,scored
+Adult,Caligo,1,education->income,Assoc-acdm,44,36,0.0293,0.1288,scored
+Adult,Caligo,1,education->income,Assoc-voc,69,61,0.046,0.0333,scored
+Adult,Caligo,1,education->income,Bachelors,227,258,0.1513,0.1743,scored
 Adult,Caligo,1,education->income,Doctorate,14,0,0.0093,,insufficient_support
-Adult,Caligo,1,education->income,HS-grad,484,488,0.3227,0.0601,scored
-Adult,Caligo,1,education->income,Masters,77,83,0.0513,0.3564,scored
+Adult,Caligo,1,education->income,HS-grad,484,471,0.3227,0.0874,scored
+Adult,Caligo,1,education->income,Masters,77,101,0.0513,0.3301,scored
 Adult,Caligo,1,education->income,Preschool,5,0,0.0033,,insufficient_support
-Adult,Caligo,1,education->income,Prof-school,24,40,0.016,0.5833,scored
-Adult,Caligo,1,education->income,Some-college,345,316,0.23,0.0413,scored
-Adult,Caligo,1,marital_status->income,Divorced,210,168,0.14,0.0238,scored
-Adult,Caligo,1,marital_status->income,Married-civ-spouse,711,698,0.474,0.021,scored
+Adult,Caligo,1,education->income,Prof-school,24,31,0.016,0.5108,scored
+Adult,Caligo,1,education->income,Some-college,345,349,0.23,0.0549,scored
+Adult,Caligo,1,marital_status->income,Divorced,210,204,0.14,0.0217,scored
+Adult,Caligo,1,marital_status->income,Married-civ-spouse,711,711,0.474,0.0239,scored
 Adult,Caligo,1,marital_status->income,Married-spouse-absent,20,0,0.0133,,insufficient_support
-Adult,Caligo,1,marital_status->income,Never-married,450,511,0.3,0.0011,scored
-Adult,Caligo,1,marital_status->income,Separated,54,41,0.036,0.005,scored
-Adult,Caligo,1,marital_status->income,Widowed,54,55,0.036,0.0529,scored
-Adult,Caligo,1,sex->hours_per_week,Female,519,441,0.346,0.3079,scored
-Adult,Caligo,1,sex->hours_per_week,Male,981,1059,0.654,0.2528,scored
-Adult,Caligo,2,education->income,10th,41,52,0.0273,0.2538,scored
-Adult,Caligo,2,education->income,11th,60,55,0.04,0.2182,scored
+Adult,Caligo,1,marital_status->income,Never-married,450,470,0.3,0.0131,scored
+Adult,Caligo,1,marital_status->income,Separated,54,33,0.036,0.032,scored
+Adult,Caligo,1,marital_status->income,Widowed,54,49,0.036,0.0518,scored
+Adult,Caligo,1,sex->hours_per_week,Female,519,481,0.346,0.3061,scored
+Adult,Caligo,1,sex->hours_per_week,Male,981,1019,0.654,0.2316,scored
+Adult,Caligo,2,education->income,10th,41,39,0.0273,0.1063,scored
+Adult,Caligo,2,education->income,11th,60,62,0.04,0.129,scored
 Adult,Caligo,2,education->income,12th,19,0,0.0127,,insufficient_support
 Adult,Caligo,2,education->income,1st-4th,7,0,0.0047,,insufficient_support
 Adult,Caligo,2,education->income,5th-6th,14,0,0.0093,,insufficient_support
-Adult,Caligo,2,education->income,7th-8th,23,38,0.0153,0.1144,scored
+Adult,Caligo,2,education->income,7th-8th,23,44,0.0153,0.252,scored
 Adult,Caligo,2,education->income,9th,20,0,0.0133,,insufficient_support
-Adult,Caligo,2,education->income,Assoc-acdm,39,36,0.026,0.0085,scored
-Adult,Caligo,2,education->income,Assoc-voc,66,72,0.044,0.0821,scored
-Adult,Caligo,2,education->income,Bachelors,245,253,0.1633,0.1352,scored
+Adult,Caligo,2,education->income,Assoc-acdm,39,49,0.026,0.0267,scored
+Adult,Caligo,2,education->income,Assoc-voc,66,65,0.044,0.072,scored
+Adult,Caligo,2,education->income,Bachelors,245,245,0.1633,0.1837,scored
 Adult,Caligo,2,education->income,Doctorate,17,0,0.0113,,insufficient_support
-Adult,Caligo,2,education->income,HS-grad,525,452,0.35,0.1097,scored
-Adult,Caligo,2,education->income,Masters,82,98,0.0547,0.3892,scored
+Adult,Caligo,2,education->income,HS-grad,525,461,0.35,0.1047,scored
+Adult,Caligo,2,education->income,Masters,82,85,0.0547,0.3283,scored
 Adult,Caligo,2,education->income,Prof-school,30,0,0.02,,insufficient_support
-Adult,Caligo,2,education->income,Some-college,311,319,0.2073,0.0385,scored
-Adult,Caligo,2,marital_status->income,Divorced,206,179,0.1373,0.0103,scored
-Adult,Caligo,2,marital_status->income,Married-civ-spouse,703,699,0.4687,0.0197,scored
+Adult,Caligo,2,education->income,Some-college,311,327,0.2073,0.0323,scored
+Adult,Caligo,2,marital_status->income,Divorced,206,197,0.1373,0.0082,scored
+Adult,Caligo,2,marital_status->income,Married-civ-spouse,703,689,0.4687,0.0192,scored
 Adult,Caligo,2,marital_status->income,Married-spouse-absent,17,0,0.0113,,insufficient_support
-Adult,Caligo,2,marital_status->income,Never-married,473,493,0.3153,0.0,scored
-Adult,Caligo,2,marital_status->income,Separated,58,48,0.0387,0.0108,scored
-Adult,Caligo,2,marital_status->income,Widowed,42,48,0.028,0.1488,scored
-Adult,Caligo,2,sex->hours_per_week,Female,502,497,0.3347,0.2771,scored
-Adult,Caligo,2,sex->hours_per_week,Male,998,1003,0.6653,0.2843,scored
+Adult,Caligo,2,marital_status->income,Never-married,473,496,0.3153,0.0225,scored
+Adult,Caligo,2,marital_status->income,Separated,58,41,0.0387,0.0029,scored
+Adult,Caligo,2,marital_status->income,Widowed,42,46,0.028,0.1253,scored
+Adult,Caligo,2,sex->hours_per_week,Female,502,491,0.3347,0.2945,scored
+Adult,Caligo,2,sex->hours_per_week,Male,998,1009,0.6653,0.2648,scored
 Adult,SDV GaussianCopula,0,education->income,10th,43,53,0.0287,0.1566,scored
 Adult,SDV GaussianCopula,0,education->income,11th,46,66,0.0307,0.0995,scored
 Adult,SDV GaussianCopula,0,education->income,12th,21,20,0.014,0.0024,scored
@@ -801,191 +801,191 @@ Adult,SDV GaussianCopula,2,marital_status->income,Separated,58,55,0.0387,0.2392,
 Adult,SDV GaussianCopula,2,marital_status->income,Widowed,42,45,0.028,0.0095,scored
 Adult,SDV GaussianCopula,2,sex->hours_per_week,Female,502,464,0.3347,0.2578,scored
 Adult,SDV GaussianCopula,2,sex->hours_per_week,Male,998,1036,0.6653,0.2737,scored
-Adult,SDV CTGAN,0,education->income,10th,43,51,0.0287,0.0087,scored
-Adult,SDV CTGAN,0,education->income,11th,46,54,0.0307,0.0709,scored
-Adult,SDV CTGAN,0,education->income,12th,21,36,0.014,0.0079,scored
-Adult,SDV CTGAN,0,education->income,1st-4th,5,29,0.0033,0.1034,scored
-Adult,SDV CTGAN,0,education->income,5th-6th,13,17,0.0087,0.0995,scored
-Adult,SDV CTGAN,0,education->income,7th-8th,34,51,0.0227,0.2549,scored
+Adult,SDV CTGAN,0,education->income,10th,43,53,0.0287,0.032,scored
+Adult,SDV CTGAN,0,education->income,11th,46,85,0.0307,0.0371,scored
+Adult,SDV CTGAN,0,education->income,12th,21,30,0.014,0.0857,scored
+Adult,SDV CTGAN,0,education->income,1st-4th,5,26,0.0033,0.1154,scored
+Adult,SDV CTGAN,0,education->income,5th-6th,13,26,0.0087,0.0385,scored
+Adult,SDV CTGAN,0,education->income,7th-8th,34,44,0.0227,0.2955,scored
 Adult,SDV CTGAN,0,education->income,9th,28,29,0.0187,0.1367,scored
-Adult,SDV CTGAN,0,education->income,Assoc-acdm,42,48,0.028,0.0536,scored
-Adult,SDV CTGAN,0,education->income,Assoc-voc,71,43,0.0473,0.0773,scored
-Adult,SDV CTGAN,0,education->income,Bachelors,237,186,0.158,0.439,scored
-Adult,SDV CTGAN,0,education->income,Doctorate,16,24,0.0107,0.375,scored
-Adult,SDV CTGAN,0,education->income,HS-grad,506,443,0.3373,0.0314,scored
-Adult,SDV CTGAN,0,education->income,Masters,88,106,0.0587,0.0523,scored
-Adult,SDV CTGAN,0,education->income,Prof-school,31,47,0.0207,0.1668,scored
-Adult,SDV CTGAN,0,education->income,Some-college,316,325,0.2107,0.1413,scored
-Adult,SDV CTGAN,0,marital_status->income,Divorced,194,146,0.1293,0.0825,scored
-Adult,SDV CTGAN,0,marital_status->income,Married-civ-spouse,684,660,0.456,0.1215,scored
-Adult,SDV CTGAN,0,marital_status->income,Married-spouse-absent,24,37,0.016,0.1813,scored
-Adult,SDV CTGAN,0,marital_status->income,Never-married,500,504,0.3333,0.0163,scored
-Adult,SDV CTGAN,0,marital_status->income,Separated,52,63,0.0347,0.0803,scored
-Adult,SDV CTGAN,0,marital_status->income,Widowed,45,73,0.03,0.0752,scored
-Adult,SDV CTGAN,0,sex->hours_per_week,Female,488,386,0.3253,0.2248,scored
-Adult,SDV CTGAN,0,sex->hours_per_week,Male,1012,1114,0.6747,0.066,scored
-Adult,SDV CTGAN,1,education->income,10th,42,63,0.028,0.0238,scored
-Adult,SDV CTGAN,1,education->income,11th,63,65,0.042,0.0164,scored
-Adult,SDV CTGAN,1,education->income,12th,18,27,0.012,0.0556,scored
-Adult,SDV CTGAN,1,education->income,1st-4th,11,22,0.0073,0.1818,scored
-Adult,SDV CTGAN,1,education->income,5th-6th,11,29,0.0073,0.1379,scored
-Adult,SDV CTGAN,1,education->income,7th-8th,37,43,0.0247,0.1125,scored
-Adult,SDV CTGAN,1,education->income,9th,29,23,0.0193,0.087,scored
-Adult,SDV CTGAN,1,education->income,Assoc-acdm,44,52,0.0293,0.1031,scored
-Adult,SDV CTGAN,1,education->income,Assoc-voc,69,92,0.046,0.0254,scored
-Adult,SDV CTGAN,1,education->income,Bachelors,227,225,0.1513,0.2837,scored
-Adult,SDV CTGAN,1,education->income,Doctorate,14,30,0.0093,0.2,scored
-Adult,SDV CTGAN,1,education->income,HS-grad,484,428,0.3227,0.0391,scored
-Adult,SDV CTGAN,1,education->income,Masters,77,87,0.0513,0.0233,scored
-Adult,SDV CTGAN,1,education->income,Preschool,5,18,0.0033,0.0333,scored
-Adult,SDV CTGAN,1,education->income,Prof-school,24,56,0.016,0.0119,scored
-Adult,SDV CTGAN,1,education->income,Some-college,345,240,0.23,0.1754,scored
-Adult,SDV CTGAN,1,marital_status->income,Divorced,210,270,0.14,0.0196,scored
-Adult,SDV CTGAN,1,marital_status->income,Married-civ-spouse,711,640,0.474,0.1142,scored
-Adult,SDV CTGAN,1,marital_status->income,Married-spouse-absent,20,44,0.0133,0.0545,scored
-Adult,SDV CTGAN,1,marital_status->income,Never-married,450,404,0.3,0.0001,scored
-Adult,SDV CTGAN,1,marital_status->income,Separated,54,61,0.036,0.0762,scored
-Adult,SDV CTGAN,1,marital_status->income,Widowed,54,70,0.036,0.0497,scored
-Adult,SDV CTGAN,1,sex->hours_per_week,Female,519,398,0.346,0.1278,scored
-Adult,SDV CTGAN,1,sex->hours_per_week,Male,981,1102,0.654,0.0923,scored
-Adult,SDV CTGAN,2,education->income,10th,41,45,0.0273,0.0509,scored
-Adult,SDV CTGAN,2,education->income,11th,60,76,0.04,0.0132,scored
-Adult,SDV CTGAN,2,education->income,12th,19,31,0.0127,0.0611,scored
-Adult,SDV CTGAN,2,education->income,1st-4th,7,23,0.0047,0.2174,scored
-Adult,SDV CTGAN,2,education->income,5th-6th,14,29,0.0093,0.0345,scored
-Adult,SDV CTGAN,2,education->income,7th-8th,23,63,0.0153,0.02,scored
-Adult,SDV CTGAN,2,education->income,9th,20,30,0.0133,0.0,scored
-Adult,SDV CTGAN,2,education->income,Assoc-acdm,39,45,0.026,0.0752,scored
-Adult,SDV CTGAN,2,education->income,Assoc-voc,66,56,0.044,0.0682,scored
-Adult,SDV CTGAN,2,education->income,Bachelors,245,230,0.1633,0.1522,scored
-Adult,SDV CTGAN,2,education->income,Doctorate,17,26,0.0113,0.0905,scored
-Adult,SDV CTGAN,2,education->income,HS-grad,525,489,0.35,0.0364,scored
-Adult,SDV CTGAN,2,education->income,Masters,82,90,0.0547,0.0659,scored
-Adult,SDV CTGAN,2,education->income,Prof-school,30,38,0.02,0.1807,scored
-Adult,SDV CTGAN,2,education->income,Some-college,311,222,0.2073,0.1794,scored
-Adult,SDV CTGAN,2,marital_status->income,Divorced,206,252,0.1373,0.0164,scored
-Adult,SDV CTGAN,2,marital_status->income,Married-civ-spouse,703,665,0.4687,0.0015,scored
-Adult,SDV CTGAN,2,marital_status->income,Married-spouse-absent,17,41,0.0113,0.0344,scored
-Adult,SDV CTGAN,2,marital_status->income,Never-married,473,396,0.3153,0.023,scored
-Adult,SDV CTGAN,2,marital_status->income,Separated,58,60,0.0387,0.0351,scored
-Adult,SDV CTGAN,2,marital_status->income,Widowed,42,70,0.028,0.1619,scored
-Adult,SDV CTGAN,2,sex->hours_per_week,Female,502,412,0.3347,0.1985,scored
-Adult,SDV CTGAN,2,sex->hours_per_week,Male,998,1088,0.6653,0.0708,scored
-Adult,SDV TVAE,0,education->income,10th,43,31,0.0287,0.0053,scored
-Adult,SDV TVAE,0,education->income,11th,46,53,0.0307,0.0537,scored
-Adult,SDV TVAE,0,education->income,12th,21,3,0.014,,insufficient_support
-Adult,SDV TVAE,0,education->income,1st-4th,5,7,0.0033,0.0,scored
-Adult,SDV TVAE,0,education->income,5th-6th,13,17,0.0087,0.0769,scored
-Adult,SDV TVAE,0,education->income,7th-8th,34,52,0.0227,0.0,scored
-Adult,SDV TVAE,0,education->income,9th,28,13,0.0187,0.0412,scored
-Adult,SDV TVAE,0,education->income,Assoc-acdm,42,72,0.028,0.0675,scored
-Adult,SDV TVAE,0,education->income,Assoc-voc,71,122,0.0473,0.0098,scored
-Adult,SDV TVAE,0,education->income,Bachelors,237,290,0.158,0.0637,scored
-Adult,SDV TVAE,0,education->income,Doctorate,16,5,0.0107,0.075,scored
-Adult,SDV TVAE,0,education->income,HS-grad,506,426,0.3373,0.0233,scored
-Adult,SDV TVAE,0,education->income,Masters,88,115,0.0587,0.1755,scored
-Adult,SDV TVAE,0,education->income,Prof-school,31,19,0.0207,0.0985,scored
-Adult,SDV TVAE,0,education->income,Some-college,316,274,0.2107,0.0473,scored
-Adult,SDV TVAE,0,marital_status->income,Divorced,194,137,0.1293,0.0958,scored
-Adult,SDV TVAE,0,marital_status->income,Married-civ-spouse,684,717,0.456,0.0093,scored
+Adult,SDV CTGAN,0,education->income,Assoc-acdm,42,65,0.028,0.0227,scored
+Adult,SDV CTGAN,0,education->income,Assoc-voc,71,56,0.0473,0.167,scored
+Adult,SDV CTGAN,0,education->income,Bachelors,237,171,0.158,0.4253,scored
+Adult,SDV CTGAN,0,education->income,Doctorate,16,26,0.0107,0.5288,scored
+Adult,SDV CTGAN,0,education->income,HS-grad,506,458,0.3373,0.0119,scored
+Adult,SDV CTGAN,0,education->income,Masters,88,123,0.0587,0.1766,scored
+Adult,SDV CTGAN,0,education->income,Prof-school,31,47,0.0207,0.2093,scored
+Adult,SDV CTGAN,0,education->income,Some-college,316,249,0.2107,0.1389,scored
+Adult,SDV CTGAN,0,marital_status->income,Divorced,194,171,0.1293,0.0797,scored
+Adult,SDV CTGAN,0,marital_status->income,Married-civ-spouse,684,668,0.456,0.1144,scored
+Adult,SDV CTGAN,0,marital_status->income,Married-spouse-absent,24,37,0.016,0.2083,scored
+Adult,SDV CTGAN,0,marital_status->income,Never-married,500,464,0.3333,0.0111,scored
+Adult,SDV CTGAN,0,marital_status->income,Separated,52,71,0.0347,0.0539,scored
+Adult,SDV CTGAN,0,marital_status->income,Widowed,45,72,0.03,0.0194,scored
+Adult,SDV CTGAN,0,sex->hours_per_week,Female,488,540,0.3253,0.0948,scored
+Adult,SDV CTGAN,0,sex->hours_per_week,Male,1012,960,0.6747,0.0507,scored
+Adult,SDV CTGAN,1,education->income,10th,42,53,0.028,0.0337,scored
+Adult,SDV CTGAN,1,education->income,11th,63,52,0.042,0.0452,scored
+Adult,SDV CTGAN,1,education->income,12th,18,33,0.012,0.096,scored
+Adult,SDV CTGAN,1,education->income,1st-4th,11,24,0.0073,0.0417,scored
+Adult,SDV CTGAN,1,education->income,5th-6th,11,28,0.0073,0.1071,scored
+Adult,SDV CTGAN,1,education->income,7th-8th,37,39,0.0247,0.1525,scored
+Adult,SDV CTGAN,1,education->income,9th,29,20,0.0193,0.1,scored
+Adult,SDV CTGAN,1,education->income,Assoc-acdm,44,45,0.0293,0.0288,scored
+Adult,SDV CTGAN,1,education->income,Assoc-voc,69,58,0.046,0.0122,scored
+Adult,SDV CTGAN,1,education->income,Bachelors,227,149,0.1513,0.36,scored
+Adult,SDV CTGAN,1,education->income,Doctorate,14,27,0.0093,0.1296,scored
+Adult,SDV CTGAN,1,education->income,HS-grad,484,475,0.3227,0.0369,scored
+Adult,SDV CTGAN,1,education->income,Masters,77,129,0.0513,0.1235,scored
+Adult,SDV CTGAN,1,education->income,Preschool,5,15,0.0033,0.2,scored
+Adult,SDV CTGAN,1,education->income,Prof-school,24,63,0.016,0.1349,scored
+Adult,SDV CTGAN,1,education->income,Some-college,345,290,0.23,0.1742,scored
+Adult,SDV CTGAN,1,marital_status->income,Divorced,210,120,0.14,0.0381,scored
+Adult,SDV CTGAN,1,marital_status->income,Married-civ-spouse,711,739,0.474,0.066,scored
+Adult,SDV CTGAN,1,marital_status->income,Married-spouse-absent,20,45,0.0133,0.0778,scored
+Adult,SDV CTGAN,1,marital_status->income,Never-married,450,473,0.3,0.0147,scored
+Adult,SDV CTGAN,1,marital_status->income,Separated,54,60,0.036,0.0759,scored
+Adult,SDV CTGAN,1,marital_status->income,Widowed,54,51,0.036,0.073,scored
+Adult,SDV CTGAN,1,sex->hours_per_week,Female,519,426,0.346,0.1621,scored
+Adult,SDV CTGAN,1,sex->hours_per_week,Male,981,1074,0.654,0.1024,scored
+Adult,SDV CTGAN,2,education->income,10th,41,46,0.0273,0.0297,scored
+Adult,SDV CTGAN,2,education->income,11th,60,59,0.04,0.1017,scored
+Adult,SDV CTGAN,2,education->income,12th,19,29,0.0127,0.02,scored
+Adult,SDV CTGAN,2,education->income,1st-4th,7,16,0.0047,0.1875,scored
+Adult,SDV CTGAN,2,education->income,5th-6th,14,35,0.0093,0.1143,scored
+Adult,SDV CTGAN,2,education->income,7th-8th,23,50,0.0153,0.0965,scored
+Adult,SDV CTGAN,2,education->income,9th,20,28,0.0133,0.1786,scored
+Adult,SDV CTGAN,2,education->income,Assoc-acdm,39,64,0.026,0.0817,scored
+Adult,SDV CTGAN,2,education->income,Assoc-voc,66,62,0.044,0.044,scored
+Adult,SDV CTGAN,2,education->income,Bachelors,245,162,0.1633,0.2111,scored
+Adult,SDV CTGAN,2,education->income,Doctorate,17,28,0.0113,0.1702,scored
+Adult,SDV CTGAN,2,education->income,HS-grad,525,382,0.35,0.0348,scored
+Adult,SDV CTGAN,2,education->income,Masters,82,132,0.0547,0.0856,scored
+Adult,SDV CTGAN,2,education->income,Prof-school,30,49,0.02,0.019,scored
+Adult,SDV CTGAN,2,education->income,Some-college,311,350,0.2073,0.1611,scored
+Adult,SDV CTGAN,2,marital_status->income,Divorced,206,241,0.1373,0.0016,scored
+Adult,SDV CTGAN,2,marital_status->income,Married-civ-spouse,703,605,0.4687,0.0955,scored
+Adult,SDV CTGAN,2,marital_status->income,Married-spouse-absent,17,39,0.0113,0.0588,scored
+Adult,SDV CTGAN,2,marital_status->income,Never-married,473,471,0.3153,0.0023,scored
+Adult,SDV CTGAN,2,marital_status->income,Separated,58,57,0.0387,0.0185,scored
+Adult,SDV CTGAN,2,marital_status->income,Widowed,42,71,0.028,0.1905,scored
+Adult,SDV CTGAN,2,sex->hours_per_week,Female,502,571,0.3347,0.0482,scored
+Adult,SDV CTGAN,2,sex->hours_per_week,Male,998,929,0.6653,0.0661,scored
+Adult,SDV TVAE,0,education->income,10th,43,29,0.0287,0.1026,scored
+Adult,SDV TVAE,0,education->income,11th,46,65,0.0307,0.0706,scored
+Adult,SDV TVAE,0,education->income,12th,21,5,0.014,0.0476,scored
+Adult,SDV TVAE,0,education->income,1st-4th,5,3,0.0033,,insufficient_support
+Adult,SDV TVAE,0,education->income,5th-6th,13,24,0.0087,0.0353,scored
+Adult,SDV TVAE,0,education->income,7th-8th,34,49,0.0227,0.0612,scored
+Adult,SDV TVAE,0,education->income,9th,28,14,0.0187,0.0357,scored
+Adult,SDV TVAE,0,education->income,Assoc-acdm,42,68,0.028,0.0413,scored
+Adult,SDV TVAE,0,education->income,Assoc-voc,71,134,0.0473,0.0412,scored
+Adult,SDV TVAE,0,education->income,Bachelors,237,281,0.158,0.0528,scored
+Adult,SDV TVAE,0,education->income,Doctorate,16,6,0.0107,0.0417,scored
+Adult,SDV TVAE,0,education->income,HS-grad,506,407,0.3373,0.0236,scored
+Adult,SDV TVAE,0,education->income,Masters,88,119,0.0587,0.1658,scored
+Adult,SDV TVAE,0,education->income,Prof-school,31,16,0.0207,0.1774,scored
+Adult,SDV TVAE,0,education->income,Some-college,316,280,0.2107,0.0366,scored
+Adult,SDV TVAE,0,marital_status->income,Divorced,194,135,0.1293,0.0957,scored
+Adult,SDV TVAE,0,marital_status->income,Married-civ-spouse,684,711,0.456,0.0091,scored
 Adult,SDV TVAE,0,marital_status->income,Married-spouse-absent,24,0,0.016,,insufficient_support
-Adult,SDV TVAE,0,marital_status->income,Never-married,500,594,0.3333,0.0549,scored
-Adult,SDV TVAE,0,marital_status->income,Separated,52,0,0.0347,,insufficient_support
-Adult,SDV TVAE,0,marital_status->income,Widowed,45,52,0.03,0.0504,scored
-Adult,SDV TVAE,0,sex->hours_per_week,Female,488,520,0.3253,0.1927,scored
-Adult,SDV TVAE,0,sex->hours_per_week,Male,1012,980,0.6747,0.1983,scored
-Adult,SDV TVAE,1,education->income,10th,42,16,0.028,0.0089,scored
-Adult,SDV TVAE,1,education->income,11th,63,74,0.042,0.0899,scored
-Adult,SDV TVAE,1,education->income,12th,18,2,0.012,,insufficient_support
+Adult,SDV TVAE,0,marital_status->income,Never-married,500,605,0.3333,0.0468,scored
+Adult,SDV TVAE,0,marital_status->income,Separated,52,1,0.0347,,insufficient_support
+Adult,SDV TVAE,0,marital_status->income,Widowed,45,48,0.03,0.0153,scored
+Adult,SDV TVAE,0,sex->hours_per_week,Female,488,495,0.3253,0.1947,scored
+Adult,SDV TVAE,0,sex->hours_per_week,Male,1012,1005,0.6747,0.2146,scored
+Adult,SDV TVAE,1,education->income,10th,42,15,0.028,0.1952,scored
+Adult,SDV TVAE,1,education->income,11th,63,85,0.042,0.0977,scored
+Adult,SDV TVAE,1,education->income,12th,18,4,0.012,,insufficient_support
 Adult,SDV TVAE,1,education->income,1st-4th,11,1,0.0073,,insufficient_support
-Adult,SDV TVAE,1,education->income,5th-6th,11,13,0.0073,0.0,scored
-Adult,SDV TVAE,1,education->income,7th-8th,37,39,0.0247,0.1525,scored
-Adult,SDV TVAE,1,education->income,9th,29,19,0.0193,0.0526,scored
-Adult,SDV TVAE,1,education->income,Assoc-acdm,44,31,0.0293,0.0051,scored
-Adult,SDV TVAE,1,education->income,Assoc-voc,69,52,0.046,0.119,scored
-Adult,SDV TVAE,1,education->income,Bachelors,227,312,0.1513,0.0595,scored
-Adult,SDV TVAE,1,education->income,Doctorate,14,11,0.0093,0.0455,scored
-Adult,SDV TVAE,1,education->income,HS-grad,484,305,0.3227,0.1364,scored
-Adult,SDV TVAE,1,education->income,Masters,77,109,0.0513,0.0561,scored
+Adult,SDV TVAE,1,education->income,5th-6th,11,14,0.0073,0.1429,scored
+Adult,SDV TVAE,1,education->income,7th-8th,37,40,0.0247,0.098,scored
+Adult,SDV TVAE,1,education->income,9th,29,17,0.0193,0.1765,scored
+Adult,SDV TVAE,1,education->income,Assoc-acdm,44,33,0.0293,0.1136,scored
+Adult,SDV TVAE,1,education->income,Assoc-voc,69,56,0.046,0.1286,scored
+Adult,SDV TVAE,1,education->income,Bachelors,227,302,0.1513,0.0377,scored
+Adult,SDV TVAE,1,education->income,Doctorate,14,15,0.0093,0.0333,scored
+Adult,SDV TVAE,1,education->income,HS-grad,484,311,0.3227,0.1177,scored
+Adult,SDV TVAE,1,education->income,Masters,77,114,0.0513,0.0448,scored
 Adult,SDV TVAE,1,education->income,Preschool,5,0,0.0033,,insufficient_support
-Adult,SDV TVAE,1,education->income,Prof-school,24,21,0.016,0.1667,scored
-Adult,SDV TVAE,1,education->income,Some-college,345,495,0.23,0.037,scored
-Adult,SDV TVAE,1,marital_status->income,Divorced,210,114,0.14,0.0363,scored
-Adult,SDV TVAE,1,marital_status->income,Married-civ-spouse,711,755,0.474,0.0924,scored
+Adult,SDV TVAE,1,education->income,Prof-school,24,21,0.016,0.3571,scored
+Adult,SDV TVAE,1,education->income,Some-college,345,472,0.23,0.035,scored
+Adult,SDV TVAE,1,marital_status->income,Divorced,210,100,0.14,0.0514,scored
+Adult,SDV TVAE,1,marital_status->income,Married-civ-spouse,711,745,0.474,0.1116,scored
 Adult,SDV TVAE,1,marital_status->income,Married-spouse-absent,20,0,0.0133,,insufficient_support
-Adult,SDV TVAE,1,marital_status->income,Never-married,450,611,0.3,0.0275,scored
+Adult,SDV TVAE,1,marital_status->income,Never-married,450,633,0.3,0.0343,scored
 Adult,SDV TVAE,1,marital_status->income,Separated,54,1,0.036,,insufficient_support
-Adult,SDV TVAE,1,marital_status->income,Widowed,54,19,0.036,0.04,scored
-Adult,SDV TVAE,1,sex->hours_per_week,Female,519,487,0.346,0.1556,scored
-Adult,SDV TVAE,1,sex->hours_per_week,Male,981,1013,0.654,0.2236,scored
-Adult,SDV TVAE,2,education->income,10th,41,33,0.0273,0.0126,scored
-Adult,SDV TVAE,2,education->income,11th,60,94,0.04,0.117,scored
-Adult,SDV TVAE,2,education->income,12th,19,4,0.0127,,insufficient_support
-Adult,SDV TVAE,2,education->income,1st-4th,7,2,0.0047,,insufficient_support
-Adult,SDV TVAE,2,education->income,5th-6th,14,14,0.0093,0.1429,scored
-Adult,SDV TVAE,2,education->income,7th-8th,23,52,0.0153,0.1296,scored
-Adult,SDV TVAE,2,education->income,9th,20,43,0.0133,0.0233,scored
-Adult,SDV TVAE,2,education->income,Assoc-acdm,39,37,0.026,0.1746,scored
-Adult,SDV TVAE,2,education->income,Assoc-voc,66,56,0.044,0.039,scored
-Adult,SDV TVAE,2,education->income,Bachelors,245,312,0.1633,0.1096,scored
-Adult,SDV TVAE,2,education->income,Doctorate,17,20,0.0113,0.1059,scored
-Adult,SDV TVAE,2,education->income,HS-grad,525,363,0.35,0.015,scored
-Adult,SDV TVAE,2,education->income,Masters,82,49,0.0547,0.1444,scored
-Adult,SDV TVAE,2,education->income,Prof-school,30,24,0.02,0.275,scored
-Adult,SDV TVAE,2,education->income,Some-college,311,397,0.2073,0.0087,scored
-Adult,SDV TVAE,2,marital_status->income,Divorced,206,101,0.1373,0.0086,scored
-Adult,SDV TVAE,2,marital_status->income,Married-civ-spouse,703,828,0.4687,0.0389,scored
+Adult,SDV TVAE,1,marital_status->income,Widowed,54,21,0.036,0.045,scored
+Adult,SDV TVAE,1,sex->hours_per_week,Female,519,492,0.346,0.1495,scored
+Adult,SDV TVAE,1,sex->hours_per_week,Male,981,1008,0.654,0.2457,scored
+Adult,SDV TVAE,2,education->income,10th,41,24,0.0273,0.0315,scored
+Adult,SDV TVAE,2,education->income,11th,60,93,0.04,0.1935,scored
+Adult,SDV TVAE,2,education->income,12th,19,3,0.0127,,insufficient_support
+Adult,SDV TVAE,2,education->income,1st-4th,7,3,0.0047,,insufficient_support
+Adult,SDV TVAE,2,education->income,5th-6th,14,10,0.0093,0.2,scored
+Adult,SDV TVAE,2,education->income,7th-8th,23,51,0.0153,0.0546,scored
+Adult,SDV TVAE,2,education->income,9th,20,38,0.0133,0.0263,scored
+Adult,SDV TVAE,2,education->income,Assoc-acdm,39,35,0.026,0.0835,scored
+Adult,SDV TVAE,2,education->income,Assoc-voc,66,55,0.044,0.0636,scored
+Adult,SDV TVAE,2,education->income,Bachelors,245,313,0.1633,0.124,scored
+Adult,SDV TVAE,2,education->income,Doctorate,17,12,0.0113,0.2108,scored
+Adult,SDV TVAE,2,education->income,HS-grad,525,369,0.35,0.0422,scored
+Adult,SDV TVAE,2,education->income,Masters,82,59,0.0547,0.1596,scored
+Adult,SDV TVAE,2,education->income,Prof-school,30,19,0.02,0.2596,scored
+Adult,SDV TVAE,2,education->income,Some-college,311,416,0.2073,0.0322,scored
+Adult,SDV TVAE,2,marital_status->income,Divorced,206,127,0.1373,0.058,scored
+Adult,SDV TVAE,2,marital_status->income,Married-civ-spouse,703,803,0.4687,0.0789,scored
 Adult,SDV TVAE,2,marital_status->income,Married-spouse-absent,17,0,0.0113,,insufficient_support
-Adult,SDV TVAE,2,marital_status->income,Never-married,473,560,0.3153,0.0418,scored
-Adult,SDV TVAE,2,marital_status->income,Separated,58,1,0.0387,,insufficient_support
-Adult,SDV TVAE,2,marital_status->income,Widowed,42,10,0.028,0.1905,scored
-Adult,SDV TVAE,2,sex->hours_per_week,Female,502,456,0.3347,0.1038,scored
-Adult,SDV TVAE,2,sex->hours_per_week,Male,998,1044,0.6653,0.1642,scored
-Covtype,Independent Sampling,0,wilderness_area->cover_type,WA_0,696,651,0.464,0.1198,scored
-Covtype,Independent Sampling,0,wilderness_area->cover_type,WA_1,54,72,0.036,0.3981,scored
-Covtype,Independent Sampling,0,wilderness_area->cover_type,WA_2,646,683,0.4307,0.0696,scored
-Covtype,Independent Sampling,0,wilderness_area->cover_type,WA_3,104,94,0.0693,0.7473,scored
-Covtype,Independent Sampling,0,cover_type->Elevation,Type_1,521,508,0.3473,0.2919,scored
-Covtype,Independent Sampling,0,cover_type->Elevation,Type_2,764,757,0.5093,0.258,scored
-Covtype,Independent Sampling,0,cover_type->Elevation,Type_3,96,100,0.064,0.7871,scored
+Adult,SDV TVAE,2,marital_status->income,Never-married,473,560,0.3153,0.0436,scored
+Adult,SDV TVAE,2,marital_status->income,Separated,58,0,0.0387,,insufficient_support
+Adult,SDV TVAE,2,marital_status->income,Widowed,42,10,0.028,0.0905,scored
+Adult,SDV TVAE,2,sex->hours_per_week,Female,502,472,0.3347,0.0925,scored
+Adult,SDV TVAE,2,sex->hours_per_week,Male,998,1028,0.6653,0.1612,scored
+Covtype,Independent Sampling,0,wilderness_area->cover_type,WA_0,696,663,0.464,0.1144,scored
+Covtype,Independent Sampling,0,wilderness_area->cover_type,WA_1,54,72,0.036,0.3843,scored
+Covtype,Independent Sampling,0,wilderness_area->cover_type,WA_2,646,669,0.4307,0.0738,scored
+Covtype,Independent Sampling,0,wilderness_area->cover_type,WA_3,104,96,0.0693,0.7708,scored
+Covtype,Independent Sampling,0,cover_type->Elevation,Type_1,521,526,0.3473,0.2946,scored
+Covtype,Independent Sampling,0,cover_type->Elevation,Type_2,764,753,0.5093,0.225,scored
+Covtype,Independent Sampling,0,cover_type->Elevation,Type_3,96,87,0.064,0.8226,scored
 Covtype,Independent Sampling,0,cover_type->Elevation,Type_4,7,0,0.0047,,insufficient_support
 Covtype,Independent Sampling,0,cover_type->Elevation,Type_5,28,0,0.0187,,insufficient_support
-Covtype,Independent Sampling,0,cover_type->Elevation,Type_6,39,52,0.026,0.7885,scored
-Covtype,Independent Sampling,0,cover_type->Elevation,Type_7,45,61,0.03,0.7705,scored
-Covtype,Independent Sampling,0,wilderness_area->Elevation,WA_0,696,651,0.464,0.1081,scored
-Covtype,Independent Sampling,0,wilderness_area->Elevation,WA_1,54,72,0.036,0.5648,scored
-Covtype,Independent Sampling,0,wilderness_area->Elevation,WA_2,646,683,0.4307,0.1255,scored
-Covtype,Independent Sampling,0,wilderness_area->Elevation,WA_3,104,94,0.0693,0.9255,scored
-Covtype,Independent Sampling,1,wilderness_area->cover_type,WA_0,669,673,0.446,0.1277,scored
-Covtype,Independent Sampling,1,wilderness_area->cover_type,WA_1,61,77,0.0407,0.1299,scored
-Covtype,Independent Sampling,1,wilderness_area->cover_type,WA_2,674,638,0.4493,0.0883,scored
-Covtype,Independent Sampling,1,wilderness_area->cover_type,WA_3,96,112,0.064,0.7336,scored
-Covtype,Independent Sampling,1,cover_type->Elevation,Type_1,505,548,0.3367,0.2776,scored
-Covtype,Independent Sampling,1,cover_type->Elevation,Type_2,781,729,0.5207,0.1809,scored
-Covtype,Independent Sampling,1,cover_type->Elevation,Type_3,93,104,0.062,0.7805,scored
+Covtype,Independent Sampling,0,cover_type->Elevation,Type_6,39,47,0.026,0.8723,scored
+Covtype,Independent Sampling,0,cover_type->Elevation,Type_7,45,67,0.03,0.8209,scored
+Covtype,Independent Sampling,0,wilderness_area->Elevation,WA_0,696,663,0.464,0.0842,scored
+Covtype,Independent Sampling,0,wilderness_area->Elevation,WA_1,54,72,0.036,0.6111,scored
+Covtype,Independent Sampling,0,wilderness_area->Elevation,WA_2,646,669,0.4307,0.0773,scored
+Covtype,Independent Sampling,0,wilderness_area->Elevation,WA_3,104,96,0.0693,0.9279,scored
+Covtype,Independent Sampling,1,wilderness_area->cover_type,WA_0,669,666,0.446,0.1157,scored
+Covtype,Independent Sampling,1,wilderness_area->cover_type,WA_1,61,78,0.0407,0.1087,scored
+Covtype,Independent Sampling,1,wilderness_area->cover_type,WA_2,674,653,0.4493,0.1406,scored
+Covtype,Independent Sampling,1,wilderness_area->cover_type,WA_3,96,103,0.064,0.7883,scored
+Covtype,Independent Sampling,1,cover_type->Elevation,Type_1,505,551,0.3367,0.3361,scored
+Covtype,Independent Sampling,1,cover_type->Elevation,Type_2,781,737,0.5207,0.2298,scored
+Covtype,Independent Sampling,1,cover_type->Elevation,Type_3,93,99,0.062,0.8478,scored
 Covtype,Independent Sampling,1,cover_type->Elevation,Type_4,6,0,0.004,,insufficient_support
 Covtype,Independent Sampling,1,cover_type->Elevation,Type_5,25,0,0.0167,,insufficient_support
-Covtype,Independent Sampling,1,cover_type->Elevation,Type_6,38,43,0.0253,0.8109,scored
-Covtype,Independent Sampling,1,cover_type->Elevation,Type_7,52,47,0.0347,0.7893,scored
-Covtype,Independent Sampling,1,wilderness_area->Elevation,WA_0,669,673,0.446,0.0925,scored
-Covtype,Independent Sampling,1,wilderness_area->Elevation,WA_1,61,77,0.0407,0.4703,scored
-Covtype,Independent Sampling,1,wilderness_area->Elevation,WA_2,674,638,0.4493,0.0632,scored
-Covtype,Independent Sampling,1,wilderness_area->Elevation,WA_3,96,112,0.064,0.8899,scored
-Covtype,Independent Sampling,2,wilderness_area->cover_type,WA_0,644,711,0.4293,0.0978,scored
-Covtype,Independent Sampling,2,wilderness_area->cover_type,WA_1,76,69,0.0507,0.2048,scored
-Covtype,Independent Sampling,2,wilderness_area->cover_type,WA_2,664,626,0.4427,0.0836,scored
-Covtype,Independent Sampling,2,wilderness_area->cover_type,WA_3,116,94,0.0773,0.8114,scored
-Covtype,Independent Sampling,2,cover_type->Elevation,Type_1,504,539,0.336,0.3309,scored
-Covtype,Independent Sampling,2,cover_type->Elevation,Type_2,763,758,0.5087,0.1943,scored
-Covtype,Independent Sampling,2,cover_type->Elevation,Type_3,102,77,0.068,0.7138,scored
+Covtype,Independent Sampling,1,cover_type->Elevation,Type_6,38,42,0.0253,0.9261,scored
+Covtype,Independent Sampling,1,cover_type->Elevation,Type_7,52,51,0.0347,0.8043,scored
+Covtype,Independent Sampling,1,wilderness_area->Elevation,WA_0,669,666,0.446,0.0737,scored
+Covtype,Independent Sampling,1,wilderness_area->Elevation,WA_1,61,78,0.0407,0.5057,scored
+Covtype,Independent Sampling,1,wilderness_area->Elevation,WA_2,674,653,0.4493,0.065,scored
+Covtype,Independent Sampling,1,wilderness_area->Elevation,WA_3,96,103,0.064,0.9029,scored
+Covtype,Independent Sampling,2,wilderness_area->cover_type,WA_0,644,725,0.4293,0.1245,scored
+Covtype,Independent Sampling,2,wilderness_area->cover_type,WA_1,76,72,0.0507,0.1886,scored
+Covtype,Independent Sampling,2,wilderness_area->cover_type,WA_2,664,604,0.4427,0.0675,scored
+Covtype,Independent Sampling,2,wilderness_area->cover_type,WA_3,116,99,0.0773,0.7955,scored
+Covtype,Independent Sampling,2,cover_type->Elevation,Type_1,504,549,0.336,0.3316,scored
+Covtype,Independent Sampling,2,cover_type->Elevation,Type_2,763,752,0.5087,0.2298,scored
+Covtype,Independent Sampling,2,cover_type->Elevation,Type_3,102,93,0.068,0.766,scored
 Covtype,Independent Sampling,2,cover_type->Elevation,Type_4,5,0,0.0033,,insufficient_support
 Covtype,Independent Sampling,2,cover_type->Elevation,Type_5,21,0,0.014,,insufficient_support
-Covtype,Independent Sampling,2,cover_type->Elevation,Type_6,53,42,0.0353,0.7668,scored
-Covtype,Independent Sampling,2,cover_type->Elevation,Type_7,52,64,0.0347,0.7656,scored
-Covtype,Independent Sampling,2,wilderness_area->Elevation,WA_0,644,711,0.4293,0.0991,scored
-Covtype,Independent Sampling,2,wilderness_area->Elevation,WA_1,76,69,0.0507,0.5969,scored
-Covtype,Independent Sampling,2,wilderness_area->Elevation,WA_2,664,626,0.4427,0.0504,scored
-Covtype,Independent Sampling,2,wilderness_area->Elevation,WA_3,116,94,0.0773,0.8617,scored
+Covtype,Independent Sampling,2,cover_type->Elevation,Type_6,53,37,0.0353,0.7353,scored
+Covtype,Independent Sampling,2,cover_type->Elevation,Type_7,52,53,0.0347,0.6981,scored
+Covtype,Independent Sampling,2,wilderness_area->Elevation,WA_0,644,725,0.4293,0.1354,scored
+Covtype,Independent Sampling,2,wilderness_area->Elevation,WA_1,76,72,0.0507,0.5716,scored
+Covtype,Independent Sampling,2,wilderness_area->Elevation,WA_2,664,604,0.4427,0.092,scored
+Covtype,Independent Sampling,2,wilderness_area->Elevation,WA_3,116,99,0.0773,0.9293,scored
 Covtype,Bootstrap (rows),0,wilderness_area->cover_type,WA_0,696,661,0.464,0.0385,scored
 Covtype,Bootstrap (rows),0,wilderness_area->cover_type,WA_1,54,87,0.036,0.152,scored
 Covtype,Bootstrap (rows),0,wilderness_area->cover_type,WA_2,646,664,0.4307,0.0519,scored
@@ -1031,51 +1031,51 @@ Covtype,Bootstrap (rows),2,wilderness_area->Elevation,WA_0,644,699,0.4293,0.0492
 Covtype,Bootstrap (rows),2,wilderness_area->Elevation,WA_1,76,71,0.0507,0.0999,scored
 Covtype,Bootstrap (rows),2,wilderness_area->Elevation,WA_2,664,622,0.4427,0.0741,scored
 Covtype,Bootstrap (rows),2,wilderness_area->Elevation,WA_3,116,108,0.0773,0.1006,scored
-Covtype,Caligo,0,wilderness_area->cover_type,WA_0,696,668,0.464,0.0354,scored
-Covtype,Caligo,0,wilderness_area->cover_type,WA_1,54,75,0.036,0.2237,scored
-Covtype,Caligo,0,wilderness_area->cover_type,WA_2,646,663,0.4307,0.0482,scored
-Covtype,Caligo,0,wilderness_area->cover_type,WA_3,104,94,0.0693,0.099,scored
-Covtype,Caligo,0,cover_type->Elevation,Type_1,521,518,0.3473,0.0711,scored
-Covtype,Caligo,0,cover_type->Elevation,Type_2,764,754,0.5093,0.0481,scored
-Covtype,Caligo,0,cover_type->Elevation,Type_3,96,92,0.064,0.2011,scored
+Covtype,Caligo,0,wilderness_area->cover_type,WA_0,696,710,0.464,0.0244,scored
+Covtype,Caligo,0,wilderness_area->cover_type,WA_1,54,81,0.036,0.1481,scored
+Covtype,Caligo,0,wilderness_area->cover_type,WA_2,646,609,0.4307,0.0894,scored
+Covtype,Caligo,0,wilderness_area->cover_type,WA_3,104,100,0.0693,0.1323,scored
+Covtype,Caligo,0,cover_type->Elevation,Type_1,521,540,0.3473,0.0696,scored
+Covtype,Caligo,0,cover_type->Elevation,Type_2,764,734,0.5093,0.0639,scored
+Covtype,Caligo,0,cover_type->Elevation,Type_3,96,94,0.064,0.1771,scored
 Covtype,Caligo,0,cover_type->Elevation,Type_4,7,0,0.0047,,insufficient_support
 Covtype,Caligo,0,cover_type->Elevation,Type_5,28,0,0.0187,,insufficient_support
-Covtype,Caligo,0,cover_type->Elevation,Type_6,39,47,0.026,0.2493,scored
-Covtype,Caligo,0,cover_type->Elevation,Type_7,45,61,0.03,0.1392,scored
-Covtype,Caligo,0,wilderness_area->Elevation,WA_0,696,668,0.464,0.072,scored
-Covtype,Caligo,0,wilderness_area->Elevation,WA_1,54,75,0.036,0.3978,scored
-Covtype,Caligo,0,wilderness_area->Elevation,WA_2,646,663,0.4307,0.0707,scored
-Covtype,Caligo,0,wilderness_area->Elevation,WA_3,104,94,0.0693,0.4329,scored
-Covtype,Caligo,1,wilderness_area->cover_type,WA_0,669,666,0.446,0.023,scored
-Covtype,Caligo,1,wilderness_area->cover_type,WA_1,61,86,0.0407,0.0938,scored
-Covtype,Caligo,1,wilderness_area->cover_type,WA_2,674,658,0.4493,0.0804,scored
-Covtype,Caligo,1,wilderness_area->cover_type,WA_3,96,90,0.064,0.1347,scored
-Covtype,Caligo,1,cover_type->Elevation,Type_1,505,552,0.3367,0.043,scored
-Covtype,Caligo,1,cover_type->Elevation,Type_2,781,735,0.5207,0.0566,scored
-Covtype,Caligo,1,cover_type->Elevation,Type_3,93,83,0.062,0.1297,scored
+Covtype,Caligo,0,cover_type->Elevation,Type_6,39,56,0.026,0.1538,scored
+Covtype,Caligo,0,cover_type->Elevation,Type_7,45,51,0.03,0.1359,scored
+Covtype,Caligo,0,wilderness_area->Elevation,WA_0,696,710,0.464,0.0475,scored
+Covtype,Caligo,0,wilderness_area->Elevation,WA_1,54,81,0.036,0.4198,scored
+Covtype,Caligo,0,wilderness_area->Elevation,WA_2,646,609,0.4307,0.0863,scored
+Covtype,Caligo,0,wilderness_area->Elevation,WA_3,104,100,0.0693,0.3392,scored
+Covtype,Caligo,1,wilderness_area->cover_type,WA_0,669,666,0.446,0.0709,scored
+Covtype,Caligo,1,wilderness_area->cover_type,WA_1,61,87,0.0407,0.1438,scored
+Covtype,Caligo,1,wilderness_area->cover_type,WA_2,674,655,0.4493,0.0473,scored
+Covtype,Caligo,1,wilderness_area->cover_type,WA_3,96,92,0.064,0.0738,scored
+Covtype,Caligo,1,cover_type->Elevation,Type_1,505,571,0.3367,0.0307,scored
+Covtype,Caligo,1,cover_type->Elevation,Type_2,781,721,0.5207,0.0304,scored
+Covtype,Caligo,1,cover_type->Elevation,Type_3,93,90,0.062,0.1197,scored
 Covtype,Caligo,1,cover_type->Elevation,Type_4,6,0,0.004,,insufficient_support
 Covtype,Caligo,1,cover_type->Elevation,Type_5,25,0,0.0167,,insufficient_support
-Covtype,Caligo,1,cover_type->Elevation,Type_6,38,46,0.0253,0.2391,scored
-Covtype,Caligo,1,cover_type->Elevation,Type_7,52,57,0.0347,0.1812,scored
-Covtype,Caligo,1,wilderness_area->Elevation,WA_0,669,666,0.446,0.1008,scored
-Covtype,Caligo,1,wilderness_area->Elevation,WA_1,61,86,0.0407,0.3372,scored
-Covtype,Caligo,1,wilderness_area->Elevation,WA_2,674,658,0.4493,0.0399,scored
-Covtype,Caligo,1,wilderness_area->Elevation,WA_3,96,90,0.064,0.4667,scored
-Covtype,Caligo,2,wilderness_area->cover_type,WA_0,644,692,0.4293,0.0267,scored
-Covtype,Caligo,2,wilderness_area->cover_type,WA_1,76,70,0.0507,0.0662,scored
-Covtype,Caligo,2,wilderness_area->cover_type,WA_2,664,653,0.4427,0.0706,scored
-Covtype,Caligo,2,wilderness_area->cover_type,WA_3,116,85,0.0773,0.1119,scored
-Covtype,Caligo,2,cover_type->Elevation,Type_1,504,548,0.336,0.0432,scored
-Covtype,Caligo,2,cover_type->Elevation,Type_2,763,747,0.5087,0.0565,scored
-Covtype,Caligo,2,cover_type->Elevation,Type_3,102,80,0.068,0.1439,scored
+Covtype,Caligo,1,cover_type->Elevation,Type_6,38,38,0.0253,0.1579,scored
+Covtype,Caligo,1,cover_type->Elevation,Type_7,52,59,0.0347,0.1728,scored
+Covtype,Caligo,1,wilderness_area->Elevation,WA_0,669,666,0.446,0.0748,scored
+Covtype,Caligo,1,wilderness_area->Elevation,WA_1,61,87,0.0407,0.427,scored
+Covtype,Caligo,1,wilderness_area->Elevation,WA_2,674,655,0.4493,0.0515,scored
+Covtype,Caligo,1,wilderness_area->Elevation,WA_3,96,92,0.064,0.4126,scored
+Covtype,Caligo,2,wilderness_area->cover_type,WA_0,644,690,0.4293,0.028,scored
+Covtype,Caligo,2,wilderness_area->cover_type,WA_1,76,69,0.0507,0.1049,scored
+Covtype,Caligo,2,wilderness_area->cover_type,WA_2,664,657,0.4427,0.0461,scored
+Covtype,Caligo,2,wilderness_area->cover_type,WA_3,116,84,0.0773,0.2397,scored
+Covtype,Caligo,2,cover_type->Elevation,Type_1,504,527,0.336,0.035,scored
+Covtype,Caligo,2,cover_type->Elevation,Type_2,763,776,0.5087,0.0811,scored
+Covtype,Caligo,2,cover_type->Elevation,Type_3,102,91,0.068,0.1373,scored
 Covtype,Caligo,2,cover_type->Elevation,Type_4,5,0,0.0033,,insufficient_support
 Covtype,Caligo,2,cover_type->Elevation,Type_5,21,0,0.014,,insufficient_support
-Covtype,Caligo,2,cover_type->Elevation,Type_6,53,46,0.0353,0.1509,scored
-Covtype,Caligo,2,cover_type->Elevation,Type_7,52,58,0.0347,0.1804,scored
-Covtype,Caligo,2,wilderness_area->Elevation,WA_0,644,692,0.4293,0.0634,scored
-Covtype,Caligo,2,wilderness_area->Elevation,WA_1,76,70,0.0507,0.4023,scored
-Covtype,Caligo,2,wilderness_area->Elevation,WA_2,664,653,0.4427,0.0758,scored
-Covtype,Caligo,2,wilderness_area->Elevation,WA_3,116,85,0.0773,0.4119,scored
+Covtype,Caligo,2,cover_type->Elevation,Type_6,53,32,0.0353,0.1509,scored
+Covtype,Caligo,2,cover_type->Elevation,Type_7,52,50,0.0347,0.3169,scored
+Covtype,Caligo,2,wilderness_area->Elevation,WA_0,644,690,0.4293,0.0623,scored
+Covtype,Caligo,2,wilderness_area->Elevation,WA_1,76,69,0.0507,0.3427,scored
+Covtype,Caligo,2,wilderness_area->Elevation,WA_2,664,657,0.4427,0.0382,scored
+Covtype,Caligo,2,wilderness_area->Elevation,WA_3,116,84,0.0773,0.3719,scored
 Covtype,SDV GaussianCopula,0,wilderness_area->cover_type,WA_0,696,696,0.464,0.148,scored
 Covtype,SDV GaussianCopula,0,wilderness_area->cover_type,WA_1,54,88,0.036,0.3224,scored
 Covtype,SDV GaussianCopula,0,wilderness_area->cover_type,WA_2,646,629,0.4307,0.121,scored
@@ -1121,93 +1121,93 @@ Covtype,SDV GaussianCopula,2,wilderness_area->Elevation,WA_0,644,699,0.4293,0.08
 Covtype,SDV GaussianCopula,2,wilderness_area->Elevation,WA_1,76,71,0.0507,0.7342,scored
 Covtype,SDV GaussianCopula,2,wilderness_area->Elevation,WA_2,664,632,0.4427,0.0589,scored
 Covtype,SDV GaussianCopula,2,wilderness_area->Elevation,WA_3,116,98,0.0773,0.8501,scored
-Covtype,SDV CTGAN,0,wilderness_area->cover_type,WA_0,696,341,0.464,0.1549,scored
-Covtype,SDV CTGAN,0,wilderness_area->cover_type,WA_1,54,212,0.036,0.1137,scored
-Covtype,SDV CTGAN,0,wilderness_area->cover_type,WA_2,646,640,0.4307,0.3493,scored
-Covtype,SDV CTGAN,0,wilderness_area->cover_type,WA_3,104,307,0.0693,0.1449,scored
-Covtype,SDV CTGAN,0,cover_type->Elevation,Type_1,521,317,0.3473,0.2604,scored
-Covtype,SDV CTGAN,0,cover_type->Elevation,Type_2,764,543,0.5093,0.1045,scored
-Covtype,SDV CTGAN,0,cover_type->Elevation,Type_3,96,200,0.064,0.5208,scored
-Covtype,SDV CTGAN,0,cover_type->Elevation,Type_4,7,60,0.0047,0.5667,scored
-Covtype,SDV CTGAN,0,cover_type->Elevation,Type_5,28,87,0.0187,0.3424,scored
-Covtype,SDV CTGAN,0,cover_type->Elevation,Type_6,39,157,0.026,0.5852,scored
-Covtype,SDV CTGAN,0,cover_type->Elevation,Type_7,45,136,0.03,0.7426,scored
-Covtype,SDV CTGAN,0,wilderness_area->Elevation,WA_0,696,341,0.464,0.1689,scored
-Covtype,SDV CTGAN,0,wilderness_area->Elevation,WA_1,54,212,0.036,0.5435,scored
-Covtype,SDV CTGAN,0,wilderness_area->Elevation,WA_2,646,640,0.4307,0.1637,scored
-Covtype,SDV CTGAN,0,wilderness_area->Elevation,WA_3,104,307,0.0693,0.5241,scored
-Covtype,SDV CTGAN,1,wilderness_area->cover_type,WA_0,669,348,0.446,0.1656,scored
-Covtype,SDV CTGAN,1,wilderness_area->cover_type,WA_1,61,181,0.0407,0.2763,scored
-Covtype,SDV CTGAN,1,wilderness_area->cover_type,WA_2,674,649,0.4493,0.2812,scored
-Covtype,SDV CTGAN,1,wilderness_area->cover_type,WA_3,96,322,0.064,0.115,scored
-Covtype,SDV CTGAN,1,cover_type->Elevation,Type_1,505,406,0.3367,0.1544,scored
-Covtype,SDV CTGAN,1,cover_type->Elevation,Type_2,781,469,0.5207,0.0749,scored
-Covtype,SDV CTGAN,1,cover_type->Elevation,Type_3,93,210,0.062,0.2137,scored
-Covtype,SDV CTGAN,1,cover_type->Elevation,Type_4,6,49,0.004,0.5918,scored
-Covtype,SDV CTGAN,1,cover_type->Elevation,Type_5,25,76,0.0167,0.4211,scored
-Covtype,SDV CTGAN,1,cover_type->Elevation,Type_6,38,142,0.0253,0.1783,scored
-Covtype,SDV CTGAN,1,cover_type->Elevation,Type_7,52,148,0.0347,0.6294,scored
-Covtype,SDV CTGAN,1,wilderness_area->Elevation,WA_0,669,348,0.446,0.0582,scored
-Covtype,SDV CTGAN,1,wilderness_area->Elevation,WA_1,61,181,0.0407,0.3099,scored
-Covtype,SDV CTGAN,1,wilderness_area->Elevation,WA_2,674,649,0.4493,0.1125,scored
-Covtype,SDV CTGAN,1,wilderness_area->Elevation,WA_3,96,322,0.064,0.1803,scored
-Covtype,SDV CTGAN,2,wilderness_area->cover_type,WA_0,644,500,0.4293,0.1328,scored
-Covtype,SDV CTGAN,2,wilderness_area->cover_type,WA_1,76,188,0.0507,0.0915,scored
-Covtype,SDV CTGAN,2,wilderness_area->cover_type,WA_2,664,467,0.4427,0.3741,scored
-Covtype,SDV CTGAN,2,wilderness_area->cover_type,WA_3,116,345,0.0773,0.1499,scored
-Covtype,SDV CTGAN,2,cover_type->Elevation,Type_1,504,329,0.336,0.2257,scored
-Covtype,SDV CTGAN,2,cover_type->Elevation,Type_2,763,518,0.5087,0.4194,scored
-Covtype,SDV CTGAN,2,cover_type->Elevation,Type_3,102,242,0.068,0.1648,scored
-Covtype,SDV CTGAN,2,cover_type->Elevation,Type_4,5,66,0.0033,0.8939,scored
-Covtype,SDV CTGAN,2,cover_type->Elevation,Type_5,21,102,0.014,0.7157,scored
-Covtype,SDV CTGAN,2,cover_type->Elevation,Type_6,53,115,0.0353,0.2897,scored
-Covtype,SDV CTGAN,2,cover_type->Elevation,Type_7,52,128,0.0347,0.345,scored
-Covtype,SDV CTGAN,2,wilderness_area->Elevation,WA_0,644,500,0.4293,0.2649,scored
-Covtype,SDV CTGAN,2,wilderness_area->Elevation,WA_1,76,188,0.0507,0.1976,scored
-Covtype,SDV CTGAN,2,wilderness_area->Elevation,WA_2,664,467,0.4427,0.2508,scored
-Covtype,SDV CTGAN,2,wilderness_area->Elevation,WA_3,116,345,0.0773,0.2378,scored
-Covtype,SDV TVAE,0,wilderness_area->cover_type,WA_0,696,654,0.464,0.169,scored
-Covtype,SDV TVAE,0,wilderness_area->cover_type,WA_1,54,10,0.036,0.2778,scored
-Covtype,SDV TVAE,0,wilderness_area->cover_type,WA_2,646,710,0.4307,0.158,scored
-Covtype,SDV TVAE,0,wilderness_area->cover_type,WA_3,104,126,0.0693,0.2088,scored
-Covtype,SDV TVAE,0,cover_type->Elevation,Type_1,521,539,0.3473,0.3034,scored
-Covtype,SDV TVAE,0,cover_type->Elevation,Type_2,764,744,0.5093,0.0935,scored
-Covtype,SDV TVAE,0,cover_type->Elevation,Type_3,96,169,0.064,0.0615,scored
-Covtype,SDV TVAE,0,cover_type->Elevation,Type_4,7,3,0.0047,,insufficient_support
+Covtype,SDV CTGAN,0,wilderness_area->cover_type,WA_0,696,389,0.464,0.0939,scored
+Covtype,SDV CTGAN,0,wilderness_area->cover_type,WA_1,54,179,0.036,0.2013,scored
+Covtype,SDV CTGAN,0,wilderness_area->cover_type,WA_2,646,634,0.4307,0.3456,scored
+Covtype,SDV CTGAN,0,wilderness_area->cover_type,WA_3,104,298,0.0693,0.1885,scored
+Covtype,SDV CTGAN,0,cover_type->Elevation,Type_1,521,465,0.3473,0.2715,scored
+Covtype,SDV CTGAN,0,cover_type->Elevation,Type_2,764,392,0.5093,0.218,scored
+Covtype,SDV CTGAN,0,cover_type->Elevation,Type_3,96,170,0.064,0.5201,scored
+Covtype,SDV CTGAN,0,cover_type->Elevation,Type_4,7,65,0.0047,0.9385,scored
+Covtype,SDV CTGAN,0,cover_type->Elevation,Type_5,28,91,0.0187,0.5165,scored
+Covtype,SDV CTGAN,0,cover_type->Elevation,Type_6,39,189,0.026,0.5967,scored
+Covtype,SDV CTGAN,0,cover_type->Elevation,Type_7,45,128,0.03,0.4141,scored
+Covtype,SDV CTGAN,0,wilderness_area->Elevation,WA_0,696,389,0.464,0.1666,scored
+Covtype,SDV CTGAN,0,wilderness_area->Elevation,WA_1,54,179,0.036,0.2723,scored
+Covtype,SDV CTGAN,0,wilderness_area->Elevation,WA_2,646,634,0.4307,0.1499,scored
+Covtype,SDV CTGAN,0,wilderness_area->Elevation,WA_3,104,298,0.0693,0.6734,scored
+Covtype,SDV CTGAN,1,wilderness_area->cover_type,WA_0,669,382,0.446,0.2864,scored
+Covtype,SDV CTGAN,1,wilderness_area->cover_type,WA_1,61,182,0.0407,0.2393,scored
+Covtype,SDV CTGAN,1,wilderness_area->cover_type,WA_2,674,608,0.4493,0.2429,scored
+Covtype,SDV CTGAN,1,wilderness_area->cover_type,WA_3,96,328,0.064,0.1253,scored
+Covtype,SDV CTGAN,1,cover_type->Elevation,Type_1,505,432,0.3367,0.3068,scored
+Covtype,SDV CTGAN,1,cover_type->Elevation,Type_2,781,456,0.5207,0.1788,scored
+Covtype,SDV CTGAN,1,cover_type->Elevation,Type_3,93,237,0.062,0.4866,scored
+Covtype,SDV CTGAN,1,cover_type->Elevation,Type_4,6,49,0.004,0.449,scored
+Covtype,SDV CTGAN,1,cover_type->Elevation,Type_5,25,72,0.0167,0.5017,scored
+Covtype,SDV CTGAN,1,cover_type->Elevation,Type_6,38,114,0.0253,0.4912,scored
+Covtype,SDV CTGAN,1,cover_type->Elevation,Type_7,52,140,0.0347,0.644,scored
+Covtype,SDV CTGAN,1,wilderness_area->Elevation,WA_0,669,382,0.446,0.136,scored
+Covtype,SDV CTGAN,1,wilderness_area->Elevation,WA_1,61,182,0.0407,0.4123,scored
+Covtype,SDV CTGAN,1,wilderness_area->Elevation,WA_2,674,608,0.4493,0.231,scored
+Covtype,SDV CTGAN,1,wilderness_area->Elevation,WA_3,96,328,0.064,0.4454,scored
+Covtype,SDV CTGAN,2,wilderness_area->cover_type,WA_0,644,371,0.4293,0.0647,scored
+Covtype,SDV CTGAN,2,wilderness_area->cover_type,WA_1,76,159,0.0507,0.2123,scored
+Covtype,SDV CTGAN,2,wilderness_area->cover_type,WA_2,664,658,0.4427,0.3534,scored
+Covtype,SDV CTGAN,2,wilderness_area->cover_type,WA_3,116,312,0.0773,0.1293,scored
+Covtype,SDV CTGAN,2,cover_type->Elevation,Type_1,504,467,0.336,0.2191,scored
+Covtype,SDV CTGAN,2,cover_type->Elevation,Type_2,763,393,0.5087,0.0891,scored
+Covtype,SDV CTGAN,2,cover_type->Elevation,Type_3,102,161,0.068,0.5917,scored
+Covtype,SDV CTGAN,2,cover_type->Elevation,Type_4,5,77,0.0033,0.7143,scored
+Covtype,SDV CTGAN,2,cover_type->Elevation,Type_5,21,96,0.014,0.4583,scored
+Covtype,SDV CTGAN,2,cover_type->Elevation,Type_6,53,182,0.0353,0.5939,scored
+Covtype,SDV CTGAN,2,cover_type->Elevation,Type_7,52,124,0.0347,0.5565,scored
+Covtype,SDV CTGAN,2,wilderness_area->Elevation,WA_0,644,371,0.4293,0.1487,scored
+Covtype,SDV CTGAN,2,wilderness_area->Elevation,WA_1,76,159,0.0507,0.307,scored
+Covtype,SDV CTGAN,2,wilderness_area->Elevation,WA_2,664,658,0.4427,0.107,scored
+Covtype,SDV CTGAN,2,wilderness_area->Elevation,WA_3,116,312,0.0773,0.559,scored
+Covtype,SDV TVAE,0,wilderness_area->cover_type,WA_0,696,668,0.464,0.1672,scored
+Covtype,SDV TVAE,0,wilderness_area->cover_type,WA_1,54,4,0.036,,insufficient_support
+Covtype,SDV TVAE,0,wilderness_area->cover_type,WA_2,646,705,0.4307,0.1861,scored
+Covtype,SDV TVAE,0,wilderness_area->cover_type,WA_3,104,123,0.0693,0.2605,scored
+Covtype,SDV TVAE,0,cover_type->Elevation,Type_1,521,518,0.3473,0.2969,scored
+Covtype,SDV TVAE,0,cover_type->Elevation,Type_2,764,772,0.5093,0.1004,scored
+Covtype,SDV TVAE,0,cover_type->Elevation,Type_3,96,168,0.064,0.0997,scored
+Covtype,SDV TVAE,0,cover_type->Elevation,Type_4,7,2,0.0047,,insufficient_support
 Covtype,SDV TVAE,0,cover_type->Elevation,Type_5,28,0,0.0187,,insufficient_support
-Covtype,SDV TVAE,0,cover_type->Elevation,Type_6,39,34,0.026,0.1606,scored
-Covtype,SDV TVAE,0,cover_type->Elevation,Type_7,45,11,0.03,0.3939,scored
-Covtype,SDV TVAE,0,wilderness_area->Elevation,WA_0,696,654,0.464,0.2118,scored
-Covtype,SDV TVAE,0,wilderness_area->Elevation,WA_1,54,10,0.036,0.5037,scored
-Covtype,SDV TVAE,0,wilderness_area->Elevation,WA_2,646,710,0.4307,0.1765,scored
-Covtype,SDV TVAE,0,wilderness_area->Elevation,WA_3,104,126,0.0693,0.1094,scored
-Covtype,SDV TVAE,1,wilderness_area->cover_type,WA_0,669,697,0.446,0.1212,scored
-Covtype,SDV TVAE,1,wilderness_area->cover_type,WA_1,61,16,0.0407,0.4426,scored
-Covtype,SDV TVAE,1,wilderness_area->cover_type,WA_2,674,674,0.4493,0.0935,scored
-Covtype,SDV TVAE,1,wilderness_area->cover_type,WA_3,96,113,0.064,0.1866,scored
-Covtype,SDV TVAE,1,cover_type->Elevation,Type_1,505,570,0.3367,0.127,scored
-Covtype,SDV TVAE,1,cover_type->Elevation,Type_2,781,734,0.5207,0.0635,scored
-Covtype,SDV TVAE,1,cover_type->Elevation,Type_3,93,141,0.062,0.1837,scored
-Covtype,SDV TVAE,1,cover_type->Elevation,Type_4,6,4,0.004,,insufficient_support
-Covtype,SDV TVAE,1,cover_type->Elevation,Type_5,25,1,0.0167,,insufficient_support
-Covtype,SDV TVAE,1,cover_type->Elevation,Type_6,38,36,0.0253,0.2354,scored
-Covtype,SDV TVAE,1,cover_type->Elevation,Type_7,52,14,0.0347,0.2308,scored
-Covtype,SDV TVAE,1,wilderness_area->Elevation,WA_0,669,697,0.446,0.1562,scored
-Covtype,SDV TVAE,1,wilderness_area->Elevation,WA_1,61,16,0.0407,0.4088,scored
-Covtype,SDV TVAE,1,wilderness_area->Elevation,WA_2,674,674,0.4493,0.0757,scored
-Covtype,SDV TVAE,1,wilderness_area->Elevation,WA_3,96,113,0.064,0.2701,scored
-Covtype,SDV TVAE,2,wilderness_area->cover_type,WA_0,644,708,0.4293,0.1892,scored
-Covtype,SDV TVAE,2,wilderness_area->cover_type,WA_1,76,8,0.0507,0.4474,scored
-Covtype,SDV TVAE,2,wilderness_area->cover_type,WA_2,664,681,0.4427,0.1797,scored
-Covtype,SDV TVAE,2,wilderness_area->cover_type,WA_3,116,103,0.0773,0.1926,scored
-Covtype,SDV TVAE,2,cover_type->Elevation,Type_1,504,559,0.336,0.1062,scored
-Covtype,SDV TVAE,2,cover_type->Elevation,Type_2,763,774,0.5087,0.1051,scored
-Covtype,SDV TVAE,2,cover_type->Elevation,Type_3,102,115,0.068,0.1759,scored
-Covtype,SDV TVAE,2,cover_type->Elevation,Type_4,5,1,0.0033,,insufficient_support
+Covtype,SDV TVAE,0,cover_type->Elevation,Type_6,39,32,0.026,0.125,scored
+Covtype,SDV TVAE,0,cover_type->Elevation,Type_7,45,8,0.03,0.4306,scored
+Covtype,SDV TVAE,0,wilderness_area->Elevation,WA_0,696,668,0.464,0.2307,scored
+Covtype,SDV TVAE,0,wilderness_area->Elevation,WA_1,54,4,0.036,,insufficient_support
+Covtype,SDV TVAE,0,wilderness_area->Elevation,WA_2,646,705,0.4307,0.1734,scored
+Covtype,SDV TVAE,0,wilderness_area->Elevation,WA_3,104,123,0.0693,0.0961,scored
+Covtype,SDV TVAE,1,wilderness_area->cover_type,WA_0,669,666,0.446,0.2241,scored
+Covtype,SDV TVAE,1,wilderness_area->cover_type,WA_1,61,6,0.0407,0.4918,scored
+Covtype,SDV TVAE,1,wilderness_area->cover_type,WA_2,674,705,0.4493,0.188,scored
+Covtype,SDV TVAE,1,wilderness_area->cover_type,WA_3,96,123,0.064,0.2378,scored
+Covtype,SDV TVAE,1,cover_type->Elevation,Type_1,505,554,0.3367,0.1109,scored
+Covtype,SDV TVAE,1,cover_type->Elevation,Type_2,781,734,0.5207,0.0462,scored
+Covtype,SDV TVAE,1,cover_type->Elevation,Type_3,93,162,0.062,0.1515,scored
+Covtype,SDV TVAE,1,cover_type->Elevation,Type_4,6,1,0.004,,insufficient_support
+Covtype,SDV TVAE,1,cover_type->Elevation,Type_5,25,0,0.0167,,insufficient_support
+Covtype,SDV TVAE,1,cover_type->Elevation,Type_6,38,37,0.0253,0.0882,scored
+Covtype,SDV TVAE,1,cover_type->Elevation,Type_7,52,12,0.0347,0.1731,scored
+Covtype,SDV TVAE,1,wilderness_area->Elevation,WA_0,669,666,0.446,0.1863,scored
+Covtype,SDV TVAE,1,wilderness_area->Elevation,WA_1,61,6,0.0407,0.4563,scored
+Covtype,SDV TVAE,1,wilderness_area->Elevation,WA_2,674,705,0.4493,0.1263,scored
+Covtype,SDV TVAE,1,wilderness_area->Elevation,WA_3,96,123,0.064,0.2363,scored
+Covtype,SDV TVAE,2,wilderness_area->cover_type,WA_0,644,711,0.4293,0.1614,scored
+Covtype,SDV TVAE,2,wilderness_area->cover_type,WA_1,76,7,0.0507,0.3947,scored
+Covtype,SDV TVAE,2,wilderness_area->cover_type,WA_2,664,687,0.4427,0.1674,scored
+Covtype,SDV TVAE,2,wilderness_area->cover_type,WA_3,116,95,0.0773,0.2531,scored
+Covtype,SDV TVAE,2,cover_type->Elevation,Type_1,504,549,0.336,0.0928,scored
+Covtype,SDV TVAE,2,cover_type->Elevation,Type_2,763,783,0.5087,0.1084,scored
+Covtype,SDV TVAE,2,cover_type->Elevation,Type_3,102,113,0.068,0.1984,scored
+Covtype,SDV TVAE,2,cover_type->Elevation,Type_4,5,0,0.0033,,insufficient_support
 Covtype,SDV TVAE,2,cover_type->Elevation,Type_5,21,0,0.014,,insufficient_support
-Covtype,SDV TVAE,2,cover_type->Elevation,Type_6,53,45,0.0353,0.2159,scored
-Covtype,SDV TVAE,2,cover_type->Elevation,Type_7,52,6,0.0347,0.5513,scored
-Covtype,SDV TVAE,2,wilderness_area->Elevation,WA_0,644,708,0.4293,0.204,scored
-Covtype,SDV TVAE,2,wilderness_area->Elevation,WA_1,76,8,0.0507,0.3487,scored
-Covtype,SDV TVAE,2,wilderness_area->Elevation,WA_2,664,681,0.4427,0.1793,scored
-Covtype,SDV TVAE,2,wilderness_area->Elevation,WA_3,116,103,0.0773,0.2634,scored
+Covtype,SDV TVAE,2,cover_type->Elevation,Type_6,53,46,0.0353,0.217,scored
+Covtype,SDV TVAE,2,cover_type->Elevation,Type_7,52,9,0.0347,0.4658,scored
+Covtype,SDV TVAE,2,wilderness_area->Elevation,WA_0,644,711,0.4293,0.1632,scored
+Covtype,SDV TVAE,2,wilderness_area->Elevation,WA_1,76,7,0.0507,0.438,scored
+Covtype,SDV TVAE,2,wilderness_area->Elevation,WA_2,664,687,0.4427,0.1681,scored
+Covtype,SDV TVAE,2,wilderness_area->Elevation,WA_3,116,95,0.0773,0.2783,scored

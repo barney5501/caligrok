@@ -1,19 +1,19 @@
-# Future Improvements & Architecture Ceiling
+# Future Improvements
 
 Internal note summarizing practical, non-deep-learning improvements to Caligo's current statistical architecture (Gaussian copula + single-parent CPT + conditional numeric subgroups + privacy transforms) under the project's core constraints: offline-first, compact portable TOML model specification, stateless per-record generation, and built-in privacy protections.
 
 ## Assessment of Current Position
 
-Caligo is already close to the practical ceiling of this model family—roughly **85–90%** of what a compact, stateless, non-DL statistical generator can achieve without sacrificing portability or privacy guarantees. The four targeted changes below directly address the remaining gaps surfaced by the Round 2 benchmarks (`benchmarks/PEER_REVIEW_R2_RESPONSE.md`).
+These are untested hypotheses motivated by Round 2. The benchmarks do not measure an architecture ceiling. Re-evaluate utility and disclosure together before adopting any change.
 
 ---
 
 ## Targeted Improvements (No Deep Learning)
 
 ### 1. Empirical-Bayes Shrinkage in `sanitize_cpt_row`
-- **Problem:** Hard suppression of rare CPT cells (`count < min_category_count`) followed by renormalization eliminated rare cells on Adult (`12/23/6 → 0`), but raised Adult `balanced` split-1 conditional error from `0.1483` to `0.1766` (crossing the `0.15` threshold).
+- **Problem:** In the R2 comparison against reconstructed CPTs, the fitted models contained fewer rare cells on Adult (`12/23/6 → 0`), and had higher Adult `balanced` split-1 conditional error, moving from `0.1483` to `0.1766` (crossing the `0.15` threshold).
 - **Change:** Replace hard zeroing with Dirichlet / Empirical-Bayes shrinkage of sparse CPT rows toward the child column's global marginal distribution.
-- **Impact & Cost:** Preserves rare-cell privacy protection while materially reducing conditional-error distortion. Very small code change in `caligo/privacy/engine.py`; no new dependencies; no TOML schema bloat.
+- **Impact & Cost:** Test whether shrinkage improves conditional error without increasing disclosure. Very small code change in `caligo/privacy/engine.py`; no new dependencies; no TOML schema bloat.
 
 ### 2. Explicit Point-Mass Handling for Zero-Inflated Numeric Columns
 - **Problem:** Heavily point-massed numeric columns such as Adult's `capital_gain` (predominantly exact `0` plus a heavy positive tail) degrade both histogram binning and Gaussian copula rank transforms.
@@ -34,14 +34,13 @@ Caligo is already close to the practical ceiling of this model family—roughly 
 
 ---
 
-## Inherent Trade-offs & Architectural Ceiling
+## Open questions
 
-- **Fidelity vs. Attribute Inference:** Adult's `income` Anonymeter inference risk (`0.1591` on `balanced` and `0.1149` on `privacy`, vs. `0.0499` on Independent) reflects the fundamental utility–inference boundary rather than an implementation defect. Any generator that preserves strong real-world predictors of `income` enables better-than-baseline inference of `income`. Reducing inference risk further requires deliberately weakening statistical signal (stronger DP noise, fewer dependency edges, or coarser binning), which directly degrades conditional fidelity.
-- **Deterministic Business Rules:** Purely statistical models cannot guarantee `1.00` compliance on deterministic cross-column invariants (e.g., Credit's business rule rate of `0.7196` unconstrained vs. `1.0000` with explicit constraints). Explicit schema constraints remain the right mechanism for hard invariants.
-
----
-
-## Practical Recommendation for the Academic Submission
-
-- **For the current submission:** Keep the codebase as-is. It is clean, well-tested (50/50 tests passing), reproducible, and honestly documented with clear empirical boundaries.
-- **If a single high-ROI polish pass is desired later:** Implement **CPT Empirical-Bayes shrinkage + point-mass marginals + Student-t copula**. Together, these three changes deliver the clearest benchmark improvement for the smallest complexity and dependency footprint, without altering Caligo's core design or TOML portability.
+- **Adult income.** Compare the original and repeated target samples in
+  `nb3_adult_income.csv`. A train–control gap can coexist with weak prediction
+  relative to the majority class. Its cause remains open. Test on fresh fits and
+  untouched data before attributing it to model structure or target selection.
+- **Credit approval.** Split 0 reaches complete compliance with a constraint.
+  Measure the utility and throughput cost across more releases before generalizing.
+- **Artifact privacy.** Test mitigation of verbatim numeric bounds before sharing
+  fidelity artifacts outside a trusted environment.

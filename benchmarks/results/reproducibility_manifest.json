@@ -1,265 +1,98 @@
 {
-  "generated_for": "Caligo Round 2 peer review response (P0-H)",
-  "git_commits": {
-    "pre_optimization": "5c84d29",
-    "post_optimization": "92ee579",
-    "round2_engine_and_harness": "97c18f9",
-    "round2_engine_and_harness_full": "97c18f9daa23987ea158a44d81163de0acc7d4fa",
-    "note": "Notebooks, results, this manifest and the reviewer response are committed in the following commit, so that commit cannot embed its own hash; see git log."
+  "round": 3,
+  "engine_base": "3559a0ef906b198bd3ef0b7bd34bc9a68e4bd201",
+  "sha256": {
+    "01_caligo_fidelity_privacy_benchmarks.ipynb": "fb192d0517e67108082d872a26dc1c95a801a38b8f287012fba62635bf6aa228",
+    "02_baseline_comparison.ipynb": "225c6f245dae9256a7db4235a5fac7cd467e286bf6afa47dbf65d8dc99eac8d3",
+    "03_privacy_evaluation.ipynb": "efb7b706c1be211e000b06cec2ff869bcd7fee1f4f2bc5baec1d61719814afcc",
+    "_anonymeter_worker.py": "d8b7bb702850989d12171937c7e8f1611b389700ef31d27e5c42e6a11ec1023d",
+    "anonymeter_bridge.py": "45f0996cd4745d31f88dc5380f8d49c4db78169f36d4869ca5823fa3a64812c6",
+    "bench_utils.py": "211bc98534c320c42b71b48d8c5b0528ad676af76fd47d22ca8be7561941f8ba",
+    "build_nb3.py": "da34c2d731e723a01b99323f54fac86079d38733931adbb49d0bc1915f5a148f",
+    "build_notebooks.py": "0282f513733b5ebcdcbd6413a00d360067325fc4bca13ab87d2a07456034abe8",
+    "check_privacy.py": "6f80907d70dc17beb24b3ed404a5ec5a6d134584ffec3812c6008e6d8cd1cfa9",
+    "data/MANIFEST.json": "02f5d7847729b5a14e7354ed7a9872f0de2475ed845992f9d441b91a06a14b28",
+    "data/adult_5000.csv": "e689f88ffb122209a6b4fdfe0e6b1965cce4e1aaeb580cce88176e7ce63da929",
+    "data/covtype_5000.csv": "6de73f4b2022c24eeb115ca4f0321196d78db6c342d76e280842df9e2575667f",
+    "requirements-anonymeter.txt": "635abb3c9c0fb09a909ae9913baa323de65d4b7d001a966fd0fee86c988d37f1",
+    "requirements-benchmarks.txt": "2f84cc4ac0b3e0312bbca4cad7bc60311b302a18000e8d9ef432007f5793fe11",
+    "results/nb1_ablation_5splits.csv": "ebf18ac5f948dda61e4e508ef23f4206ceef1c95a00fd05fd8e3607023073c07",
+    "results/nb1_dcr_calibration.csv": "0b1773e47c3884520eb337bee52f71143f9cc91cf7a48479fbb5367f3046fb2e",
+    "results/nb1_outlier_leakage_detail.csv": "89d982a22c507429d90b31d26f9e13a4c163533e84f1a256f68b7d7278cea231",
+    "results/nb1_privacy_attacks.csv": "0d7f65715bfd60169dc5ef629b18a8a5a69ac4e96eea91a40c9946acea2b6fd1",
+    "results/nb1_privacy_profiles.csv": "1920be6a4025147e693a36fb5902f5faca2cc70156c3c955275e2c9a5e519ab3",
+    "results/nb1_scalability.csv": "70f7e068f600cc20e6727443cdae2602266bf2c8e2e5c5dbdba8801c5b8e5596",
+    "results/nb2_adult_per_column_ks.csv": "ce469176e6c1cae17058fc001316e7222ce9746876a30f5acb687f448d3377c4",
+    "results/nb2_baseline_runs.csv": "b9908377f28c0aaf96055a7b366013fc61ea17d1661230d2f0ffa962c4fb8b51",
+    "results/nb2_baseline_summary.csv": "9475a9dffdd3db30a6ba033af908a16399ed02eecf443c003ec274149fd9511c",
+    "results/nb2_bootstrap_support_stochasticity.csv": "9254b77c1ec0be71f81ddbe7240233a0d2cbe80644c75168d74bf78f6703e5de",
+    "results/nb2_business_rules.csv": "d86b30ab9e2703bf3d128ed68329cb9f4f796c2a01d391bd29ee4d69a45071be",
+    "results/nb2_cond_threshold_sensitivity.csv": "238c6cc51cb742925e0e3173ff66da2e6ed1741157b01442dc99b50ba3fbf73b",
+    "results/nb2_credit_constraint.csv": "a141ede0ad4557dd6363eb639fd8d7fae9a89913bc0ce7f18d3ae649f468e52d",
+    "results/nb2_eilat_city_counts.csv": "321bd47c88b3fe7648975a3b80deb070640154c15dbc383eddba336d8f755ec1",
+    "results/nb2_negative_control_relations.csv": "d27be95d4054ff21197cc3e2fb71aa7c4cb052978ede33730b55c99f17c47b19",
+    "results/nb2_outlier_leakage_detail.csv": "b1d405a7025421afd2fb5591cbb5e4e10e5761ee86cd12ba2436d7a855293703",
+    "results/nb2_per_group_diagnostics.csv": "37ec9929593be56e26beb6fd344408b23153c3de0cca367a5c722681f8b61cd2",
+    "results/nb2_per_relation_cond.csv": "ef6135ed9c14c500073ff6fbb0b175ece6878cdd5e26009156dc66bd7a7801e2",
+    "results/nb3_adult_income.csv": "6edcd551ac664ebb06474bebd7fc6cad1ad3b268ef5f3c2c81fb970e5fd64779",
+    "results/nb3_anonymeter_attacks.csv": "467ae6809606ce72565375502a71517eabfe9a5d5396d5c5924834f0c34ca021",
+    "results/nb3_anonymeter_controls.csv": "33a2394e4241a375ad13543904a9973c452de298314f4b23b245912a88b4d510",
+    "results/nb3_anonymeter_summary.csv": "2050860b4178174164898b6a64059626da8d4089ae32b7aca3bc49a1ecc84076",
+    "results/nb3_cpt_inference.csv": "e0b079ee4edad28998113622775ebdd7a70b443757824df5dcd90643709c0f44",
+    "results/nb3_dcr_diagnostics.csv": "dbac43be9b4364fe3c2f955cac465a79f06da5e17704b7f7b5b83df36cb1b6ca",
+    "results/nb3_joint_cells.csv": "21a0a20295e84375cb49bd0d7163cdae57421959c318877fc67e6a155269ef23",
+    "results/nb3_mitigation_validation.csv": "112c3af3d2abc41c7065a07ba40abdbbab2d518e4851ed056d16982457da5daf",
+    "results/nb3_toml_audit.csv": "35585108cf325289dde773f9331c6be191d80cb7ed89fb9569df553476498d18",
+    "results/opt_regression_comparison.csv": "9de7efda0cb6fb4c8ebefe14ba59905303a3c96a62eca745a158a3ffb074d33e",
+    "verify_results.py": "b127f4b2a4265625d151af92f1eb1e6812f31d3838418f9e5087aeb30a026ff6"
   },
-  "environments": {
-    "main_.venv": {
-      "numpy": "2.5.5",
-      "scipy": "1.18.1",
-      "pandas": "2.3.3",
-      "sdv": "2.2.0",
-      "ctgan": "0.13.0",
-      "copulas": "0.15.0",
-      "torch": "2.16.0",
-      "pydantic": "2.14.4",
-      "scikit-learn": "1.10.0",
-      "matplotlib": "3.11.2",
-      "nbconvert": "7.18.0",
-      "pytest": "9.2.0",
-      "caligo": "0.1.0",
-      "python": "3.13.5"
-    },
-    "anonymeter_.venv-anonymeter": {
-      "anonymeter": "1.1.0",
-      "numpy": "1.26.4",
-      "scipy": "1.17.1",
-      "pandas": "3.0.6",
-      "scikit-learn": "1.9.1",
-      "python": "3.11.18"
-    }
+  "main": {
+    "python": "3.12.16",
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2",
+    "scikit-learn": "1.10.0",
+    "torch": "2.6.0+cpu",
+    "sdv": "2.2.0",
+    "ctgan": "0.13.0",
+    "copulas": "0.15.0",
+    "rdt": "2.1.0",
+    "nbconvert": "7.18.0",
+    "nbformat": "5.11.1",
+    "ipython": "9.19.1",
+    "psutil": "7.2.2",
+    "pydantic": "2.14.4"
   },
-  "hardware": {
-    "os": "Linux-6.12.115+-x86_64-with-glibc2.41",
-    "os_release": "Debian GNU/Linux 13 (trixie)",
-    "kernel": "6.12.115+",
-    "machine": "x86_64",
-    "cpu_model": "Intel(R) Xeon(R) Processor",
-    "cpu_count": 8,
-    "ram_total_gib": 15.63,
-    "gpu": "none used (CPU benchmark; SDV deep models 300 epochs)"
+  "anonymeter": {
+    "python": "3.12.16",
+    "anonymeter": "1.1.0",
+    "numpy": "1.26.4",
+    "pandas": "3.0.6",
+    "scipy": "1.17.1",
+    "polars": "1.31.0",
+    "pyarrow": "21.0.0",
+    "scikit-learn": "1.10.0"
   },
-  "frozen_inputs": {
-    "manifest_path": "benchmarks/data/MANIFEST.json",
-    "manifest_sha256": "02f5d7847729b5a14e7354ed7a9872f0de2475ed845992f9d441b91a06a14b28",
-    "master_seed_in_manifest": 20261218,
-    "datasets": {
-      "adult_5000.csv": {
-        "source": "UCI Adult via OpenML data_id=1590 (48,842 raw rows)",
-        "rows": 5000,
-        "columns": [
-          "age",
-          "workclass",
-          "education",
-          "education_num",
-          "marital_status",
-          "occupation",
-          "sex",
-          "capital_gain",
-          "hours_per_week",
-          "income"
-        ],
-        "preprocessing": "Selected 10 analytical columns; mapped missing/NaN/'?' categoricals to 'Missing'; uniform random subsample n=5000 with random_state=20261218.",
-        "sha256": "e689f88ffb122209a6b4fdfe0e6b1965cce4e1aaeb580cce88176e7ce63da929",
-        "sha256_verified": "e689f88ffb122209a6b4fdfe0e6b1965cce4e1aaeb580cce88176e7ce63da929",
-        "sha256_match": true,
-        "rows_in_file": 5000
-      },
-      "covtype_5000.csv": {
-        "source": "UCI Forest Covertype via sklearn.datasets.fetch_covtype (581,012 raw rows)",
-        "rows": 5000,
-        "columns": [
-          "Elevation",
-          "Aspect",
-          "Slope",
-          "Horizontal_Distance_To_Hydrology",
-          "Vertical_Distance_To_Hydrology",
-          "Horizontal_Distance_To_Roadways",
-          "Hillshade_9am",
-          "Hillshade_Noon",
-          "Hillshade_3pm",
-          "Horizontal_Distance_To_Fire_Points",
-          "wilderness_area",
-          "cover_type"
-        ],
-        "preprocessing": "Kept 10 continuous topographic features; collapsed 4 one-hot Wilderness_Area columns into categorical wilderness_area (WA_0..WA_3); cast Cover_Type to categorical Type_1..Type_7; uniform random subsample n=5000 with random_state=20261218.",
-        "sha256": "6de73f4b2022c24eeb115ca4f0321196d78db6c342d76e280842df9e2575667f",
-        "sha256_verified": "6de73f4b2022c24eeb115ca4f0321196d78db6c342d76e280842df9e2575667f",
-        "sha256_match": true,
-        "rows_in_file": 5000
-      }
-    }
-  },
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
   "protocol": {
     "master_seed": 20261218,
-    "holdout_fraction": 0.3,
-    "nb1": "Workforce simulated n=6000; single 70/30 split for profile comparison (5 generation draws, seeds 11,22,33,44,55); 5 paired 70/30 dependency-ablation splits",
-    "nb2": "4 datasets (Workforce 6000, Credit 5000, frozen Adult 5000, frozen Covtype 5000) x 3 paired 70/30 splits x 6 methods = 72 runs; Caligo balanced profile; Independent Sampling derived from the same fitted balanced Caligo artifact per split",
-    "nb3": "Real anonymeter 1.1.0; 4 datasets x (3 Caligo profiles + Independent + Bootstrap + SDV GaussianCopula on 3 splits; SDV CTGAN/TVAE on split 0 only) = 80 jobs / 480 attacks; attack budget 200 requested per attack; 95% Anonymeter residual excess-risk CIs + 95% Wilson rate CIs; positive-control partial copying 0/10/30/100% on simulated Workforce",
-    "profiles": {
-      "fidelity": {
-        "min_category_count": 2,
-        "min_category_freq": 0.005,
-        "noise_epsilon": null
-      },
-      "balanced": {
-        "min_category_count": 5,
-        "min_category_freq": 0.02,
-        "noise_epsilon": 2.0
-      },
-      "privacy": {
-        "min_category_count": 10,
-        "min_category_freq": 0.05,
-        "noise_epsilon": 0.8
-      }
-    },
-    "thresholds_unchanged": {
-      "ks": "<=0.10",
-      "tvd": "<=0.10",
-      "corr_error": "<=0.10",
-      "cond_error": "<=0.15 (fails if any eligible group missing)",
-      "coverage": ">=0.95",
-      "exact_match": "==0.0",
-      "dcr_ratio_full": ">=0.90",
-      "outlier_leakage": "==0.0",
-      "singling_out": "<=0.05"
-    },
-    "results_csv": {
-      "nb1_ablation_5splits.csv": {
-        "sha256": "8fa8a846f4b462e795d78bb91ed43a043fa1152837990bf31c1361aeee09259b",
-        "rows": 10,
-        "bytes": 1771
-      },
-      "nb1_dcr_calibration.csv": {
-        "sha256": "12f09ce0e42f8c561511c679c49826a35302d00ceae0230945caa0211e6aec39",
-        "rows": 3,
-        "bytes": 325
-      },
-      "nb1_outlier_leakage_detail.csv": {
-        "sha256": "89d982a22c507429d90b31d26f9e13a4c163533e84f1a256f68b7d7278cea231",
-        "rows": 15,
-        "bytes": 616
-      },
-      "nb1_privacy_attacks.csv": {
-        "sha256": "e28e5e209279edc5b54e115f16a9f185e4a4c89fd695b6567f2758143c79d9cb",
-        "rows": 17,
-        "bytes": 1137
-      },
-      "nb1_privacy_profiles.csv": {
-        "sha256": "f31fa750bc1ca685b6bb22b2f1a0738d2735c361035cfdbefe49c6d302d1475c",
-        "rows": 3,
-        "bytes": 1513
-      },
-      "nb1_scalability.csv": {
-        "sha256": "c00053610dd9939dffbb13f93a236dc68b54971cbd2ca20e645a837f9f2eb9df",
-        "rows": 5,
-        "bytes": 695
-      },
-      "nb2_adult_per_column_ks.csv": {
-        "sha256": "d19608fb1695d582e2c67091fc41942b5a6e7edd4db2d532ae3372f9ff0f3236",
-        "rows": 12,
-        "bytes": 826
-      },
-      "nb2_baseline_runs.csv": {
-        "sha256": "4057c618d8383908bee2efb46c487edb081f7699240e18a0576c48f965c9d99b",
-        "rows": 72,
-        "bytes": 15345
-      },
-      "nb2_baseline_summary.csv": {
-        "sha256": "2a3615f4014f58c0128e1c096e0df1679a31c5bb5e7bffc469464ca8feba1619",
-        "rows": 24,
-        "bytes": 3391
-      },
-      "nb2_bootstrap_support_stochasticity.csv": {
-        "sha256": "9254b77c1ec0be71f81ddbe7240233a0d2cbe80644c75168d74bf78f6703e5de",
-        "rows": 2,
-        "bytes": 128
-      },
-      "nb2_business_rules.csv": {
-        "sha256": "d994c142af147f87fb846a27f79c3dc305a21dd95a8c016d8f90a8d5b84483aa",
-        "rows": 12,
-        "bytes": 823
-      },
-      "nb2_cond_threshold_sensitivity.csv": {
-        "sha256": "81aca58f0cf653aaceabf21f2868f2fc6d46133ab86d8e5f778f0867541194d0",
-        "rows": 216,
-        "bytes": 11449
-      },
-      "nb2_eilat_city_counts.csv": {
-        "sha256": "e2ff1149edbccc7920b5c84d1e3b0904602d041fd7bf7cec07dd21a6aed6218d",
-        "rows": 3,
-        "bytes": 243
-      },
-      "nb2_negative_control_relations.csv": {
-        "sha256": "517cec7a9d2f346631f4b7fcc02e62f2925f0f9ec249e99c8ec6cfd9327d85a1",
-        "rows": 18,
-        "bytes": 993
-      },
-      "nb2_outlier_leakage_detail.csv": {
-        "sha256": "34eee51348cbabf44a0c3f00cfc179d668442fa233268e4163a1a0a9006c68f7",
-        "rows": 72,
-        "bytes": 3448
-      },
-      "nb2_per_group_diagnostics.csv": {
-        "sha256": "dd8380b839e8dd4d06397b2768dd2a8e87fdf2bd1f4e1bf58396cab044c573cd",
-        "rows": 1212,
-        "bytes": 97600
-      },
-      "nb2_per_relation_cond.csv": {
-        "sha256": "3afbc34e217e20e899c0f22bac8ba89faa3762e7105bfc50cc02257e6c0cd7ad",
-        "rows": 234,
-        "bytes": 19822
-      },
-      "nb3_anonymeter_attacks.csv": {
-        "sha256": "bd1acf128cb7be29599b6335dab802cfc40a688b9fff99d96def487e589ffc87",
-        "rows": 480,
-        "bytes": 119263
-      },
-      "nb3_anonymeter_controls.csv": {
-        "sha256": "98fef83b3695f22ed778c1306705b1c808a7ca4d6d623bcdf73de0a48fc4da9f",
-        "rows": 24,
-        "bytes": 6021
-      },
-      "nb3_anonymeter_summary.csv": {
-        "sha256": "1b259b6fc7de28ad0b7735d1ba0159dd964867dfe53b040b3c3fea7979cbe25d",
-        "rows": 192,
-        "bytes": 12559
-      },
-      "nb3_dcr_diagnostics.csv": {
-        "sha256": "4eb91147d9ba3c261b46f703a53258a1df8a2e85099d6d2757d33e9392c1a8ec",
-        "rows": 20,
-        "bytes": 4980
-      },
-      "nb3_mitigation_validation.csv": {
-        "sha256": "f03a24b49650a18b8565b403e35ca5efe2e043b38a45fc523a6223c77a641b21",
-        "rows": 18,
-        "bytes": 2356
-      },
-      "nb3_toml_audit.csv": {
-        "sha256": "dc802d5c814975f13fa46a86557afd39a8146bf53432946ce615392900bf81e1",
-        "rows": 3,
-        "bytes": 677
-      },
-      "opt_regression_comparison.csv": {
-        "sha256": "9de7efda0cb6fb4c8ebefe14ba59905303a3c96a62eca745a158a3ffb074d33e",
-        "rows": 71,
-        "bytes": 5667
-      }
-    },
-    "notebooks": {
-      "01_caligo_fidelity_privacy_benchmarks.ipynb": {
-        "sha256": "cfc18b103c886f9986889a52723631dda79015a2eab13dfb60c222805048d8d7"
-      },
-      "02_baseline_comparison.ipynb": {
-        "sha256": "67b45f3f8996f196f81f317b292116d5bf91881601a040a71e02d1b48f2a7acf"
-      },
-      "03_privacy_evaluation.ipynb": {
-        "sha256": "58c8bd19cf79771eb2372671cd4de2ce8efda5062424e84e7beb190d9876b2fa"
-      }
-    }
+    "paired_splits": 3,
+    "holdout": 0.3,
+    "epochs_cpu": 300,
+    "privacy_deep_splits": [
+      0
+    ],
+    "attack_budget": 200,
+    "income_repeat_budget": 1000,
+    "income_seed_offsets": [
+      0,
+      100,
+      200
+    ],
+    "historical_only": [
+      "opt_regression_comparison.csv"
+    ]
   }
 }

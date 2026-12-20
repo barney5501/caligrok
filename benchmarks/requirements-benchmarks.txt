@@ -1,10 +1,11 @@
 # Optional dependencies for the benchmark notebooks (not required by the Caligo package itself).
 matplotlib>=3.9
-pandas>=2.2
+pandas==2.3.3
+psutil>=6
 nbformat>=5.10
 nbconvert>=7.16
 ipykernel>=6.29
 
-# Optional external baselines for notebook 02 (SDV GaussianCopula, CTGAN, TVAE).
-# Heavy: pulls PyTorch. Notebook 02 skips these baselines gracefully if sdv is absent.
-sdv>=1.17
+# Full comparison and privacy runs require SDV (SDV GaussianCopula, CTGAN, TVAE).
+# Install a CPU PyTorch wheel first to avoid pulling GPU libraries.
+sdv==2.2.0

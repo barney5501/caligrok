@@ -1,16 +1,16 @@
 dataset,method,split,relation,mean_error,sensitivity_bound_lo,sensitivity_bound_hi,scored_groups,n_eligible,n_missing,skipped_ref_mass,insufficient_support
-Workforce,Independent Sampling,0,department->role,0.2843,0.2843,0.2843,6/6,6,0,0.0,False
-Workforce,Independent Sampling,0,department->work_mode,0.1587,0.1587,0.1587,6/6,6,0,0.0,False
-Workforce,Independent Sampling,0,seniority->salary,0.5187,0.5187,0.5187,4/4,4,0,0.0,False
-Workforce,Independent Sampling,0,work_mode->role,0.0427,0.0427,0.0427,3/3,3,0,0.0,False
-Workforce,Independent Sampling,1,department->role,0.3105,0.3105,0.3105,6/6,6,0,0.0,False
-Workforce,Independent Sampling,1,department->work_mode,0.1795,0.1795,0.1795,6/6,6,0,0.0,False
-Workforce,Independent Sampling,1,seniority->salary,0.5249,0.5249,0.5249,4/4,4,0,0.0,False
-Workforce,Independent Sampling,1,work_mode->role,0.055,0.055,0.055,3/3,3,0,0.0,False
-Workforce,Independent Sampling,2,department->role,0.3232,0.3232,0.3232,6/6,6,0,0.0,False
-Workforce,Independent Sampling,2,department->work_mode,0.1719,0.1719,0.1719,6/6,6,0,0.0,False
-Workforce,Independent Sampling,2,seniority->salary,0.5127,0.5127,0.5127,4/4,4,0,0.0,False
-Workforce,Independent Sampling,2,work_mode->role,0.0521,0.0521,0.0521,3/3,3,0,0.0,False
+Workforce,Independent Sampling,0,department->role,0.2773,0.2773,0.2773,6/6,6,0,0.0,False
+Workforce,Independent Sampling,0,department->work_mode,0.1652,0.1652,0.1652,6/6,6,0,0.0,False
+Workforce,Independent Sampling,0,seniority->salary,0.5204,0.5204,0.5204,4/4,4,0,0.0,False
+Workforce,Independent Sampling,0,work_mode->role,0.0431,0.0431,0.0431,3/3,3,0,0.0,False
+Workforce,Independent Sampling,1,department->role,0.3262,0.3262,0.3262,6/6,6,0,0.0,False
+Workforce,Independent Sampling,1,department->work_mode,0.1978,0.1978,0.1978,6/6,6,0,0.0,False
+Workforce,Independent Sampling,1,seniority->salary,0.5324,0.5324,0.5324,4/4,4,0,0.0,False
+Workforce,Independent Sampling,1,work_mode->role,0.0675,0.0675,0.0675,3/3,3,0,0.0,False
+Workforce,Independent Sampling,2,department->role,0.3031,0.3031,0.3031,6/6,6,0,0.0,False
+Workforce,Independent Sampling,2,department->work_mode,0.1652,0.1652,0.1652,6/6,6,0,0.0,False
+Workforce,Independent Sampling,2,seniority->salary,0.5045,0.5045,0.5045,4/4,4,0,0.0,False
+Workforce,Independent Sampling,2,work_mode->role,0.0476,0.0476,0.0476,3/3,3,0,0.0,False
 Workforce,Bootstrap (rows),0,department->role,0.0541,0.0541,0.0541,6/6,6,0,0.0,False
 Workforce,Bootstrap (rows),0,department->work_mode,0.0408,0.0408,0.0408,6/6,6,0,0.0,False
 Workforce,Bootstrap (rows),0,seniority->salary,0.0623,0.0623,0.0623,4/4,4,0,0.0,False
@@ -23,18 +23,18 @@ Workforce,Bootstrap (rows),2,department->role,0.0496,0.0496,0.0496,6/6,6,0,0.0,F
 Workforce,Bootstrap (rows),2,department->work_mode,0.0589,0.0589,0.0589,6/6,6,0,0.0,False
 Workforce,Bootstrap (rows),2,seniority->salary,0.0672,0.0672,0.0672,4/4,4,0,0.0,False
 Workforce,Bootstrap (rows),2,work_mode->role,0.0485,0.0485,0.0485,3/3,3,0,0.0,False
-Workforce,Caligo,0,department->role,0.0509,0.0509,0.0509,6/6,6,0,0.0,False
-Workforce,Caligo,0,department->work_mode,0.0486,0.0486,0.0486,6/6,6,0,0.0,False
-Workforce,Caligo,0,seniority->salary,0.085,0.085,0.085,4/4,4,0,0.0,False
-Workforce,Caligo,0,work_mode->role,0.0209,0.0209,0.0209,3/3,3,0,0.0,False
-Workforce,Caligo,1,department->role,0.0611,0.0611,0.0611,6/6,6,0,0.0,False
-Workforce,Caligo,1,department->work_mode,0.0533,0.0533,0.0533,6/6,6,0,0.0,False
-Workforce,Caligo,1,seniority->salary,0.0818,0.0818,0.0818,4/4,4,0,0.0,False
-Workforce,Caligo,1,work_mode->role,0.0345,0.0345,0.0345,3/3,3,0,0.0,False
-Workforce,Caligo,2,department->role,0.045,0.045,0.045,6/6,6,0,0.0,False
-Workforce,Caligo,2,department->work_mode,0.0392,0.0392,0.0392,6/6,6,0,0.0,False
-Workforce,Caligo,2,seniority->salary,0.0943,0.0943,0.0943,4/4,4,0,0.0,False
-Workforce,Caligo,2,work_mode->role,0.0303,0.0303,0.0303,3/3,3,0,0.0,False
+Workforce,Caligo,0,department->role,0.0423,0.0423,0.0423,6/6,6,0,0.0,False
+Workforce,Caligo,0,department->work_mode,0.0482,0.0482,0.0482,6/6,6,0,0.0,False
+Workforce,Caligo,0,seniority->salary,0.0848,0.0848,0.0848,4/4,4,0,0.0,False
+Workforce,Caligo,0,work_mode->role,0.0334,0.0334,0.0334,3/3,3,0,0.0,False
+Workforce,Caligo,1,department->role,0.0692,0.0692,0.0692,6/6,6,0,0.0,False
+Workforce,Caligo,1,department->work_mode,0.0386,0.0386,0.0386,6/6,6,0,0.0,False
+Workforce,Caligo,1,seniority->salary,0.0804,0.0804,0.0804,4/4,4,0,0.0,False
+Workforce,Caligo,1,work_mode->role,0.0412,0.0412,0.0412,3/3,3,0,0.0,False
+Workforce,Caligo,2,department->role,0.0468,0.0468,0.0468,6/6,6,0,0.0,False
+Workforce,Caligo,2,department->work_mode,0.0464,0.0464,0.0464,6/6,6,0,0.0,False
+Workforce,Caligo,2,seniority->salary,0.0821,0.0821,0.0821,4/4,4,0,0.0,False
+Workforce,Caligo,2,work_mode->role,0.0264,0.0264,0.0264,3/3,3,0,0.0,False
 Workforce,SDV GaussianCopula,0,department->role,0.2825,0.2825,0.2825,6/6,6,0,0.0,False
 Workforce,SDV GaussianCopula,0,department->work_mode,0.1656,0.1656,0.1656,6/6,6,0,0.0,False
 Workforce,SDV GaussianCopula,0,seniority->salary,0.5256,0.5256,0.5256,4/4,4,0,0.0,False
@@ -47,39 +47,39 @@ Workforce,SDV GaussianCopula,2,department->role,0.3105,0.3105,0.3105,6/6,6,0,0.0
 Workforce,SDV GaussianCopula,2,department->work_mode,0.1844,0.1844,0.1844,6/6,6,0,0.0,False
 Workforce,SDV GaussianCopula,2,seniority->salary,0.4177,0.4177,0.4177,4/4,4,0,0.0,False
 Workforce,SDV GaussianCopula,2,work_mode->role,0.0441,0.0441,0.0441,3/3,3,0,0.0,False
-Workforce,SDV CTGAN,0,department->role,0.1566,0.1566,0.1566,6/6,6,0,0.0,False
-Workforce,SDV CTGAN,0,department->work_mode,0.1362,0.1362,0.1362,6/6,6,0,0.0,False
-Workforce,SDV CTGAN,0,seniority->salary,0.4648,0.4648,0.4648,4/4,4,0,0.0,False
-Workforce,SDV CTGAN,0,work_mode->role,0.0857,0.0857,0.0857,3/3,3,0,0.0,False
-Workforce,SDV CTGAN,1,department->role,0.2093,0.2093,0.2093,6/6,6,0,0.0,False
-Workforce,SDV CTGAN,1,department->work_mode,0.0908,0.0908,0.0908,6/6,6,0,0.0,False
-Workforce,SDV CTGAN,1,seniority->salary,0.4467,0.4467,0.4467,4/4,4,0,0.0,False
-Workforce,SDV CTGAN,1,work_mode->role,0.0941,0.0941,0.0941,3/3,3,0,0.0,False
-Workforce,SDV CTGAN,2,department->role,0.2239,0.2239,0.2239,6/6,6,0,0.0,False
-Workforce,SDV CTGAN,2,department->work_mode,0.2183,0.2183,0.2183,6/6,6,0,0.0,False
-Workforce,SDV CTGAN,2,seniority->salary,0.4524,0.4524,0.4524,4/4,4,0,0.0,False
-Workforce,SDV CTGAN,2,work_mode->role,0.1143,0.1143,0.1143,3/3,3,0,0.0,False
-Workforce,SDV TVAE,0,department->role,0.2359,0.2359,0.2359,6/6,6,0,0.0,False
-Workforce,SDV TVAE,0,department->work_mode,0.233,0.233,0.233,6/6,6,0,0.0,False
-Workforce,SDV TVAE,0,seniority->salary,0.1529,0.1529,0.1529,4/4,4,0,0.0,False
-Workforce,SDV TVAE,0,work_mode->role,0.3166,0.3166,0.3166,3/3,3,0,0.0,False
-Workforce,SDV TVAE,1,department->role,0.2542,0.2542,0.2542,6/6,6,0,0.0,False
-Workforce,SDV TVAE,1,department->work_mode,0.2437,0.2437,0.2437,6/6,6,0,0.0,False
-Workforce,SDV TVAE,1,seniority->salary,0.1391,0.1391,0.1391,4/4,4,0,0.0,False
-Workforce,SDV TVAE,1,work_mode->role,0.2428,0.2428,0.2428,3/3,3,0,0.0,False
-Workforce,SDV TVAE,2,department->role,0.2237,0.2237,0.2237,6/6,6,0,0.0,False
-Workforce,SDV TVAE,2,department->work_mode,0.2479,0.2479,0.2479,6/6,6,0,0.0,False
-Workforce,SDV TVAE,2,seniority->salary,0.2053,0.2053,0.2053,4/4,4,0,0.0,False
-Workforce,SDV TVAE,2,work_mode->role,0.2931,0.2931,0.2931,3/3,3,0,0.0,False
-Credit,Independent Sampling,0,education->employment,0.0726,0.0726,0.0726,4/4,4,0,0.0,False
-Credit,Independent Sampling,0,employment->income,0.3445,0.3445,0.3445,4/4,4,0,0.0,False
-Credit,Independent Sampling,0,approved->credit_score,0.3069,0.3069,0.3069,2/2,2,0,0.0,False
-Credit,Independent Sampling,1,education->employment,0.0888,0.0888,0.0888,4/4,4,0,0.0,False
-Credit,Independent Sampling,1,employment->income,0.3366,0.3366,0.3366,4/4,4,0,0.0,False
-Credit,Independent Sampling,1,approved->credit_score,0.2916,0.2916,0.2916,2/2,2,0,0.0,False
-Credit,Independent Sampling,2,education->employment,0.0797,0.0797,0.0797,4/4,4,0,0.0,False
-Credit,Independent Sampling,2,employment->income,0.3064,0.3064,0.3064,4/4,4,0,0.0,False
-Credit,Independent Sampling,2,approved->credit_score,0.2993,0.2993,0.2993,2/2,2,0,0.0,False
+Workforce,SDV CTGAN,0,department->role,0.1424,0.1424,0.1424,6/6,6,0,0.0,False
+Workforce,SDV CTGAN,0,department->work_mode,0.2177,0.2177,0.2177,6/6,6,0,0.0,False
+Workforce,SDV CTGAN,0,seniority->salary,0.4158,0.4158,0.4158,4/4,4,0,0.0,False
+Workforce,SDV CTGAN,0,work_mode->role,0.0975,0.0975,0.0975,3/3,3,0,0.0,False
+Workforce,SDV CTGAN,1,department->role,0.155,0.155,0.155,6/6,6,0,0.0,False
+Workforce,SDV CTGAN,1,department->work_mode,0.1458,0.1458,0.1458,6/6,6,0,0.0,False
+Workforce,SDV CTGAN,1,seniority->salary,0.4074,0.4074,0.4074,4/4,4,0,0.0,False
+Workforce,SDV CTGAN,1,work_mode->role,0.1336,0.1336,0.1336,3/3,3,0,0.0,False
+Workforce,SDV CTGAN,2,department->role,0.1804,0.1804,0.1804,6/6,6,0,0.0,False
+Workforce,SDV CTGAN,2,department->work_mode,0.1587,0.1587,0.1587,6/6,6,0,0.0,False
+Workforce,SDV CTGAN,2,seniority->salary,0.4052,0.4052,0.4052,4/4,4,0,0.0,False
+Workforce,SDV CTGAN,2,work_mode->role,0.1239,0.1239,0.1239,3/3,3,0,0.0,False
+Workforce,SDV TVAE,0,department->role,0.2475,0.2475,0.2475,6/6,6,0,0.0,False
+Workforce,SDV TVAE,0,department->work_mode,0.241,0.241,0.241,6/6,6,0,0.0,False
+Workforce,SDV TVAE,0,seniority->salary,0.17,0.17,0.17,4/4,4,0,0.0,False
+Workforce,SDV TVAE,0,work_mode->role,0.3228,0.3228,0.3228,3/3,3,0,0.0,False
+Workforce,SDV TVAE,1,department->role,0.2373,0.2373,0.2373,6/6,6,0,0.0,False
+Workforce,SDV TVAE,1,department->work_mode,0.2738,0.2738,0.2738,6/6,6,0,0.0,False
+Workforce,SDV TVAE,1,seniority->salary,0.1352,0.1352,0.1352,4/4,4,0,0.0,False
+Workforce,SDV TVAE,1,work_mode->role,0.2554,0.2554,0.2554,3/3,3,0,0.0,False
+Workforce,SDV TVAE,2,department->role,0.249,0.249,0.249,6/6,6,0,0.0,False
+Workforce,SDV TVAE,2,department->work_mode,0.2857,0.2857,0.2857,6/6,6,0,0.0,False
+Workforce,SDV TVAE,2,seniority->salary,0.2113,0.2113,0.2113,4/4,4,0,0.0,False
+Workforce,SDV TVAE,2,work_mode->role,0.2506,0.2506,0.2506,3/3,3,0,0.0,False
+Credit,Independent Sampling,0,education->employment,0.0692,0.0692,0.0692,4/4,4,0,0.0,False
+Credit,Independent Sampling,0,employment->income,0.3509,0.3509,0.3509,4/4,4,0,0.0,False
+Credit,Independent Sampling,0,approved->credit_score,0.3221,0.3221,0.3221,2/2,2,0,0.0,False
+Credit,Independent Sampling,1,education->employment,0.0784,0.0784,0.0784,4/4,4,0,0.0,False
+Credit,Independent Sampling,1,employment->income,0.3308,0.3308,0.3308,4/4,4,0,0.0,False
+Credit,Independent Sampling,1,approved->credit_score,0.2952,0.2952,0.2952,2/2,2,0,0.0,False
+Credit,Independent Sampling,2,education->employment,0.0558,0.0558,0.0558,4/4,4,0,0.0,False
+Credit,Independent Sampling,2,employment->income,0.3265,0.3265,0.3265,4/4,4,0,0.0,False
+Credit,Independent Sampling,2,approved->credit_score,0.2992,0.2992,0.2992,2/2,2,0,0.0,False
 Credit,Bootstrap (rows),0,education->employment,0.0337,0.0337,0.0337,4/4,4,0,0.0,False
 Credit,Bootstrap (rows),0,employment->income,0.0853,0.0853,0.0853,4/4,4,0,0.0,False
 Credit,Bootstrap (rows),0,approved->credit_score,0.0364,0.0364,0.0364,2/2,2,0,0.0,False
@@ -89,15 +89,15 @@ Credit,Bootstrap (rows),1,approved->credit_score,0.0552,0.0552,0.0552,2/2,2,0,0.
 Credit,Bootstrap (rows),2,education->employment,0.0577,0.0577,0.0577,4/4,4,0,0.0,False
 Credit,Bootstrap (rows),2,employment->income,0.0808,0.0808,0.0808,4/4,4,0,0.0,False
 Credit,Bootstrap (rows),2,approved->credit_score,0.0439,0.0439,0.0439,2/2,2,0,0.0,False
-Credit,Caligo,0,education->employment,0.1001,0.1001,0.1001,4/4,4,0,0.0,False
-Credit,Caligo,0,employment->income,0.1358,0.1358,0.1358,4/4,4,0,0.0,False
-Credit,Caligo,0,approved->credit_score,0.0886,0.0886,0.0886,2/2,2,0,0.0,False
-Credit,Caligo,1,education->employment,0.0839,0.0839,0.0839,4/4,4,0,0.0,False
-Credit,Caligo,1,employment->income,0.1184,0.1184,0.1184,4/4,4,0,0.0,False
-Credit,Caligo,1,approved->credit_score,0.0632,0.0632,0.0632,2/2,2,0,0.0,False
-Credit,Caligo,2,education->employment,0.0605,0.0605,0.0605,4/4,4,0,0.0,False
-Credit,Caligo,2,employment->income,0.1535,0.1535,0.1535,4/4,4,0,0.0,False
-Credit,Caligo,2,approved->credit_score,0.0496,0.0496,0.0496,2/2,2,0,0.0,False
+Credit,Caligo,0,education->employment,0.094,0.094,0.094,4/4,4,0,0.0,False
+Credit,Caligo,0,employment->income,0.1115,0.1115,0.1115,4/4,4,0,0.0,False
+Credit,Caligo,0,approved->credit_score,0.0602,0.0602,0.0602,2/2,2,0,0.0,False
+Credit,Caligo,1,education->employment,0.0851,0.0851,0.0851,4/4,4,0,0.0,False
+Credit,Caligo,1,employment->income,0.119,0.119,0.119,4/4,4,0,0.0,False
+Credit,Caligo,1,approved->credit_score,0.0657,0.0657,0.0657,2/2,2,0,0.0,False
+Credit,Caligo,2,education->employment,0.0852,0.0852,0.0852,4/4,4,0,0.0,False
+Credit,Caligo,2,employment->income,0.1367,0.1367,0.1367,4/4,4,0,0.0,False
+Credit,Caligo,2,approved->credit_score,0.052,0.052,0.052,2/2,2,0,0.0,False
 Credit,SDV GaussianCopula,0,education->employment,0.0574,0.0574,0.0574,4/4,4,0,0.0,False
 Credit,SDV GaussianCopula,0,employment->income,0.3392,0.3392,0.3392,4/4,4,0,0.0,False
 Credit,SDV GaussianCopula,0,approved->credit_score,0.1687,0.1687,0.1687,2/2,2,0,0.0,False
@@ -107,33 +107,33 @@ Credit,SDV GaussianCopula,1,approved->credit_score,0.173,0.173,0.173,2/2,2,0,0.0
 Credit,SDV GaussianCopula,2,education->employment,0.0782,0.0782,0.0782,4/4,4,0,0.0,False
 Credit,SDV GaussianCopula,2,employment->income,0.3538,0.3538,0.3538,4/4,4,0,0.0,False
 Credit,SDV GaussianCopula,2,approved->credit_score,0.171,0.171,0.171,2/2,2,0,0.0,False
-Credit,SDV CTGAN,0,education->employment,0.2182,0.2182,0.2182,4/4,4,0,0.0,False
-Credit,SDV CTGAN,0,employment->income,0.1786,0.1786,0.1786,4/4,4,0,0.0,False
-Credit,SDV CTGAN,0,approved->credit_score,0.1403,0.1403,0.1403,2/2,2,0,0.0,False
-Credit,SDV CTGAN,1,education->employment,0.0894,0.0894,0.0894,4/4,4,0,0.0,False
-Credit,SDV CTGAN,1,employment->income,0.1509,0.1509,0.1509,4/4,4,0,0.0,False
-Credit,SDV CTGAN,1,approved->credit_score,0.196,0.196,0.196,2/2,2,0,0.0,False
-Credit,SDV CTGAN,2,education->employment,0.1513,0.1513,0.1513,4/4,4,0,0.0,False
-Credit,SDV CTGAN,2,employment->income,0.145,0.145,0.145,4/4,4,0,0.0,False
-Credit,SDV CTGAN,2,approved->credit_score,0.1363,0.1363,0.1363,2/2,2,0,0.0,False
-Credit,SDV TVAE,0,education->employment,0.1182,0.0591,0.5591,2/4,4,2,0.2307,True
-Credit,SDV TVAE,0,employment->income,0.2455,0.2455,0.2455,4/4,4,0,0.0,False
-Credit,SDV TVAE,0,approved->credit_score,0.1515,0.1515,0.1515,2/2,2,0,0.0,False
-Credit,SDV TVAE,1,education->employment,0.2053,0.1026,0.6026,2/4,4,2,0.2253,True
-Credit,SDV TVAE,1,employment->income,0.3971,0.3971,0.3971,4/4,4,0,0.0,False
-Credit,SDV TVAE,1,approved->credit_score,0.1332,0.1332,0.1332,2/2,2,0,0.0,False
-Credit,SDV TVAE,2,education->employment,0.1794,0.0897,0.5897,2/4,4,2,0.238,True
-Credit,SDV TVAE,2,employment->income,0.3609,0.3609,0.3609,4/4,4,0,0.0,False
-Credit,SDV TVAE,2,approved->credit_score,0.1169,0.1169,0.1169,2/2,2,0,0.0,False
-Adult,Independent Sampling,0,education->income,0.1289,0.0774,0.4774,9/15,15,6,0.076,True
-Adult,Independent Sampling,0,marital_status->income,0.1669,0.1391,0.3058,5/6,6,1,0.016,True
-Adult,Independent Sampling,0,sex->hours_per_week,0.251,0.251,0.251,2/2,2,0,0.0,False
-Adult,Independent Sampling,1,education->income,0.1867,0.1167,0.4917,10/16,16,6,0.0587,True
-Adult,Independent Sampling,1,marital_status->income,0.1525,0.1271,0.2937,5/6,6,1,0.0133,True
-Adult,Independent Sampling,1,sex->hours_per_week,0.2729,0.2729,0.2729,2/2,2,0,0.0,False
-Adult,Independent Sampling,2,education->income,0.1526,0.0915,0.4915,9/15,15,6,0.0713,True
-Adult,Independent Sampling,2,marital_status->income,0.1568,0.1306,0.2973,5/6,6,1,0.0113,True
-Adult,Independent Sampling,2,sex->hours_per_week,0.2738,0.2738,0.2738,2/2,2,0,0.0,False
+Credit,SDV CTGAN,0,education->employment,0.1083,0.1083,0.1083,4/4,4,0,0.0,False
+Credit,SDV CTGAN,0,employment->income,0.1701,0.1701,0.1701,4/4,4,0,0.0,False
+Credit,SDV CTGAN,0,approved->credit_score,0.1411,0.1411,0.1411,2/2,2,0,0.0,False
+Credit,SDV CTGAN,1,education->employment,0.0612,0.0612,0.0612,4/4,4,0,0.0,False
+Credit,SDV CTGAN,1,employment->income,0.2125,0.2125,0.2125,4/4,4,0,0.0,False
+Credit,SDV CTGAN,1,approved->credit_score,0.2069,0.2069,0.2069,2/2,2,0,0.0,False
+Credit,SDV CTGAN,2,education->employment,0.1487,0.1487,0.1487,4/4,4,0,0.0,False
+Credit,SDV CTGAN,2,employment->income,0.1528,0.1528,0.1528,4/4,4,0,0.0,False
+Credit,SDV CTGAN,2,approved->credit_score,0.1136,0.1136,0.1136,2/2,2,0,0.0,False
+Credit,SDV TVAE,0,education->employment,0.1191,0.0596,0.5596,2/4,4,2,0.2307,True
+Credit,SDV TVAE,0,employment->income,0.2757,0.2757,0.2757,4/4,4,0,0.0,False
+Credit,SDV TVAE,0,approved->credit_score,0.147,0.147,0.147,2/2,2,0,0.0,False
+Credit,SDV TVAE,1,education->employment,0.2105,0.1052,0.6052,2/4,4,2,0.2253,True
+Credit,SDV TVAE,1,employment->income,0.4105,0.4105,0.4105,4/4,4,0,0.0,False
+Credit,SDV TVAE,1,approved->credit_score,0.1381,0.1381,0.1381,2/2,2,0,0.0,False
+Credit,SDV TVAE,2,education->employment,0.1885,0.0942,0.5942,2/4,4,2,0.238,True
+Credit,SDV TVAE,2,employment->income,0.3548,0.3548,0.3548,4/4,4,0,0.0,False
+Credit,SDV TVAE,2,approved->credit_score,0.1637,0.1637,0.1637,2/2,2,0,0.0,False
+Adult,Independent Sampling,0,education->income,0.1601,0.096,0.496,9/15,15,6,0.076,True
+Adult,Independent Sampling,0,marital_status->income,0.1591,0.1326,0.2993,5/6,6,1,0.016,True
+Adult,Independent Sampling,0,sex->hours_per_week,0.2699,0.2699,0.2699,2/2,2,0,0.0,False
+Adult,Independent Sampling,1,education->income,0.2102,0.1314,0.5064,10/16,16,6,0.0587,True
+Adult,Independent Sampling,1,marital_status->income,0.2167,0.1806,0.3473,5/6,6,1,0.0133,True
+Adult,Independent Sampling,1,sex->hours_per_week,0.2809,0.2809,0.2809,2/2,2,0,0.0,False
+Adult,Independent Sampling,2,education->income,0.1452,0.0871,0.4871,9/15,15,6,0.0713,True
+Adult,Independent Sampling,2,marital_status->income,0.183,0.1525,0.3192,5/6,6,1,0.0113,True
+Adult,Independent Sampling,2,sex->hours_per_week,0.2581,0.2581,0.2581,2/2,2,0,0.0,False
 Adult,Bootstrap (rows),0,education->income,0.0499,0.0499,0.0499,15/15,15,0,0.0,False
 Adult,Bootstrap (rows),0,marital_status->income,0.0577,0.0577,0.0577,6/6,6,0,0.0,False
 Adult,Bootstrap (rows),0,sex->hours_per_week,0.0487,0.0487,0.0487,2/2,2,0,0.0,False
@@ -143,15 +143,15 @@ Adult,Bootstrap (rows),1,sex->hours_per_week,0.0377,0.0377,0.0377,2/2,2,0,0.0,Fa
 Adult,Bootstrap (rows),2,education->income,0.0363,0.0363,0.0363,15/15,15,0,0.0,False
 Adult,Bootstrap (rows),2,marital_status->income,0.039,0.039,0.039,6/6,6,0,0.0,False
 Adult,Bootstrap (rows),2,sex->hours_per_week,0.0287,0.0287,0.0287,2/2,2,0,0.0,False
-Adult,Caligo,0,education->income,0.1588,0.0953,0.4953,9/15,15,6,0.076,True
-Adult,Caligo,0,marital_status->income,0.0345,0.0288,0.1954,5/6,6,1,0.016,True
-Adult,Caligo,0,sex->hours_per_week,0.26,0.26,0.26,2/2,2,0,0.0,False
-Adult,Caligo,1,education->income,0.1882,0.1176,0.4926,10/16,16,6,0.0587,True
-Adult,Caligo,1,marital_status->income,0.0208,0.0173,0.184,5/6,6,1,0.0133,True
-Adult,Caligo,1,sex->hours_per_week,0.2803,0.2803,0.2803,2/2,2,0,0.0,False
-Adult,Caligo,2,education->income,0.1499,0.09,0.49,9/15,15,6,0.0713,True
-Adult,Caligo,2,marital_status->income,0.0379,0.0316,0.1983,5/6,6,1,0.0113,True
-Adult,Caligo,2,sex->hours_per_week,0.2807,0.2807,0.2807,2/2,2,0,0.0,False
+Adult,Caligo,0,education->income,0.1672,0.1003,0.5003,9/15,15,6,0.076,True
+Adult,Caligo,0,marital_status->income,0.0187,0.0156,0.1823,5/6,6,1,0.016,True
+Adult,Caligo,0,sex->hours_per_week,0.2589,0.2589,0.2589,2/2,2,0,0.0,False
+Adult,Caligo,1,education->income,0.186,0.1163,0.4913,10/16,16,6,0.0587,True
+Adult,Caligo,1,marital_status->income,0.0285,0.0237,0.1904,5/6,6,1,0.0133,True
+Adult,Caligo,1,sex->hours_per_week,0.2689,0.2689,0.2689,2/2,2,0,0.0,False
+Adult,Caligo,2,education->income,0.1372,0.0823,0.4823,9/15,15,6,0.0713,True
+Adult,Caligo,2,marital_status->income,0.0356,0.0297,0.1964,5/6,6,1,0.0113,True
+Adult,Caligo,2,sex->hours_per_week,0.2797,0.2797,0.2797,2/2,2,0,0.0,False
 Adult,SDV GaussianCopula,0,education->income,0.2163,0.2163,0.2163,15/15,15,0,0.0,False
 Adult,SDV GaussianCopula,0,marital_status->income,0.0992,0.0992,0.0992,6/6,6,0,0.0,False
 Adult,SDV GaussianCopula,0,sex->hours_per_week,0.236,0.236,0.236,2/2,2,0,0.0,False
@@ -161,33 +161,33 @@ Adult,SDV GaussianCopula,1,sex->hours_per_week,0.2645,0.2645,0.2645,2/2,2,0,0.0,
 Adult,SDV GaussianCopula,2,education->income,0.251,0.251,0.251,15/15,15,0,0.0,False
 Adult,SDV GaussianCopula,2,marital_status->income,0.1636,0.1636,0.1636,6/6,6,0,0.0,False
 Adult,SDV GaussianCopula,2,sex->hours_per_week,0.2658,0.2658,0.2658,2/2,2,0,0.0,False
-Adult,SDV CTGAN,0,education->income,0.1346,0.1346,0.1346,15/15,15,0,0.0,False
-Adult,SDV CTGAN,0,marital_status->income,0.0929,0.0929,0.0929,6/6,6,0,0.0,False
-Adult,SDV CTGAN,0,sex->hours_per_week,0.1454,0.1454,0.1454,2/2,2,0,0.0,False
-Adult,SDV CTGAN,1,education->income,0.0944,0.0944,0.0944,16/16,16,0,0.0,False
-Adult,SDV CTGAN,1,marital_status->income,0.0524,0.0524,0.0524,6/6,6,0,0.0,False
-Adult,SDV CTGAN,1,sex->hours_per_week,0.1101,0.1101,0.1101,2/2,2,0,0.0,False
-Adult,SDV CTGAN,2,education->income,0.083,0.083,0.083,15/15,15,0,0.0,False
-Adult,SDV CTGAN,2,marital_status->income,0.0454,0.0454,0.0454,6/6,6,0,0.0,False
-Adult,SDV CTGAN,2,sex->hours_per_week,0.1346,0.1346,0.1346,2/2,2,0,0.0,False
-Adult,SDV TVAE,0,education->income,0.0527,0.0492,0.1158,14/15,15,1,0.014,True
-Adult,SDV TVAE,0,marital_status->income,0.0526,0.0351,0.3684,4/6,6,2,0.0507,True
-Adult,SDV TVAE,0,sex->hours_per_week,0.1955,0.1955,0.1955,2/2,2,0,0.0,False
-Adult,SDV TVAE,1,education->income,0.0715,0.0581,0.2456,13/16,16,3,0.0227,True
-Adult,SDV TVAE,1,marital_status->income,0.049,0.0327,0.366,4/6,6,2,0.0493,True
-Adult,SDV TVAE,1,sex->hours_per_week,0.1896,0.1896,0.1896,2/2,2,0,0.0,False
-Adult,SDV TVAE,2,education->income,0.0998,0.0865,0.2198,13/15,15,2,0.0173,True
-Adult,SDV TVAE,2,marital_status->income,0.0699,0.0466,0.3799,4/6,6,2,0.05,True
-Adult,SDV TVAE,2,sex->hours_per_week,0.134,0.134,0.134,2/2,2,0,0.0,False
-Covtype,Independent Sampling,0,wilderness_area->cover_type,0.3337,0.3337,0.3337,4/4,4,0,0.0,False
-Covtype,Independent Sampling,0,cover_type->Elevation,0.5792,0.4137,0.6994,5/7,7,2,0.0233,True
-Covtype,Independent Sampling,0,wilderness_area->Elevation,0.431,0.431,0.431,4/4,4,0,0.0,False
-Covtype,Independent Sampling,1,wilderness_area->cover_type,0.2699,0.2699,0.2699,4/4,4,0,0.0,False
-Covtype,Independent Sampling,1,cover_type->Elevation,0.5678,0.4056,0.6913,5/7,7,2,0.0207,True
-Covtype,Independent Sampling,1,wilderness_area->Elevation,0.379,0.379,0.379,4/4,4,0,0.0,False
-Covtype,Independent Sampling,2,wilderness_area->cover_type,0.2994,0.2994,0.2994,4/4,4,0,0.0,False
-Covtype,Independent Sampling,2,cover_type->Elevation,0.5543,0.3959,0.6816,5/7,7,2,0.0173,True
-Covtype,Independent Sampling,2,wilderness_area->Elevation,0.402,0.402,0.402,4/4,4,0,0.0,False
+Adult,SDV CTGAN,0,education->income,0.1614,0.1614,0.1614,15/15,15,0,0.0,False
+Adult,SDV CTGAN,0,marital_status->income,0.0812,0.0812,0.0812,6/6,6,0,0.0,False
+Adult,SDV CTGAN,0,sex->hours_per_week,0.0728,0.0728,0.0728,2/2,2,0,0.0,False
+Adult,SDV CTGAN,1,education->income,0.111,0.111,0.111,16/16,16,0,0.0,False
+Adult,SDV CTGAN,1,marital_status->income,0.0576,0.0576,0.0576,6/6,6,0,0.0,False
+Adult,SDV CTGAN,1,sex->hours_per_week,0.1323,0.1323,0.1323,2/2,2,0,0.0,False
+Adult,SDV CTGAN,2,education->income,0.1024,0.1024,0.1024,15/15,15,0,0.0,False
+Adult,SDV CTGAN,2,marital_status->income,0.0612,0.0612,0.0612,6/6,6,0,0.0,False
+Adult,SDV CTGAN,2,sex->hours_per_week,0.0572,0.0572,0.0572,2/2,2,0,0.0,False
+Adult,SDV TVAE,0,education->income,0.0667,0.0622,0.1289,14/15,15,1,0.0033,True
+Adult,SDV TVAE,0,marital_status->income,0.0417,0.0278,0.3611,4/6,6,2,0.0507,True
+Adult,SDV TVAE,0,sex->hours_per_week,0.2046,0.2046,0.2046,2/2,2,0,0.0,False
+Adult,SDV TVAE,1,education->income,0.1214,0.0986,0.2861,13/16,16,3,0.0227,True
+Adult,SDV TVAE,1,marital_status->income,0.0606,0.0404,0.3737,4/6,6,2,0.0493,True
+Adult,SDV TVAE,1,sex->hours_per_week,0.1976,0.1976,0.1976,2/2,2,0,0.0,False
+Adult,SDV TVAE,2,education->income,0.114,0.0988,0.2321,13/15,15,2,0.0173,True
+Adult,SDV TVAE,2,marital_status->income,0.0677,0.0452,0.3785,4/6,6,2,0.05,True
+Adult,SDV TVAE,2,sex->hours_per_week,0.1268,0.1268,0.1268,2/2,2,0,0.0,False
+Covtype,Independent Sampling,0,wilderness_area->cover_type,0.3358,0.3358,0.3358,4/4,4,0,0.0,False
+Covtype,Independent Sampling,0,cover_type->Elevation,0.6071,0.4336,0.7194,5/7,7,2,0.0233,True
+Covtype,Independent Sampling,0,wilderness_area->Elevation,0.4251,0.4251,0.4251,4/4,4,0,0.0,False
+Covtype,Independent Sampling,1,wilderness_area->cover_type,0.2883,0.2883,0.2883,4/4,4,0,0.0,False
+Covtype,Independent Sampling,1,cover_type->Elevation,0.6288,0.4491,0.7349,5/7,7,2,0.0207,True
+Covtype,Independent Sampling,1,wilderness_area->Elevation,0.3868,0.3868,0.3868,4/4,4,0,0.0,False
+Covtype,Independent Sampling,2,wilderness_area->cover_type,0.294,0.294,0.294,4/4,4,0,0.0,False
+Covtype,Independent Sampling,2,cover_type->Elevation,0.5522,0.3944,0.6801,5/7,7,2,0.0173,True
+Covtype,Independent Sampling,2,wilderness_area->Elevation,0.4321,0.4321,0.4321,4/4,4,0,0.0,False
 Covtype,Bootstrap (rows),0,wilderness_area->cover_type,0.0824,0.0824,0.0824,4/4,4,0,0.0,False
 Covtype,Bootstrap (rows),0,cover_type->Elevation,0.169,0.1449,0.2877,6/7,7,1,0.0047,True
 Covtype,Bootstrap (rows),0,wilderness_area->Elevation,0.1238,0.1238,0.1238,4/4,4,0,0.0,False
@@ -197,15 +197,15 @@ Covtype,Bootstrap (rows),1,wilderness_area->Elevation,0.125,0.125,0.125,4/4,4,0,
 Covtype,Bootstrap (rows),2,wilderness_area->cover_type,0.0703,0.0703,0.0703,4/4,4,0,0.0,False
 Covtype,Bootstrap (rows),2,cover_type->Elevation,0.2276,0.2276,0.2276,7/7,7,0,0.0,False
 Covtype,Bootstrap (rows),2,wilderness_area->Elevation,0.0809,0.0809,0.0809,4/4,4,0,0.0,False
-Covtype,Caligo,0,wilderness_area->cover_type,0.1016,0.1016,0.1016,4/4,4,0,0.0,False
-Covtype,Caligo,0,cover_type->Elevation,0.1418,0.1013,0.387,5/7,7,2,0.0233,True
-Covtype,Caligo,0,wilderness_area->Elevation,0.2433,0.2433,0.2433,4/4,4,0,0.0,False
-Covtype,Caligo,1,wilderness_area->cover_type,0.083,0.083,0.083,4/4,4,0,0.0,False
-Covtype,Caligo,1,cover_type->Elevation,0.1299,0.0928,0.3785,5/7,7,2,0.0207,True
-Covtype,Caligo,1,wilderness_area->Elevation,0.2362,0.2362,0.2362,4/4,4,0,0.0,False
-Covtype,Caligo,2,wilderness_area->cover_type,0.0688,0.0688,0.0688,4/4,4,0,0.0,False
-Covtype,Caligo,2,cover_type->Elevation,0.115,0.0821,0.3678,5/7,7,2,0.0173,True
-Covtype,Caligo,2,wilderness_area->Elevation,0.2383,0.2383,0.2383,4/4,4,0,0.0,False
+Covtype,Caligo,0,wilderness_area->cover_type,0.0986,0.0986,0.0986,4/4,4,0,0.0,False
+Covtype,Caligo,0,cover_type->Elevation,0.1201,0.0858,0.3715,5/7,7,2,0.0233,True
+Covtype,Caligo,0,wilderness_area->Elevation,0.2232,0.2232,0.2232,4/4,4,0,0.0,False
+Covtype,Caligo,1,wilderness_area->cover_type,0.0839,0.0839,0.0839,4/4,4,0,0.0,False
+Covtype,Caligo,1,cover_type->Elevation,0.1023,0.0731,0.3588,5/7,7,2,0.0207,True
+Covtype,Caligo,1,wilderness_area->Elevation,0.2415,0.2415,0.2415,4/4,4,0,0.0,False
+Covtype,Caligo,2,wilderness_area->cover_type,0.1047,0.1047,0.1047,4/4,4,0,0.0,False
+Covtype,Caligo,2,cover_type->Elevation,0.1442,0.103,0.3887,5/7,7,2,0.0173,True
+Covtype,Caligo,2,wilderness_area->Elevation,0.2038,0.2038,0.2038,4/4,4,0,0.0,False
 Covtype,SDV GaussianCopula,0,wilderness_area->cover_type,0.3465,0.3465,0.3465,4/4,4,0,0.0,False
 Covtype,SDV GaussianCopula,0,cover_type->Elevation,0.6787,0.6787,0.6787,7/7,7,0,0.0,False
 Covtype,SDV GaussianCopula,0,wilderness_area->Elevation,0.4134,0.4134,0.4134,4/4,4,0,0.0,False
@@ -215,21 +215,21 @@ Covtype,SDV GaussianCopula,1,wilderness_area->Elevation,0.4241,0.4241,0.4241,4/4
 Covtype,SDV GaussianCopula,2,wilderness_area->cover_type,0.3114,0.3114,0.3114,4/4,4,0,0.0,False
 Covtype,SDV GaussianCopula,2,cover_type->Elevation,0.5461,0.4681,0.6109,6/7,7,1,0.0033,True
 Covtype,SDV GaussianCopula,2,wilderness_area->Elevation,0.4319,0.4319,0.4319,4/4,4,0,0.0,False
-Covtype,SDV CTGAN,0,wilderness_area->cover_type,0.1907,0.1907,0.1907,4/4,4,0,0.0,False
-Covtype,SDV CTGAN,0,cover_type->Elevation,0.4461,0.4461,0.4461,7/7,7,0,0.0,False
-Covtype,SDV CTGAN,0,wilderness_area->Elevation,0.3501,0.3501,0.3501,4/4,4,0,0.0,False
-Covtype,SDV CTGAN,1,wilderness_area->cover_type,0.2095,0.2095,0.2095,4/4,4,0,0.0,False
-Covtype,SDV CTGAN,1,cover_type->Elevation,0.3234,0.3234,0.3234,7/7,7,0,0.0,False
-Covtype,SDV CTGAN,1,wilderness_area->Elevation,0.1652,0.1652,0.1652,4/4,4,0,0.0,False
-Covtype,SDV CTGAN,2,wilderness_area->cover_type,0.1871,0.1871,0.1871,4/4,4,0,0.0,False
-Covtype,SDV CTGAN,2,cover_type->Elevation,0.4363,0.4363,0.4363,7/7,7,0,0.0,False
-Covtype,SDV CTGAN,2,wilderness_area->Elevation,0.2378,0.2378,0.2378,4/4,4,0,0.0,False
-Covtype,SDV TVAE,0,wilderness_area->cover_type,0.2034,0.2034,0.2034,4/4,4,0,0.0,False
-Covtype,SDV TVAE,0,cover_type->Elevation,0.2026,0.1447,0.4304,5/7,7,2,0.0233,True
-Covtype,SDV TVAE,0,wilderness_area->Elevation,0.2504,0.2504,0.2504,4/4,4,0,0.0,False
-Covtype,SDV TVAE,1,wilderness_area->cover_type,0.211,0.211,0.211,4/4,4,0,0.0,False
-Covtype,SDV TVAE,1,cover_type->Elevation,0.1681,0.1201,0.4058,5/7,7,2,0.0207,True
-Covtype,SDV TVAE,1,wilderness_area->Elevation,0.2277,0.2277,0.2277,4/4,4,0,0.0,False
-Covtype,SDV TVAE,2,wilderness_area->cover_type,0.2522,0.2522,0.2522,4/4,4,0,0.0,False
-Covtype,SDV TVAE,2,cover_type->Elevation,0.2309,0.1649,0.4506,5/7,7,2,0.0173,True
-Covtype,SDV TVAE,2,wilderness_area->Elevation,0.2488,0.2488,0.2488,4/4,4,0,0.0,False
+Covtype,SDV CTGAN,0,wilderness_area->cover_type,0.2073,0.2073,0.2073,4/4,4,0,0.0,False
+Covtype,SDV CTGAN,0,cover_type->Elevation,0.4965,0.4965,0.4965,7/7,7,0,0.0,False
+Covtype,SDV CTGAN,0,wilderness_area->Elevation,0.3156,0.3156,0.3156,4/4,4,0,0.0,False
+Covtype,SDV CTGAN,1,wilderness_area->cover_type,0.2235,0.2235,0.2235,4/4,4,0,0.0,False
+Covtype,SDV CTGAN,1,cover_type->Elevation,0.4369,0.4369,0.4369,7/7,7,0,0.0,False
+Covtype,SDV CTGAN,1,wilderness_area->Elevation,0.3062,0.3062,0.3062,4/4,4,0,0.0,False
+Covtype,SDV CTGAN,2,wilderness_area->cover_type,0.1899,0.1899,0.1899,4/4,4,0,0.0,False
+Covtype,SDV CTGAN,2,cover_type->Elevation,0.4604,0.4604,0.4604,7/7,7,0,0.0,False
+Covtype,SDV CTGAN,2,wilderness_area->Elevation,0.2804,0.2804,0.2804,4/4,4,0,0.0,False
+Covtype,SDV TVAE,0,wilderness_area->cover_type,0.2046,0.1534,0.4034,3/4,4,1,0.036,True
+Covtype,SDV TVAE,0,cover_type->Elevation,0.2105,0.1504,0.4361,5/7,7,2,0.0233,True
+Covtype,SDV TVAE,0,wilderness_area->Elevation,0.1667,0.125,0.375,3/4,4,1,0.036,True
+Covtype,SDV TVAE,1,wilderness_area->cover_type,0.2854,0.2854,0.2854,4/4,4,0,0.0,False
+Covtype,SDV TVAE,1,cover_type->Elevation,0.114,0.0814,0.3671,5/7,7,2,0.0207,True
+Covtype,SDV TVAE,1,wilderness_area->Elevation,0.2513,0.2513,0.2513,4/4,4,0,0.0,False
+Covtype,SDV TVAE,2,wilderness_area->cover_type,0.2442,0.2442,0.2442,4/4,4,0,0.0,False
+Covtype,SDV TVAE,2,cover_type->Elevation,0.2165,0.1546,0.4403,5/7,7,2,0.0173,True
+Covtype,SDV TVAE,2,wilderness_area->Elevation,0.2619,0.2619,0.2619,4/4,4,0,0.0,False

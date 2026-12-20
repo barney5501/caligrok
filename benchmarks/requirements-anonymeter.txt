@@ -1,0 +1,8 @@
+# Isolated benchmark adapter, tested with Python 3.12
+anonymeter==1.1.0
+numpy==1.26.4
+pandas==3.0.6
+polars==1.31.0
+pyarrow==21.0.0
+scipy==1.17.1
+scikit-learn==1.10.0

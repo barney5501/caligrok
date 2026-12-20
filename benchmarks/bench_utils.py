@@ -659,6 +659,11 @@ def threshold_table(df: pd.DataFrame, group_col: str) -> pd.DataFrame:
             insuff = bool(insuff_col[idx]) if m == "cond_error" else False
             if v is None or (isinstance(v, float) and np.isnan(v)):
                 cells.append("N/A (0 attempts)" if m == "singling_out" else "N/A")
+            elif m == "singling_out":
+                row = df.iloc[idx]
+                detail = (f"{int(row.valid_singling_out_splits)}/{int(row.splits)} splits, "
+                          f"n={int(row.singling_out_n)}") if "splits" in row else "see counts"
+                cells.append(f"{v:.3f} ({detail}, diagnostic)")
             elif insuff:
                 cells.append(f"{v:.3f} ✗ (missing grp)")
             else:
@@ -767,7 +772,7 @@ class SDVBaseline:
         np.random.seed(seed)
         torch.manual_seed(seed)
         # SDV 2.2.0 fixes its internal RNG after fit(); _set_random_state(seed) ensures
-        # genuinely independent draws across seeds and exact replay on the same seed (P0.3).
+        # distinct draws across seeds and exact replay on the same seed (P0.3).
         self.model._set_random_state(seed)
         out = self.model.sample(n)["table"]
         rows = out.to_dict(orient="records")
