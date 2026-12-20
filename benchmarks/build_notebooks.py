@@ -71,7 +71,7 @@ specification (*מסמך איפיון 10.12*) on a controlled reference dataset 
 
 1. **Marginal & multivariate fidelity** (KS, TVD, Correlation Matrix Error, reference-fixed Conditional Distribution Error with explicit missing-support flags, and fixed 2% / [2nd, 98th] Coverage).
 2. **Paired multi-split dependency ablation** (5 paired train/holdout splits, reporting per-group counts and skipped mass).
-3. **Privacy–utility trade-off** across the bundled profiles (`fidelity`, `balanced`, `privacy`), separating **output privacy** (full-reference + equal-size calibrated DCR, Anonymeter-style attack counts/controls with Wilson 95% CIs, and known positive/negative controls) from **portable-model TOML artifact disclosure** (direct checks for source names and emails).
+3. **Privacy–utility trade-off** across the bundled profiles (`fidelity`, `balanced`, `privacy`), separating **output privacy** (full-reference + equal-size calibrated DCR, legacy singling-out counts/controls with Wilson 95% CIs, and known positive/negative controls) from **portable-model TOML artifact disclosure** (direct checks for source names and emails).
 4. **Determinism & stateless record-by-ID generation** (all 2,000 IDs in random order across a fresh Python process, plus canonical-byte equivalence).
 5. **Scalability & peak memory** from $10^3$ to $10^5$ rows, with explicit raw-CSV vs. parameter-artifact size ratios.
 6. **Relational integrity and the small lookup-table effect** (6-row `departments` table).
@@ -108,7 +108,7 @@ train, holdout = bu.split_train_holdout(source, holdout_fraction=0.30, seed=bu.M
 CONT, CAT = bu.infer_columns(train)
 RELATIONS = [("department", "role", "cat"), ("department", "work_mode", "cat"), ("seniority", "salary", "cont")]
 
-model, fit_s = bu.fit_caligo(train, profile="balanced", model_id="workforce_bench")
+model, fit_s = bu.fit_caligo(train, profile="balanced", model_id="workforce_bench", seed=bu.MASTER_SEED)
 syn, gen_s = bu.sample_caligo(model, n=len(holdout), seed=42)
 print(f"Workforce full workflow (with PII masking): fit {fit_s*1000:.0f} ms | gen {len(syn)} rows in {gen_s*1000:.0f} ms "
       f"({len(syn)/gen_s:,.0f} rows/s) | TOML {bu.artifact_bytes(model)/1024:.1f} KiB")
@@ -183,7 +183,7 @@ splits = bu.make_paired_splits(source, n_splits=5, holdout_fraction=0.30, base_s
 abl_rows = []
 group_rows = []
 for k, (sp_seed, tr_k, ho_k) in enumerate(splits):
-    m_k, _ = bu.fit_caligo(tr_k, profile="balanced", model_id=f"wf_s{k}")
+    m_k, _ = bu.fit_caligo(tr_k, profile="balanced", model_id=f"wf_s{k}", seed=sp_seed + 11)
     mi_k = bu.independent_model(m_k)
     s_cal, _ = bu.sample_caligo(m_k, len(ho_k), seed=100 + k)
     s_ind, _ = bu.sample_caligo(mi_k, len(ho_k), seed=100 + k)
@@ -226,12 +226,9 @@ md(r'''
 
 We explicitly distinguish two layers of privacy:
 1. **Output privacy** (what an attacker can learn from generated records): Exact Match Rate,
-   full-reference & equal-size DCR, outlier/rare-combination leakage, and Anonymeter-style
-   Singling-Out and Attribute Inference attacks (with attack counts, denominators, holdout control
-   rates, and Wilson 95% CIs). *Note:* the `anonymeter==1.1.0` package could not be installed into
-   this environment because it pins `numpy<2` (`1.26.4`), conflicting with our NumPy 2.5.5 / Pandas 3.1 /
-   SDV 2.2 stack; we therefore implement the same train-vs-holdout attack formulation directly and
-   validate it against positive (Bootstrap) and negative (independent ground-truth) controls.
+   full-reference & equal-size DCR, outlier/rare-combination leakage, and a legacy
+   singling-out diagnostic with holdout controls. For inference, linkability and calibrated
+   singling out, see Notebook 03, which uses a separate Anonymeter environment.
 2. **Portable-model artifact disclosure** (what is stored inside `.caligo.toml`): direct string checks
    confirming zero source `full_name` and zero source `email` values appear in the exported TOML.
 
@@ -244,7 +241,7 @@ code(r'''
 SEEDS = [11, 22, 33, 44, 55]
 prof_rows, toml_audits, attack_rows, outlier_detail_rows = [], [], [], []
 for prof in bu.PROFILES:
-    mp, _ = bu.fit_caligo(train, profile=prof, model_id=f"workforce_{prof}")
+    mp, _ = bu.fit_caligo(train, profile=prof, model_id=f"workforce_{prof}", seed=bu.MASTER_SEED)
     toml_audits.append({"profile": prof, **bu.check_toml_disclosure(mp, train)})
     per_seed = []
     for sd in SEEDS:
@@ -307,7 +304,7 @@ toml_df = pd.DataFrame(toml_audits)
 display(toml_df)
 assert toml_df["clean"].all()
 
-display(Markdown("**Empirical attack counts & control rates (Singling-Out + Attribute Inference):**"))
+display(Markdown("**Empirical attack counts & control rates (legacy singling out only, see NB3 for inference):**"))
 atk_df = pd.DataFrame(attack_rows)
 display(atk_df.round(4))
 atk_df.round(4).to_csv(RESULTS / "nb1_privacy_attacks.csv", index=False)
@@ -403,13 +400,13 @@ sizes = [1_000, 5_000, 10_000, 50_000, 100_000]
 scale_rows = []
 for n in sizes:
     data_n = bu.make_workforce_dataset(n, seed=bu.MASTER_SEED + n)
-    m_n, t_fit = bu.fit_caligo(data_n, "balanced", model_id=f"scale_{n}")
+    m_n, t_fit = bu.fit_caligo(data_n, "balanced", model_id=f"scale_{n}", seed=bu.MASTER_SEED)
     _, t_gen = bu.sample_caligo(m_n, n, seed=1)
 
     # Full-size memory measurements at exact row count n (P2-A: no 10k cap!)
     gc.collect()
     tracemalloc.start()
-    m_mem, _ = bu.fit_caligo(data_n, "balanced", model_id=f"mem_{n}")
+    m_mem, _ = bu.fit_caligo(data_n, "balanced", model_id=f"mem_{n}", seed=bu.MASTER_SEED)
     _, peak_fit_py = tracemalloc.get_traced_memory()
     tracemalloc.stop()
     rss_after_fit = proc.memory_info().rss
@@ -466,7 +463,7 @@ from caligo.analyzer.learner import learn_portable_model
 from caligo.evaluation.evaluator import evaluate_model_and_data
 
 demo_src = build_demo_source_dataset(2000, seed=9)
-demo_model = learn_portable_model(demo_src, model_id="demo_relational")
+demo_model = learn_portable_model(demo_src, model_id="demo_relational", seed=bu.MASTER_SEED)
 demo_out = generate_dataset(demo_model, GenerationPolicy(seed=42))["data"]
 demo_rep = evaluate_model_and_data(demo_model, synthetic_data=demo_out, source_data=demo_src, seed=42)
 display(pd.DataFrame(demo_rep["cards"]).query("category == 'correctness'")[["metric", "value", "threshold", "status"]])
@@ -522,7 +519,7 @@ control across **four** datasets and **3 paired train/holdout splits** each:
 * **P1.1:** Identical analytical columns fed to Caligo and SDV; paired splits; pairwise complete-case correlations; identical stage timing (including output conversion to records).
 * **P1.3 & P2:** Business-rule agreement checks (Workforce & Credit) and raw-metric ± SD plots replacing radar/composite plots. Deep-model conclusions are strictly scoped to the 300-epoch CPU settings tested.
 '''),
-md("## 1. Setup & SDV sampling independence verification (P0.3)"),
+md("## 1. Setup & SDV sample replay verification (P0.3)"),
 code(SETUP_IMPORTS + r'''
 import os
 os.environ.setdefault("OMP_NUM_THREADS", "4")
@@ -649,7 +646,7 @@ records, samples, per_rel_rows, per_grp_rows, neg_ctrl_rows, thresh_sens_rows, o
 caligo_cache = {}
 for ds_name, ds in DATASETS.items():
     for sp_idx, (sp_seed, tr_k, ho_k) in enumerate(ds["splits"]):
-        caligo_cache[(ds_name, sp_idx)] = bu.fit_caligo(tr_k, "balanced", model_id=f"cmp_{ds_name.lower()}_s{sp_idx}")
+        caligo_cache[(ds_name, sp_idx)] = bu.fit_caligo(tr_k, "balanced", model_id=f"cmp_{ds_name.lower()}_s{sp_idx}", seed=sp_seed + 11)
 
 for ds_name, ds in DATASETS.items():
     cont_d, cat_d = bu.infer_columns(ds["rows"])
@@ -658,7 +655,11 @@ for ds_name, ds in DATASETS.items():
             fit_seed = sp_seed + 11
             draw_seed = sp_seed + 101 + sp_idx
             res, syn = run_one(method, ds_name, tr_k, ho_k, ds["relations"], fit_seed, draw_seed, shared_caligo=caligo_cache[(ds_name, sp_idx)])
-            records.append({"dataset": ds_name, "method": method, "split": sp_idx, **res})
+            natural = bu.compute_exact_match_rate(tr_k, ho_k, exclude_keys={"id", "full_name", "email"})["rate"]
+            records.append({"dataset": ds_name, "method": method, "split": sp_idx,
+                            "fit_seed": fit_seed if method != "Bootstrap (rows)" else None,
+                            "draw_seed": draw_seed, "natural_overlap": natural,
+                            "overlap_delta": res["exact_match"] - natural, **res})
             if sp_idx == 0:
                 samples[(ds_name, method)] = syn
 
@@ -709,6 +710,10 @@ for ds_name, ds in DATASETS.items():
         print(f"done: {ds_name:10s} {method}")
 
 runs = pd.DataFrame(records)
+runs["utility_pass"] = (
+    (runs[["ks", "tvd", "corr_error"]] <= 0.10).all(axis=1)
+    & (runs.cond_error <= 0.15) & ~runs.cond_insufficient_support & (runs.coverage >= 0.95)
+)
 runs.round(4).to_csv(RESULTS / "nb2_baseline_runs.csv", index=False)
 per_rel_df = pd.DataFrame(per_rel_rows)
 per_rel_df.round(4).to_csv(RESULTS / "nb2_per_relation_cond.csv", index=False)
@@ -732,6 +737,11 @@ mean_tbl = runs.groupby(["dataset", "method"], observed=True)[METRIC_COLS].mean(
 insuff_tbl = runs.groupby(["dataset", "method"], observed=True)["cond_insufficient_support"].any().reset_index()
 valid_so_tbl = runs.groupby(["dataset", "method"], observed=True)["singling_out"].count().rename("valid_singling_out_splits").reset_index()
 mean_tbl = mean_tbl.merge(insuff_tbl, on=["dataset", "method"]).merge(valid_so_tbl, on=["dataset", "method"])
+counts = runs.groupby(["dataset", "method"]).agg(
+    splits=("split", "size"), singling_out_n=("singling_out_n", "sum"),
+    utility_passes=("utility_pass", "sum")).reset_index()
+mean_tbl = mean_tbl.merge(counts, on=["dataset", "method"])
+display(counts[["dataset", "method", "utility_passes", "splits"]])
 mean_tbl["method"] = pd.Categorical(mean_tbl["method"], METHODS, ordered=True)
 mean_tbl = mean_tbl.sort_values(["dataset", "method"]).reset_index(drop=True)
 mean_tbl.round(4).to_csv(RESULTS / "nb2_baseline_summary.csv", index=False)
@@ -811,9 +821,9 @@ md("## 5. Per-relationship conditional errors (P0.2) and domain business-rule ut
 code(r'''
 display(Markdown("**Missing-support flags (P0.2) — any method that dropped a reference-eligible group ($n_{\\text{ref}} \\ge 5, n_{\\text{syn}} < 5$):**"))
 flagged = per_rel_df[per_rel_df["insufficient_support"]]
-display(flagged if len(flagged) else pd.DataFrame([{"note": "No method dropped an eligible reference group on Split 0."}]))
+display(flagged if len(flagged) else pd.DataFrame([{"note": "No method dropped an eligible reference group on any split."}]))
 
-display(Markdown("**Per-relationship conditional errors (Split 0):**"))
+display(Markdown("**Per-relationship conditional errors (mean across splits):**"))
 piv = per_rel_df.pivot_table(index=["dataset", "relation"], columns="method", values="mean_error")[METHODS]
 display(piv.round(3))
 
@@ -916,29 +926,35 @@ c_m_con.entities["records"].constraints.append(
     "(approved == 'yes') == (credit_score > 640 and debt_ratio < 0.45 and income > 25000)"
 )
 c_m_con.model_digest = c_m_con.compute_digest()
-syn_con, _ = bu.sample_caligo(c_m_con, len(DATASETS["Credit"]["splits"][0][2]), seed=bu.MASTER_SEED + 101)
-con_rate = bu.check_business_rules("Credit", syn_con)["credit_approval_rule"]
-print(f"P1-D Credit rule compliance — unconstrained Learn mode: {rule_df[(rule_df.dataset=='Credit') & (rule_df.method=='Caligo')]['agreement_mean'].iloc[0]:.4f} | with explicit hard constraint: {con_rate:.4f}")
+sd, tr, ho = DATASETS["Credit"]["splits"][0]
+paired = []
+for arm, model in [("learned", c_m), ("constrained", c_m_con)]:
+    release, elapsed = bu.sample_caligo(model, len(ho), sd + 101)
+    metrics = bu.evaluate_tables(tr, ho, release, DATASETS["Credit"]["relations"])
+    paired.append({"arm": arm, "split": 0, "seed": sd + 101, "n": len(ho),
+                   **bu.check_business_rules("Credit", release),
+                   **{key: metrics[key] for key in ("ks", "tvd", "corr_error", "cond_error",
+                                                   "cond_insufficient_support", "coverage")},
+                   "rows_per_s": len(ho) / elapsed})
+constraint_results = pd.DataFrame(paired)
+constraint_results.to_csv(RESULTS / "nb2_credit_constraint.csv", index=False)
+display(constraint_results.round(4))
 '''),
 
 md(r'''
 ## 6. Key takeaways and revised conclusions
 
-* **Controlled vs. public datasets:** On Workforce, Credit, and public **Adult** / **Covtype**,
-  no single synthesizer dominates every metric. Caligo's explicit CPT + conditional-distribution
-  modeling consistently improves **conditional error** over SDV GaussianCopula and Independent
-  Sampling, while SDV GaussianCopula can achieve lower continuous correlation error on strongly
-  coupled continuous tables (e.g. Credit, Covtype) and much higher vectorized generation throughput.
-* **P0.1 (DCR):** With full-reference evaluation, Bootstrap yields `DCR = 0.0` as mathematically
-  required. Equal-size calibration ($n = n_{\text{holdout}}$) removes the 70/30 size artifact that
-  otherwise depresses full-reference DCR for non-memorizing models.
-* **P0.2 (Conditional groups):** Fixing eligible groups from the reference exposes where deep models
-  (especially TVAE) drop rare categories and previously benefited from silent group omission.
-* **P0.3 (SDV seeding):** Seeding via `_set_random_state(seed)` produces genuinely independent draws
-  across splits (3/3 distinct hashes) and exact replay on the same seed.
-* **P1.3 (Business rules):** In Learn mode (no hand-written constraints), all statistical and deep
-  synthesizers violate deterministic multi-column rules to some degree — motivating Caligo's
-  declarative hard-constraint support (`experience_years <= age - 18`) in Design/hybrid workflows.
+* Count joint utility passes on individual splits. Missing support prevents a pass. The
+  Adult conditional-error bounds overlap for Caligo and GaussianCopula. Inspect per-column
+  KS on capital_gain and the class support before ranking models. Distinct hashes demonstrate
+  variation, and same-seed replay checks repeatability. Neither proves independence.
+* The 0.90 threshold applies to full DCR only. Reference sizes affect it. Equal-size DCR
+  is diagnostic and can miss partial copying. Read exact matches against natural holdout
+  overlap, especially on Adult. Use NB3 for attack sensitivity.
+* Generation throughput and fit cost are separate measurements. Compare the current timing
+  rows, which are hardware- and load-dependent. Credit rule enforcement is compared on
+  split 0 only: same fit and seed, but different model digests select different PRNG streams. The draws are unpaired,
+  so the observed differences include sampling variation.
 * **Deep-model scope:** CTGAN and TVAE results apply strictly to their default 300-epoch CPU settings.
 '''),
 ]

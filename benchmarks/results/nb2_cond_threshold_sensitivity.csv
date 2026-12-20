@@ -1,13 +1,13 @@
 dataset,method,split,min_group_rows,cond_error_scored,sensitivity_bound_lo,sensitivity_bound_hi,any_missing_group
-Workforce,Independent Sampling,0,5,0.2511,0.2511,0.2511,False
-Workforce,Independent Sampling,0,10,0.2511,0.2511,0.2511,False
-Workforce,Independent Sampling,0,15,0.2511,0.2511,0.2511,False
-Workforce,Independent Sampling,1,5,0.2674,0.2674,0.2674,False
-Workforce,Independent Sampling,1,10,0.2674,0.2674,0.2674,False
-Workforce,Independent Sampling,1,15,0.2674,0.2674,0.2674,False
-Workforce,Independent Sampling,2,5,0.265,0.265,0.265,False
-Workforce,Independent Sampling,2,10,0.265,0.265,0.265,False
-Workforce,Independent Sampling,2,15,0.265,0.265,0.265,False
+Workforce,Independent Sampling,0,5,0.2515,0.2515,0.2515,False
+Workforce,Independent Sampling,0,10,0.2515,0.2515,0.2515,False
+Workforce,Independent Sampling,0,15,0.2515,0.2515,0.2515,False
+Workforce,Independent Sampling,1,5,0.281,0.281,0.281,False
+Workforce,Independent Sampling,1,10,0.281,0.281,0.281,False
+Workforce,Independent Sampling,1,15,0.281,0.281,0.281,False
+Workforce,Independent Sampling,2,5,0.2551,0.2551,0.2551,False
+Workforce,Independent Sampling,2,10,0.2551,0.2551,0.2551,False
+Workforce,Independent Sampling,2,15,0.2551,0.2551,0.2551,False
 Workforce,Bootstrap (rows),0,5,0.0528,0.0528,0.0528,False
 Workforce,Bootstrap (rows),0,10,0.0528,0.0528,0.0528,False
 Workforce,Bootstrap (rows),0,15,0.0528,0.0528,0.0528,False
@@ -17,15 +17,15 @@ Workforce,Bootstrap (rows),1,15,0.0534,0.0534,0.0534,False
 Workforce,Bootstrap (rows),2,5,0.056,0.056,0.056,False
 Workforce,Bootstrap (rows),2,10,0.056,0.056,0.056,False
 Workforce,Bootstrap (rows),2,15,0.056,0.056,0.056,False
-Workforce,Caligo,0,5,0.0513,0.0513,0.0513,False
-Workforce,Caligo,0,10,0.0513,0.0513,0.0513,False
-Workforce,Caligo,0,15,0.0513,0.0513,0.0513,False
-Workforce,Caligo,1,5,0.0577,0.0577,0.0577,False
-Workforce,Caligo,1,10,0.0577,0.0577,0.0577,False
-Workforce,Caligo,1,15,0.0577,0.0577,0.0577,False
-Workforce,Caligo,2,5,0.0522,0.0522,0.0522,False
-Workforce,Caligo,2,10,0.0522,0.0522,0.0522,False
-Workforce,Caligo,2,15,0.0522,0.0522,0.0522,False
+Workforce,Caligo,0,5,0.0522,0.0522,0.0522,False
+Workforce,Caligo,0,10,0.0522,0.0522,0.0522,False
+Workforce,Caligo,0,15,0.0522,0.0522,0.0522,False
+Workforce,Caligo,1,5,0.0573,0.0573,0.0573,False
+Workforce,Caligo,1,10,0.0573,0.0573,0.0573,False
+Workforce,Caligo,1,15,0.0573,0.0573,0.0573,False
+Workforce,Caligo,2,5,0.0505,0.0505,0.0505,False
+Workforce,Caligo,2,10,0.0505,0.0505,0.0505,False
+Workforce,Caligo,2,15,0.0505,0.0505,0.0505,False
 Workforce,SDV GaussianCopula,0,5,0.2548,0.2548,0.2548,False
 Workforce,SDV GaussianCopula,0,10,0.2548,0.2548,0.2548,False
 Workforce,SDV GaussianCopula,0,15,0.2548,0.2548,0.2548,False
@@ -35,33 +35,33 @@ Workforce,SDV GaussianCopula,1,15,0.2753,0.2753,0.2753,False
 Workforce,SDV GaussianCopula,2,5,0.2392,0.2392,0.2392,False
 Workforce,SDV GaussianCopula,2,10,0.2392,0.2392,0.2392,False
 Workforce,SDV GaussianCopula,2,15,0.2392,0.2392,0.2392,False
-Workforce,SDV CTGAN,0,5,0.2108,0.2108,0.2108,False
-Workforce,SDV CTGAN,0,10,0.2108,0.2108,0.2108,False
-Workforce,SDV CTGAN,0,15,0.2108,0.2108,0.2108,False
-Workforce,SDV CTGAN,1,5,0.2102,0.2102,0.2102,False
-Workforce,SDV CTGAN,1,10,0.2102,0.2102,0.2102,False
-Workforce,SDV CTGAN,1,15,0.2102,0.2102,0.2102,False
-Workforce,SDV CTGAN,2,5,0.2522,0.2522,0.2522,False
-Workforce,SDV CTGAN,2,10,0.2522,0.2522,0.2522,False
-Workforce,SDV CTGAN,2,15,0.2522,0.2522,0.2522,False
-Workforce,SDV TVAE,0,5,0.2346,0.2346,0.2346,False
-Workforce,SDV TVAE,0,10,0.2346,0.2346,0.2346,False
-Workforce,SDV TVAE,0,15,0.2346,0.2346,0.2346,False
-Workforce,SDV TVAE,1,5,0.2199,0.2199,0.2199,False
-Workforce,SDV TVAE,1,10,0.2199,0.2199,0.2199,False
-Workforce,SDV TVAE,1,15,0.2199,0.2199,0.2199,False
-Workforce,SDV TVAE,2,5,0.2425,0.2425,0.2425,False
-Workforce,SDV TVAE,2,10,0.2425,0.2425,0.2425,False
-Workforce,SDV TVAE,2,15,0.2425,0.2425,0.2425,False
-Credit,Independent Sampling,0,5,0.2413,0.2413,0.2413,False
-Credit,Independent Sampling,0,10,0.2413,0.2413,0.2413,False
-Credit,Independent Sampling,0,15,0.2413,0.2413,0.2413,False
-Credit,Independent Sampling,1,5,0.239,0.239,0.239,False
-Credit,Independent Sampling,1,10,0.239,0.239,0.239,False
-Credit,Independent Sampling,1,15,0.239,0.239,0.239,False
-Credit,Independent Sampling,2,5,0.2285,0.2285,0.2285,False
-Credit,Independent Sampling,2,10,0.2285,0.2285,0.2285,False
-Credit,Independent Sampling,2,15,0.2285,0.2285,0.2285,False
+Workforce,SDV CTGAN,0,5,0.2183,0.2183,0.2183,False
+Workforce,SDV CTGAN,0,10,0.2183,0.2183,0.2183,False
+Workforce,SDV CTGAN,0,15,0.2183,0.2183,0.2183,False
+Workforce,SDV CTGAN,1,5,0.2104,0.2104,0.2104,False
+Workforce,SDV CTGAN,1,10,0.2104,0.2104,0.2104,False
+Workforce,SDV CTGAN,1,15,0.2104,0.2104,0.2104,False
+Workforce,SDV CTGAN,2,5,0.217,0.217,0.217,False
+Workforce,SDV CTGAN,2,10,0.217,0.217,0.217,False
+Workforce,SDV CTGAN,2,15,0.217,0.217,0.217,False
+Workforce,SDV TVAE,0,5,0.2453,0.2453,0.2453,False
+Workforce,SDV TVAE,0,10,0.2453,0.2453,0.2453,False
+Workforce,SDV TVAE,0,15,0.2453,0.2453,0.2453,False
+Workforce,SDV TVAE,1,5,0.2254,0.2254,0.2254,False
+Workforce,SDV TVAE,1,10,0.2254,0.2254,0.2254,False
+Workforce,SDV TVAE,1,15,0.2277,0.206,0.2894,True
+Workforce,SDV TVAE,2,5,0.2492,0.2492,0.2492,False
+Workforce,SDV TVAE,2,10,0.2492,0.2492,0.2492,False
+Workforce,SDV TVAE,2,15,0.2492,0.2492,0.2492,False
+Credit,Independent Sampling,0,5,0.2474,0.2474,0.2474,False
+Credit,Independent Sampling,0,10,0.2474,0.2474,0.2474,False
+Credit,Independent Sampling,0,15,0.2474,0.2474,0.2474,False
+Credit,Independent Sampling,1,5,0.2348,0.2348,0.2348,False
+Credit,Independent Sampling,1,10,0.2348,0.2348,0.2348,False
+Credit,Independent Sampling,1,15,0.2348,0.2348,0.2348,False
+Credit,Independent Sampling,2,5,0.2271,0.2271,0.2271,False
+Credit,Independent Sampling,2,10,0.2271,0.2271,0.2271,False
+Credit,Independent Sampling,2,15,0.2271,0.2271,0.2271,False
 Credit,Bootstrap (rows),0,5,0.0518,0.0518,0.0518,False
 Credit,Bootstrap (rows),0,10,0.0518,0.0518,0.0518,False
 Credit,Bootstrap (rows),0,15,0.0518,0.0518,0.0518,False
@@ -71,15 +71,15 @@ Credit,Bootstrap (rows),1,15,0.0617,0.0617,0.0617,False
 Credit,Bootstrap (rows),2,5,0.0608,0.0608,0.0608,False
 Credit,Bootstrap (rows),2,10,0.0608,0.0608,0.0608,False
 Credit,Bootstrap (rows),2,15,0.0608,0.0608,0.0608,False
-Credit,Caligo,0,5,0.1082,0.1082,0.1082,False
-Credit,Caligo,0,10,0.1082,0.1082,0.1082,False
-Credit,Caligo,0,15,0.1082,0.1082,0.1082,False
-Credit,Caligo,1,5,0.0885,0.0885,0.0885,False
-Credit,Caligo,1,10,0.0885,0.0885,0.0885,False
-Credit,Caligo,1,15,0.0885,0.0885,0.0885,False
-Credit,Caligo,2,5,0.0879,0.0879,0.0879,False
-Credit,Caligo,2,10,0.0879,0.0879,0.0879,False
-Credit,Caligo,2,15,0.0879,0.0879,0.0879,False
+Credit,Caligo,0,5,0.0885,0.0885,0.0885,False
+Credit,Caligo,0,10,0.0885,0.0885,0.0885,False
+Credit,Caligo,0,15,0.0885,0.0885,0.0885,False
+Credit,Caligo,1,5,0.0899,0.0899,0.0899,False
+Credit,Caligo,1,10,0.0899,0.0899,0.0899,False
+Credit,Caligo,1,15,0.0899,0.0899,0.0899,False
+Credit,Caligo,2,5,0.0913,0.0913,0.0913,False
+Credit,Caligo,2,10,0.0913,0.0913,0.0913,False
+Credit,Caligo,2,15,0.0913,0.0913,0.0913,False
 Credit,SDV GaussianCopula,0,5,0.1884,0.1884,0.1884,False
 Credit,SDV GaussianCopula,0,10,0.1884,0.1884,0.1884,False
 Credit,SDV GaussianCopula,0,15,0.1884,0.1884,0.1884,False
@@ -89,33 +89,33 @@ Credit,SDV GaussianCopula,1,15,0.1823,0.1823,0.1823,False
 Credit,SDV GaussianCopula,2,5,0.201,0.201,0.201,False
 Credit,SDV GaussianCopula,2,10,0.201,0.201,0.201,False
 Credit,SDV GaussianCopula,2,15,0.201,0.201,0.201,False
-Credit,SDV CTGAN,0,5,0.179,0.179,0.179,False
-Credit,SDV CTGAN,0,10,0.179,0.179,0.179,False
-Credit,SDV CTGAN,0,15,0.179,0.179,0.179,False
-Credit,SDV CTGAN,1,5,0.1455,0.1455,0.1455,False
-Credit,SDV CTGAN,1,10,0.1455,0.1455,0.1455,False
-Credit,SDV CTGAN,1,15,0.1455,0.1455,0.1455,False
-Credit,SDV CTGAN,2,5,0.1442,0.1442,0.1442,False
-Credit,SDV CTGAN,2,10,0.1442,0.1442,0.1442,False
-Credit,SDV CTGAN,2,15,0.1442,0.1442,0.1442,False
-Credit,SDV TVAE,0,5,0.1718,0.1521,0.3187,True
-Credit,SDV TVAE,0,10,0.1718,0.1521,0.3187,True
-Credit,SDV TVAE,0,15,0.1718,0.1521,0.3187,True
-Credit,SDV TVAE,1,5,0.2452,0.211,0.3777,True
-Credit,SDV TVAE,1,10,0.2452,0.211,0.3777,True
-Credit,SDV TVAE,1,15,0.2452,0.211,0.3777,True
-Credit,SDV TVAE,2,5,0.2191,0.1892,0.3558,True
-Credit,SDV TVAE,2,10,0.2191,0.1892,0.3558,True
-Credit,SDV TVAE,2,15,0.2191,0.1892,0.3558,True
-Adult,Independent Sampling,0,5,0.1823,0.1558,0.3447,True
-Adult,Independent Sampling,0,10,0.1823,0.1577,0.3323,True
-Adult,Independent Sampling,0,15,0.1823,0.1598,0.3179,True
-Adult,Independent Sampling,1,5,0.204,0.1722,0.3528,True
-Adult,Independent Sampling,1,10,0.204,0.1748,0.3415,True
-Adult,Independent Sampling,1,15,0.204,0.1852,0.2963,True
-Adult,Independent Sampling,2,5,0.1944,0.1653,0.3542,True
-Adult,Independent Sampling,2,10,0.1944,0.1675,0.3421,True
-Adult,Independent Sampling,2,15,0.1944,0.17,0.3281,True
+Credit,SDV CTGAN,0,5,0.1398,0.1398,0.1398,False
+Credit,SDV CTGAN,0,10,0.1398,0.1398,0.1398,False
+Credit,SDV CTGAN,0,15,0.1398,0.1398,0.1398,False
+Credit,SDV CTGAN,1,5,0.1602,0.1602,0.1602,False
+Credit,SDV CTGAN,1,10,0.1602,0.1602,0.1602,False
+Credit,SDV CTGAN,1,15,0.1602,0.1602,0.1602,False
+Credit,SDV CTGAN,2,5,0.1384,0.1384,0.1384,False
+Credit,SDV CTGAN,2,10,0.1384,0.1384,0.1384,False
+Credit,SDV CTGAN,2,15,0.1384,0.1384,0.1384,False
+Credit,SDV TVAE,0,5,0.1806,0.1608,0.3274,True
+Credit,SDV TVAE,0,10,0.1806,0.1608,0.3274,True
+Credit,SDV TVAE,0,15,0.1806,0.1608,0.3274,True
+Credit,SDV TVAE,1,5,0.253,0.2179,0.3846,True
+Credit,SDV TVAE,1,10,0.253,0.2179,0.3846,True
+Credit,SDV TVAE,1,15,0.253,0.2179,0.3846,True
+Credit,SDV TVAE,2,5,0.2357,0.2042,0.3709,True
+Credit,SDV TVAE,2,10,0.2357,0.2042,0.3709,True
+Credit,SDV TVAE,2,15,0.2357,0.2042,0.3709,True
+Adult,Independent Sampling,0,5,0.1964,0.1662,0.3551,True
+Adult,Independent Sampling,0,10,0.1964,0.1685,0.3431,True
+Adult,Independent Sampling,0,15,0.1964,0.1711,0.3292,True
+Adult,Independent Sampling,1,5,0.2359,0.1976,0.3782,True
+Adult,Independent Sampling,1,10,0.2359,0.2005,0.3672,True
+Adult,Independent Sampling,1,15,0.2359,0.2122,0.3233,True
+Adult,Independent Sampling,2,5,0.1954,0.1659,0.3548,True
+Adult,Independent Sampling,2,10,0.1954,0.168,0.3426,True
+Adult,Independent Sampling,2,15,0.1954,0.1704,0.3285,True
 Adult,Bootstrap (rows),0,5,0.0521,0.0521,0.0521,False
 Adult,Bootstrap (rows),0,10,0.0533,0.0533,0.0533,False
 Adult,Bootstrap (rows),0,15,0.0527,0.0527,0.0527,False
@@ -125,15 +125,15 @@ Adult,Bootstrap (rows),1,15,0.035,0.035,0.035,False
 Adult,Bootstrap (rows),2,5,0.0347,0.0347,0.0347,False
 Adult,Bootstrap (rows),2,10,0.0355,0.0355,0.0355,False
 Adult,Bootstrap (rows),2,15,0.0365,0.0365,0.0365,False
-Adult,Caligo,0,5,0.1511,0.128,0.3169,True
-Adult,Caligo,0,10,0.1511,0.1303,0.3049,True
-Adult,Caligo,0,15,0.1511,0.1329,0.2911,True
-Adult,Caligo,1,5,0.1631,0.1384,0.319,True
-Adult,Caligo,1,10,0.1631,0.141,0.3077,True
-Adult,Caligo,1,15,0.1631,0.1515,0.2626,True
-Adult,Caligo,2,5,0.1562,0.1341,0.323,True
-Adult,Caligo,2,10,0.1562,0.1362,0.3108,True
-Adult,Caligo,2,15,0.1562,0.1387,0.2968,True
+Adult,Caligo,0,5,0.1483,0.125,0.3138,True
+Adult,Caligo,0,10,0.1483,0.1273,0.3019,True
+Adult,Caligo,0,15,0.1483,0.1301,0.2882,True
+Adult,Caligo,1,5,0.1611,0.1363,0.3168,True
+Adult,Caligo,1,10,0.1611,0.1389,0.3055,True
+Adult,Caligo,1,15,0.1611,0.1492,0.2603,True
+Adult,Caligo,2,5,0.1508,0.1306,0.3194,True
+Adult,Caligo,2,10,0.1508,0.1325,0.3071,True
+Adult,Caligo,2,15,0.1508,0.1348,0.2929,True
 Adult,SDV GaussianCopula,0,5,0.1838,0.1838,0.1838,False
 Adult,SDV GaussianCopula,0,10,0.1835,0.1835,0.1835,False
 Adult,SDV GaussianCopula,0,15,0.1846,0.1846,0.1846,False
@@ -143,33 +143,33 @@ Adult,SDV GaussianCopula,1,15,0.1867,0.1867,0.1867,False
 Adult,SDV GaussianCopula,2,5,0.2268,0.2268,0.2268,False
 Adult,SDV GaussianCopula,2,10,0.2232,0.2232,0.2232,False
 Adult,SDV GaussianCopula,2,15,0.211,0.2058,0.2314,True
-Adult,SDV CTGAN,0,5,0.1243,0.1243,0.1243,False
-Adult,SDV CTGAN,0,10,0.125,0.125,0.125,False
-Adult,SDV CTGAN,0,15,0.126,0.126,0.126,False
-Adult,SDV CTGAN,1,5,0.0856,0.0856,0.0856,False
-Adult,SDV CTGAN,1,10,0.087,0.087,0.087,False
-Adult,SDV CTGAN,1,15,0.0807,0.0807,0.0807,False
-Adult,SDV CTGAN,2,5,0.0877,0.0877,0.0877,False
-Adult,SDV CTGAN,2,10,0.0845,0.0845,0.0845,False
-Adult,SDV CTGAN,2,15,0.0855,0.0855,0.0855,False
-Adult,SDV TVAE,0,5,0.1003,0.0933,0.2266,True
-Adult,SDV TVAE,0,10,0.1011,0.0927,0.2514,True
-Adult,SDV TVAE,0,15,0.1009,0.0908,0.2789,True
-Adult,SDV TVAE,1,5,0.1034,0.0935,0.2671,True
-Adult,SDV TVAE,1,10,0.1034,0.0947,0.2503,True
-Adult,SDV TVAE,1,15,0.1063,0.0986,0.2375,True
-Adult,SDV TVAE,2,5,0.1012,0.089,0.2446,True
-Adult,SDV TVAE,2,10,0.1012,0.0911,0.226,True
-Adult,SDV TVAE,2,15,0.0867,0.0792,0.2715,True
-Covtype,Independent Sampling,0,5,0.448,0.3928,0.488,True
-Covtype,Independent Sampling,0,10,0.448,0.4158,0.4713,True
-Covtype,Independent Sampling,0,15,0.448,0.4158,0.4713,True
-Covtype,Independent Sampling,1,5,0.4056,0.3515,0.4467,True
-Covtype,Independent Sampling,1,10,0.4056,0.374,0.4296,True
-Covtype,Independent Sampling,1,15,0.4056,0.374,0.4296,True
-Covtype,Independent Sampling,2,5,0.4186,0.3658,0.461,True
-Covtype,Independent Sampling,2,10,0.4186,0.3878,0.4433,True
-Covtype,Independent Sampling,2,15,0.4186,0.3878,0.4433,True
+Adult,SDV CTGAN,0,5,0.1051,0.1051,0.1051,False
+Adult,SDV CTGAN,0,10,0.1062,0.1062,0.1062,False
+Adult,SDV CTGAN,0,15,0.1095,0.1095,0.1095,False
+Adult,SDV CTGAN,1,5,0.1003,0.1003,0.1003,False
+Adult,SDV CTGAN,1,10,0.0983,0.0983,0.0983,False
+Adult,SDV CTGAN,1,15,0.0993,0.0993,0.0993,False
+Adult,SDV CTGAN,2,5,0.0736,0.0736,0.0736,False
+Adult,SDV CTGAN,2,10,0.0716,0.0716,0.0716,False
+Adult,SDV CTGAN,2,15,0.0711,0.0711,0.0711,False
+Adult,SDV TVAE,0,5,0.1043,0.0982,0.2316,True
+Adult,SDV TVAE,0,10,0.1056,0.0976,0.2563,True
+Adult,SDV TVAE,0,15,0.1079,0.0973,0.2853,True
+Adult,SDV TVAE,1,5,0.1265,0.1122,0.2858,True
+Adult,SDV TVAE,1,10,0.1265,0.1144,0.27,True
+Adult,SDV TVAE,1,15,0.1286,0.1183,0.2572,True
+Adult,SDV TVAE,2,5,0.1028,0.0902,0.2458,True
+Adult,SDV TVAE,2,10,0.1028,0.0926,0.2275,True
+Adult,SDV TVAE,2,15,0.0948,0.0798,0.2977,True
+Covtype,Independent Sampling,0,5,0.456,0.3982,0.4934,True
+Covtype,Independent Sampling,0,10,0.456,0.4223,0.4778,True
+Covtype,Independent Sampling,0,15,0.456,0.4223,0.4778,True
+Covtype,Independent Sampling,1,5,0.4346,0.3748,0.47,True
+Covtype,Independent Sampling,1,10,0.4346,0.3997,0.4553,True
+Covtype,Independent Sampling,1,15,0.4346,0.3997,0.4553,True
+Covtype,Independent Sampling,2,5,0.4261,0.3735,0.4687,True
+Covtype,Independent Sampling,2,10,0.4261,0.3954,0.451,True
+Covtype,Independent Sampling,2,15,0.4261,0.3954,0.451,True
 Covtype,Bootstrap (rows),0,5,0.1251,0.117,0.1646,True
 Covtype,Bootstrap (rows),0,10,0.1251,0.1251,0.1251,False
 Covtype,Bootstrap (rows),0,15,0.1251,0.1251,0.1251,False
@@ -179,15 +179,15 @@ Covtype,Bootstrap (rows),1,15,0.1056,0.1056,0.1056,False
 Covtype,Bootstrap (rows),2,5,0.1263,0.1263,0.1263,False
 Covtype,Bootstrap (rows),2,10,0.1037,0.1037,0.1037,False
 Covtype,Bootstrap (rows),2,15,0.1037,0.1037,0.1037,False
-Covtype,Caligo,0,5,0.1622,0.1487,0.244,True
-Covtype,Caligo,0,10,0.1622,0.1544,0.2099,True
-Covtype,Caligo,0,15,0.1622,0.1544,0.2099,True
-Covtype,Caligo,1,5,0.1497,0.1373,0.2326,True
-Covtype,Caligo,1,10,0.1497,0.1425,0.198,True
-Covtype,Caligo,1,15,0.1497,0.1425,0.198,True
-Covtype,Caligo,2,5,0.1407,0.1298,0.225,True
-Covtype,Caligo,2,10,0.1407,0.1343,0.1899,True
-Covtype,Caligo,2,15,0.1407,0.1343,0.1899,True
+Covtype,Caligo,0,5,0.1473,0.1358,0.2311,True
+Covtype,Caligo,0,10,0.1473,0.1406,0.1962,True
+Covtype,Caligo,0,15,0.1473,0.1406,0.1962,True
+Covtype,Caligo,1,5,0.1426,0.1328,0.2281,True
+Covtype,Caligo,1,10,0.1426,0.1369,0.1924,True
+Covtype,Caligo,1,15,0.1426,0.1369,0.1924,True
+Covtype,Caligo,2,5,0.1509,0.1372,0.2324,True
+Covtype,Caligo,2,10,0.1509,0.1429,0.1984,True
+Covtype,Caligo,2,15,0.1509,0.1429,0.1984,True
 Covtype,SDV GaussianCopula,0,5,0.4795,0.4795,0.4795,False
 Covtype,SDV GaussianCopula,0,10,0.4617,0.4617,0.4617,False
 Covtype,SDV GaussianCopula,0,15,0.4617,0.4617,0.4617,False
@@ -197,21 +197,21 @@ Covtype,SDV GaussianCopula,1,15,0.4251,0.4251,0.4251,False
 Covtype,SDV GaussianCopula,2,5,0.4298,0.4038,0.4514,True
 Covtype,SDV GaussianCopula,2,10,0.4298,0.4298,0.4298,False
 Covtype,SDV GaussianCopula,2,15,0.4298,0.4298,0.4298,False
-Covtype,SDV CTGAN,0,5,0.3289,0.3289,0.3289,False
-Covtype,SDV CTGAN,0,10,0.3222,0.3222,0.3222,False
-Covtype,SDV CTGAN,0,15,0.3222,0.3222,0.3222,False
-Covtype,SDV CTGAN,1,5,0.2327,0.2327,0.2327,False
-Covtype,SDV CTGAN,1,10,0.2178,0.2178,0.2178,False
-Covtype,SDV CTGAN,1,15,0.2178,0.2178,0.2178,False
-Covtype,SDV CTGAN,2,5,0.2871,0.2871,0.2871,False
-Covtype,SDV CTGAN,2,10,0.2616,0.2616,0.2616,False
-Covtype,SDV CTGAN,2,15,0.2616,0.2616,0.2616,False
-Covtype,SDV TVAE,0,5,0.2188,0.1995,0.2947,True
-Covtype,SDV TVAE,0,10,0.2188,0.2075,0.2631,True
-Covtype,SDV TVAE,0,15,0.1664,0.1205,0.3983,True
-Covtype,SDV TVAE,1,5,0.2022,0.1862,0.2815,True
-Covtype,SDV TVAE,1,10,0.2022,0.1929,0.2485,True
-Covtype,SDV TVAE,1,15,0.197,0.1801,0.2912,True
-Covtype,SDV TVAE,2,5,0.244,0.222,0.3172,True
-Covtype,SDV TVAE,2,10,0.1845,0.1342,0.412,True
-Covtype,SDV TVAE,2,15,0.1845,0.1342,0.412,True
+Covtype,SDV CTGAN,0,5,0.3398,0.3398,0.3398,False
+Covtype,SDV CTGAN,0,10,0.3152,0.3152,0.3152,False
+Covtype,SDV CTGAN,0,15,0.3152,0.3152,0.3152,False
+Covtype,SDV CTGAN,1,5,0.3222,0.3222,0.3222,False
+Covtype,SDV CTGAN,1,10,0.3215,0.3215,0.3215,False
+Covtype,SDV CTGAN,1,15,0.3215,0.3215,0.3215,False
+Covtype,SDV CTGAN,2,5,0.3103,0.3103,0.3103,False
+Covtype,SDV CTGAN,2,10,0.2962,0.2962,0.2962,False
+Covtype,SDV CTGAN,2,15,0.2962,0.2962,0.2962,False
+Covtype,SDV TVAE,0,5,0.1939,0.1429,0.4048,True
+Covtype,SDV TVAE,0,10,0.1756,0.1274,0.4052,True
+Covtype,SDV TVAE,0,15,0.1756,0.1274,0.4052,True
+Covtype,SDV TVAE,1,5,0.2169,0.206,0.3013,True
+Covtype,SDV TVAE,1,10,0.1712,0.1316,0.3538,True
+Covtype,SDV TVAE,1,15,0.1663,0.1219,0.3997,True
+Covtype,SDV TVAE,2,5,0.2408,0.2202,0.3155,True
+Covtype,SDV TVAE,2,10,0.1838,0.1335,0.4113,True
+Covtype,SDV TVAE,2,15,0.1838,0.1335,0.4113,True
