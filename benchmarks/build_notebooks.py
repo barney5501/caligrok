@@ -952,8 +952,9 @@ md(r'''
   is diagnostic and can miss partial copying. Read exact matches against natural holdout
   overlap, especially on Adult. Use NB3 for attack sensitivity.
 * Generation throughput and fit cost are separate measurements. Compare the current timing
-  rows, which are hardware- and load-dependent. Credit rule enforcement has a paired cost
-  comparison on split 0 only.
+  rows, which are hardware- and load-dependent. Credit rule enforcement is compared on
+  split 0 only: same fit and seed, but different model digests select different PRNG streams. The draws are unpaired,
+  so the observed differences include sampling variation.
 * **Deep-model scope:** CTGAN and TVAE results apply strictly to their default 300-epoch CPU settings.
 '''),
 ]

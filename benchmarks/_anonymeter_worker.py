@@ -31,14 +31,14 @@ def summarize(n, main, baseline, control):
     results = EvaluationResults(n_attacks=n, n_success=main, n_baseline=baseline,
                                 n_control=control, confidence_level=0.95)
     risk = results.risk() if control < n else None
-    weak = main <= baseline
+    weak = bool(main <= baseline)
     return dict(effective_attacks=n, main_hits=int(main), baseline_hits=int(baseline),
                 control_hits=int(control), main_rate=main/n, baseline_rate=baseline/n,
                 control_rate=control/n, main_rate_wilson_lo=max(0, results.attack_rate.value-results.attack_rate.error),
                 main_rate_wilson_hi=min(1, results.attack_rate.value+results.attack_rate.error),
                 risk=risk.value if risk else None, risk_ci_lo=risk.ci[0] if risk else None,
                 risk_ci_hi=risk.ci[1] if risk else None, main_le_baseline=weak,
-                insufficient_evidence=weak or risk is None,
+                insufficient_evidence=bool(weak or risk is None),
                 status="saturated_control" if not risk else "weak_baseline" if weak else "estimated")
 
 
@@ -70,16 +70,25 @@ def singling(ori, syn, ctrl, mode, cols, requested, seed):
     if len(ev._ori) != len(ev._control):
         correction = so.fit_correction_term(df=ev._control, queries=queries)
         adjusted *= correction(len(ev._ori)) / correction(len(ev._control))
-    legacy = EvaluationResults(n_attacks=requested, n_success=full,
-                               n_baseline=singleton_hits(ev._ori, naive),
-                               n_control=adjusted, confidence_level=0.95).risk()
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        legacy = EvaluationResults(n_attacks=requested, n_success=full,
+                                   n_baseline=singleton_hits(ev._ori, naive),
+                                   n_control=adjusted, confidence_level=0.95).risk()
+    legacy_warnings = " | ".join(dict.fromkeys(str(w.message) for w in caught))
     a = ev._ori.sample(n=size, seed=seed)
     b = ev._control.sample(n=size, seed=seed+1)
     return {**detail, "full_train_hits": full, "full_control_hits": raw,
             "legacy_adjusted_control_hits": adjusted, "legacy_risk": legacy.value,
+            "legacy_warnings": legacy_warnings,
             "legacy_ci_lo": legacy.ci[0], "legacy_ci_hi": legacy.ci[1],
             **summarize(n, singleton_hits(a, queries), singleton_hits(a, naive[:n]),
                         singleton_hits(b, queries))}
+
+
+def target_hash(table, index):
+    hashes = pd.util.hash_pandas_object(table.loc[index], index=True)
+    return hashlib.sha256(hashes.to_numpy(dtype="<u8").tobytes()).hexdigest()
 
 
 def inference(ori, syn, ctrl, aux, secret, reg, n, seed):
@@ -98,7 +107,7 @@ def inference(ori, syn, ctrl, aux, secret, reg, n, seed):
                   legacy_missing_predictions=int(ev._guesses_baseline.isna().sum()))
     for arm, table, pred in [("train", ori, ev._guesses_success), ("control", ctrl, ev._guesses_control)]:
         labels = table.loc[pred.index, secret]
-        detail[arm+"_target_hash"] = hashlib.sha256(pred.index.to_numpy(dtype="<i8").tobytes()).hexdigest()
+        detail[arm+"_target_hash"] = target_hash(table, pred.index)
         if not reg:
             classes = {}
             for key, group in labels.groupby(labels):

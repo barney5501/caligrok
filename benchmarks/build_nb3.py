@@ -218,15 +218,19 @@ linkability views at k=1 and k=5, and two justified inference targets per datase
 
 The local adapter counts generated predicates before scoring and matches unique reference
 sizes after deduplication. This measures singleton success on a subsample of training rows.
-The full-reference counts and legacy adjusted estimates are diagnostics only. Rates are
-raw proportions. Risk uses Anonymeter's Wilson-centered estimates and per-run 95% intervals.
+The full-reference counts, legacy adjusted estimates and `legacy_warnings` are diagnostics only.
+Rates are raw proportions. Risk uses Anonymeter's Wilson-centered estimates and per-run 95% intervals.
 The random inference baseline pairs samples by position. Numeric success uses the library
 default of 5% relative to the guess. Weak attacks and zero attempts are flagged separately.
-Runtime errors abort the run. View-specific estimates stay separate.
+Runtime errors abort the run. View-specific estimates stay separate. Anonymeter 1.1.0
+uses unordered Polars unique/group-by operations for singling-out query candidates;
+seeds do not ensure identical predicates across processes. Legacy size correction also
+uses unseeded subsamples. The saved results describe this run.
 
 Repeat Adult income inference at 1,000 targets per arm with three paired seeds per fixed
 release. The original 200-target protocol remains separate. Within-release variation reflects
-target sampling. Across splits the training data, fit and draw all change together.
+target sampling. Target hashes include selected row contents, not just positions.
+Across splits the training data, fit and draw all change together.
 """),
         code(r"""
 jobs = []
@@ -308,6 +312,7 @@ sum_df = atk_df.groupby(group_keys).agg(
     separated_controls=("sensitivity_status", lambda x: x.eq("separated").sum()),
     mean_eff_attacks=("effective_attacks", "mean"), mean_risk=("risk", "mean"),
     widest_split_ci=("interval_width", "max")).reset_index()
+sum_df["weak_or_missing"] = sum_df["weak_or_missing"].astype(int)
 sum_df.to_csv(RESULTS / "nb3_anonymeter_summary.csv", index=False)
 display(sum_df.groupby("dataset")[["total_splits", "weak_or_missing", "separated_controls"]].sum())
 
@@ -331,32 +336,35 @@ We preserve the original full-reference DCR verdict (>= 0.90 threshold, with its
 calibration caveat) alongside repeated matched-reference equal-size DCR (5 subsamples, seeds recorded),
 a 50/50 split experiment (n_train == n_holdout), partial-copy controls (0%, 10%, 30%, 100%), and
 held-out natural duplicate rates across all 4 datasets. See NB2 for per-split overlap on
-all methods. Matched DCR can miss partial copying. Only full DCR carries the original threshold.
+all methods. The 70/30 split-0 diagnostics reuse the exact main releases, identified by sample_hash.
+Matched DCR can miss partial copying. Only full DCR carries the original threshold.
 """),
         code(r"""
 dcr_rows = []
 for ds_name, ds in DATASETS.items():
     cont_d, _ = bu.infer_columns(ds["rows"])
     sp_seed, tr0, ho0 = ds["splits"][0]
-    m_b, _ = bu.fit_caligo(tr0, "balanced", model_id=f"dcr_{ds_name}", seed=sp_seed + 11)
-    syn_b, _ = bu.sample_caligo(m_b, len(ho0), sp_seed + 101)
-    syn_ind, _ = bu.sample_caligo(bu.independent_model(m_b), len(ho0), sp_seed + 101)
-    syn_boot = bu.bootstrap_rows(tr0, len(ho0), sp_seed + 101)
-    for label, s_rows in [("Caligo (balanced)", syn_b), ("Independent Sampling", syn_ind), ("Bootstrap (rows)", syn_boot)]:
+    for label in ("Caligo (balanced)", "Independent Sampling", "Bootstrap (rows)"):
+        release = next(j for j in jobs if j["meta"]["dataset"] == ds_name
+                       and j["meta"]["split"] == 0 and j["meta"]["method"] == label)
+        s_rows = release["syn"]
         r = bu.compute_repeated_equal_size_dcr(tr0, ho0, s_rows, cont_d, n_subsamples=5, base_seed=bu.MASTER_SEED)
-        dcr_rows.append({"experiment": "70_30_split0", "dataset": ds_name, "method": label, **r})
+        dcr_rows.append({"experiment": "70_30_split0", "dataset": ds_name, "method": label,
+                         "sample_hash": release["meta"]["sample_hash"], **r})
 
     tr50, ho50 = bu.split_train_holdout(ds["rows"], holdout_fraction=0.50, seed=bu.MASTER_SEED + 5050)
     m50, _ = bu.fit_caligo(tr50, "balanced", model_id=f"dcr50_{ds_name}", seed=bu.MASTER_SEED + 5061)
     syn50, _ = bu.sample_caligo(m50, len(ho50), bu.MASTER_SEED + 5051)
     r50 = bu.compute_repeated_equal_size_dcr(tr50, ho50, syn50, cont_d, n_subsamples=1, base_seed=bu.MASTER_SEED)
-    dcr_rows.append({"experiment": "50_50_split", "dataset": ds_name, "method": "Caligo (balanced)", **r50})
+    dcr_rows.append({"experiment": "50_50_split", "dataset": ds_name, "method": "Caligo (balanced)",
+                     "sample_hash": bu.canonical_sample_hash(syn50, order_independent=True)[:12], **r50})
 
 cont_wf, _ = bu.infer_columns(DATASETS["Workforce"]["rows"])
 for frac in (0.0, 0.10, 0.30, 1.00):
     syn_c = build_partial_copy(wf_tr, wf_indep_pop, frac, seed=bu.MASTER_SEED + int(frac * 1000))
     rc = bu.compute_repeated_equal_size_dcr(wf_tr, wf_ho, syn_c, cont_wf, n_subsamples=5, base_seed=bu.MASTER_SEED)
-    dcr_rows.append({"experiment": "partial_copy_control", "dataset": "Workforce", "method": f"copy_{int(frac*100)}pct", **rc})
+    dcr_rows.append({"experiment": "partial_copy_control", "dataset": "Workforce", "method": f"copy_{int(frac*100)}pct",
+                     "sample_hash": bu.canonical_sample_hash(syn_c, order_independent=True)[:12], **rc})
 
 dcr_df = pd.DataFrame(dcr_rows)
 dcr_df.round(4).to_csv(RESULTS / "nb3_dcr_diagnostics.csv", index=False)
@@ -368,8 +376,8 @@ display(dcr_df[["experiment", "dataset", "method", "full_ratio", "equal_size_mea
 
 A TOML recipient can inspect bounds before generating a single record. Until a tested
 release policy addresses the exact salary disclosure, share fidelity artifacts only
-with trusted recipients. Check the serialized fields and compare paired base and
-planted draws. Budgets are nested prefixes within each of two seeds.
+with trusted recipients. Compare serialized base and planted artifacts and same-seed
+unpaired draws. Budgets are nested prefixes within each of two seeds.
 
 The separate CPT experiment removes QA–Analyst before planting, so a missing pair
 cannot be explained by a rare parent or child. A missing dependency is inapplicable.
@@ -444,13 +452,15 @@ joint_df.to_csv(RESULTS / "nb3_joint_cells.csv", index=False)
 display(joint_df)
 """),
         md(r"""
-## 6. Exploratory paired CPT comparison (P0-F)
+## 6. Exploratory same-fit CPT comparison (P0-F)
 
 Reconstruct raw conditional counts on a copy of each fitted model. This proxy combines
 suppression and perturbation effects. It cannot recover an earlier engine or isolate
 numeric policies. Adult and Covtype reuse split 1. Simulated cohorts include fresh
-draws. Compare both arms on the same generation seed. A reduction in exported rare cells
-alone cannot establish reduced attack risk. We also report the dataset's classification
+draws. Both arms use the same fit and generation seed, but the changed model digest
+selects a different PRNG stream. Generated rows are not paired; utility differences include
+sampling variation. A reduction in exported rare cells alone cannot establish reduced
+attack risk. We also report the dataset's classification
 attack on each arm, with the same targets.
 """),
         code(r"""

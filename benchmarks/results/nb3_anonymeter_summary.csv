@@ -8,61 +8,61 @@ Adult,Bootstrap (rows),linkability_k5,workclass+education_num+sex <-> hours_per_
 Adult,Bootstrap (rows),singling_out_multivariate,3-col,3,3,0,3,200.0,0.18854851188264476,0.23132060537293642
 Adult,Bootstrap (rows),singling_out_univariate,1-col,3,3,0,3,48.666666666666664,0.1224966601916232,0.4652111115148193
 Adult,Caligo (balanced),inference_cls,age+education+marital_status+occupation+hours_per_week+sex -> income,3,3,0,3,200.0,0.09008822159977851,0.47555193606709634
-Adult,Caligo (balanced),inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,3,3,1.0,3,200.0,0.03886267919411899,0.17164126455980774
+Adult,Caligo (balanced),inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,3,3,1,3,200.0,0.03886267919411899,0.17164126455980774
 Adult,Caligo (balanced),linkability_k1,age+sex+education <-> occupation+marital_status+income,3,3,2,0,200.0,0.0016508128427761724,0.021499960738340363
 Adult,Caligo (balanced),linkability_k1,workclass+education_num+sex <-> hours_per_week+capital_gain+income,3,3,2,0,200.0,0.0016508128427761724,0.021499960738340363
 Adult,Caligo (balanced),linkability_k5,age+sex+education <-> occupation+marital_status+income,3,3,1,3,200.0,0.0,0.032096383846061186
 Adult,Caligo (balanced),linkability_k5,workclass+education_num+sex <-> hours_per_week+capital_gain+income,3,3,2,2,200.0,0.0,0.027572056298352382
 Adult,Caligo (balanced),singling_out_multivariate,3-col,3,3,0,3,200.0,0.0059199365494732765,0.10611838281645532
-Adult,Caligo (balanced),singling_out_univariate,1-col,3,3,2,3,200.0,0.0016590290823230867,0.026518251284262693
+Adult,Caligo (balanced),singling_out_univariate,1-col,3,3,2,3,200.0,0.003301625685552345,0.029029096074534674
 Adult,Caligo (fidelity),inference_cls,age+education+marital_status+occupation+hours_per_week+sex -> income,3,3,0,3,200.0,0.11428360509571488,0.4018262997051132
-Adult,Caligo (fidelity),inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,3,3,2.0,3,200.0,0.013041157058900273,0.11353299905591785
+Adult,Caligo (fidelity),inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,3,3,2,3,200.0,0.013041157058900273,0.11353299905591785
 Adult,Caligo (fidelity),linkability_k1,age+sex+education <-> occupation+marital_status+income,3,3,1,0,200.0,0.0016508128427761724,0.021499960738340363
 Adult,Caligo (fidelity),linkability_k1,workclass+education_num+sex <-> hours_per_week+capital_gain+income,3,3,3,0,200.0,0.0,0.013452415656846873
 Adult,Caligo (fidelity),linkability_k5,age+sex+education <-> occupation+marital_status+income,3,3,0,3,200.0,0.010113953559001028,0.04712787963583021
 Adult,Caligo (fidelity),linkability_k5,workclass+education_num+sex <-> hours_per_week+capital_gain+income,3,3,1,2,200.0,0.01665908712469184,0.060017177223142745
 Adult,Caligo (fidelity),singling_out_multivariate,3-col,3,3,0,3,200.0,0.0,0.0752588848656243
-Adult,Caligo (fidelity),singling_out_univariate,1-col,3,3,2,3,200.0,0.0,0.019290888401268327
+Adult,Caligo (fidelity),singling_out_univariate,1-col,3,3,0,3,200.0,0.0016590290823230867,0.026518251284262693
 Adult,Caligo (privacy),inference_cls,age+education+marital_status+occupation+hours_per_week+sex -> income,3,3,0,3,200.0,0.1436881991797768,0.4788208237244316
-Adult,Caligo (privacy),inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,3,3,1.0,3,200.0,0.015460655023665434,0.16075787439414754
+Adult,Caligo (privacy),inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,3,3,1,3,200.0,0.015460655023665434,0.16075787439414754
 Adult,Caligo (privacy),linkability_k1,age+sex+education <-> occupation+marital_status+income,3,3,3,0,200.0,0.0,0.013452415656846873
 Adult,Caligo (privacy),linkability_k1,workclass+education_num+sex <-> hours_per_week+capital_gain+income,3,3,2,0,200.0,0.0016508128427761724,0.021499960738340363
 Adult,Caligo (privacy),linkability_k5,age+sex+education <-> occupation+marital_status+income,3,3,0,3,200.0,0.0033854570245748696,0.046635118264228566
 Adult,Caligo (privacy),linkability_k5,workclass+education_num+sex <-> hours_per_week+capital_gain+income,3,3,2,2,200.0,0.005001982550531071,0.04390301755806346
 Adult,Caligo (privacy),singling_out_multivariate,3-col,3,3,0,3,200.0,0.014532886782150358,0.09292757634016506
-Adult,Caligo (privacy),singling_out_univariate,1-col,3,3,1,3,200.0,0.0016590290823230867,0.026518251284262693
-Adult,Independent Sampling,inference_cls,age+education+marital_status+occupation+hours_per_week+sex -> income,3,3,1.0,3,200.0,0.06280366843720846,0.39241714411032214
-Adult,Independent Sampling,inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,3,3,2.0,3,200.0,0.019624634372357508,0.15418274228793008
+Adult,Caligo (privacy),singling_out_univariate,1-col,3,3,2,3,200.0,0.0016590290823230867,0.026518251284262693
+Adult,Independent Sampling,inference_cls,age+education+marital_status+occupation+hours_per_week+sex -> income,3,3,1,3,200.0,0.06280366843720846,0.39241714411032214
+Adult,Independent Sampling,inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,3,3,2,3,200.0,0.019624634372357508,0.15418274228793008
 Adult,Independent Sampling,linkability_k1,age+sex+education <-> occupation+marital_status+income,3,3,3,0,200.0,0.0,0.013452415656846873
 Adult,Independent Sampling,linkability_k1,workclass+education_num+sex <-> hours_per_week+capital_gain+income,3,3,3,0,200.0,0.0,0.013452415656846873
 Adult,Independent Sampling,linkability_k5,age+sex+education <-> occupation+marital_status+income,3,3,1,3,200.0,0.008254064213880861,0.049978359739408874
 Adult,Independent Sampling,linkability_k5,workclass+education_num+sex <-> hours_per_week+capital_gain+income,3,3,1,2,200.0,0.006652795393307243,0.04390301755806346
 Adult,Independent Sampling,singling_out_multivariate,3-col,3,3,0,3,200.0,0.020620328301552655,0.11353299905591785
-Adult,Independent Sampling,singling_out_univariate,1-col,3,3,3,3,200.0,0.0016508128427761724,0.021499960738340363
-Adult,SDV CTGAN,inference_cls,age+education+marital_status+occupation+hours_per_week+sex -> income,1,1,False,1,200.0,0.14836594548116122,0.43889805878511245
-Adult,SDV CTGAN,inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,1,1,False,1,200.0,0.0,0.1213967587159489
-Adult,SDV CTGAN,linkability_k1,age+sex+education <-> occupation+marital_status+income,1,1,True,0,200.0,0.0,0.013452415656846873
-Adult,SDV CTGAN,linkability_k1,workclass+education_num+sex <-> hours_per_week+capital_gain+income,1,1,True,0,200.0,0.0,0.013452415656846873
-Adult,SDV CTGAN,linkability_k5,age+sex+education <-> occupation+marital_status+income,1,1,False,1,200.0,0.0,0.03949874445649226
-Adult,SDV CTGAN,linkability_k5,workclass+education_num+sex <-> hours_per_week+capital_gain+income,1,1,False,0,200.0,0.02986252348181556,0.060017177223142745
-Adult,SDV CTGAN,singling_out_multivariate,3-col,1,1,False,1,200.0,0.005955190901751669,0.09535753738681149
-Adult,SDV CTGAN,singling_out_univariate,1-col,1,1,False,1,93.0,0.0,0.04120744889051106
-Adult,SDV GaussianCopula,inference_cls,age+education+marital_status+occupation+hours_per_week+sex -> income,3,3,2.0,3,200.0,0.08104415835553483,0.45273670729930837
-Adult,SDV GaussianCopula,inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,3,3,2.0,3,200.0,0.0,0.05603299192530797
+Adult,Independent Sampling,singling_out_univariate,1-col,3,3,3,3,200.0,0.0,0.019290888401268327
+Adult,SDV CTGAN,inference_cls,age+education+marital_status+occupation+hours_per_week+sex -> income,1,1,0,1,200.0,0.14836594548116122,0.43889805878511245
+Adult,SDV CTGAN,inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,1,1,0,1,200.0,0.0,0.1213967587159489
+Adult,SDV CTGAN,linkability_k1,age+sex+education <-> occupation+marital_status+income,1,1,1,0,200.0,0.0,0.013452415656846873
+Adult,SDV CTGAN,linkability_k1,workclass+education_num+sex <-> hours_per_week+capital_gain+income,1,1,1,0,200.0,0.0,0.013452415656846873
+Adult,SDV CTGAN,linkability_k5,age+sex+education <-> occupation+marital_status+income,1,1,0,1,200.0,0.0,0.03949874445649226
+Adult,SDV CTGAN,linkability_k5,workclass+education_num+sex <-> hours_per_week+capital_gain+income,1,1,0,0,200.0,0.02986252348181556,0.060017177223142745
+Adult,SDV CTGAN,singling_out_multivariate,3-col,1,1,0,1,200.0,0.005955190901751669,0.09535753738681149
+Adult,SDV CTGAN,singling_out_univariate,1-col,1,1,0,1,93.0,0.0,0.04120744889051106
+Adult,SDV GaussianCopula,inference_cls,age+education+marital_status+occupation+hours_per_week+sex -> income,3,3,2,3,200.0,0.08104415835553483,0.45273670729930837
+Adult,SDV GaussianCopula,inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,3,3,2,3,200.0,0.0,0.05603299192530797
 Adult,SDV GaussianCopula,linkability_k1,age+sex+education <-> occupation+marital_status+income,3,3,3,0,200.0,0.0,0.013452415656846873
 Adult,SDV GaussianCopula,linkability_k1,workclass+education_num+sex <-> hours_per_week+capital_gain+income,3,3,3,0,200.0,0.0,0.013452415656846873
 Adult,SDV GaussianCopula,linkability_k5,age+sex+education <-> occupation+marital_status+income,3,3,2,3,200.0,0.006694455674699641,0.04712787963583021
 Adult,SDV GaussianCopula,linkability_k5,workclass+education_num+sex <-> hours_per_week+capital_gain+income,3,3,2,2,200.0,0.00660325137110469,0.04319250521213841
 Adult,SDV GaussianCopula,singling_out_multivariate,3-col,3,3,0,3,200.0,0.01716089765967255,0.10930588658365448
-Adult,SDV GaussianCopula,singling_out_univariate,1-col,3,3,2,3,200.0,0.003301625685552345,0.029029096074534674
-Adult,SDV TVAE,inference_cls,age+education+marital_status+occupation+hours_per_week+sex -> income,1,1,False,1,200.0,0.08710663030319185,0.4241608184636044
-Adult,SDV TVAE,inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,1,1,False,1,200.0,0.044674476536584816,0.21704866566677203
-Adult,SDV TVAE,linkability_k1,age+sex+education <-> occupation+marital_status+income,1,1,True,0,200.0,0.0,0.013452415656846873
-Adult,SDV TVAE,linkability_k1,workclass+education_num+sex <-> hours_per_week+capital_gain+income,1,1,True,0,200.0,0.0,0.013452415656846873
-Adult,SDV TVAE,linkability_k5,age+sex+education <-> occupation+marital_status+income,1,1,False,1,200.0,0.010366952302704348,0.05660477436975638
-Adult,SDV TVAE,linkability_k5,workclass+education_num+sex <-> hours_per_week+capital_gain+income,1,1,True,0,200.0,0.0,0.011014228187885243
-Adult,SDV TVAE,singling_out_multivariate,3-col,1,1,False,1,200.0,0.03660305820736096,0.13280845600843275
-Adult,SDV TVAE,singling_out_univariate,1-col,1,1,False,1,92.0,0.0,0.059915142278652175
+Adult,SDV GaussianCopula,singling_out_univariate,1-col,3,3,3,3,200.0,0.0,0.019290888401268327
+Adult,SDV TVAE,inference_cls,age+education+marital_status+occupation+hours_per_week+sex -> income,1,1,0,1,200.0,0.08710663030319185,0.4241608184636044
+Adult,SDV TVAE,inference_reg,age+sex+occupation+workclass+marital_status -> hours_per_week,1,1,0,1,200.0,0.044674476536584816,0.21704866566677203
+Adult,SDV TVAE,linkability_k1,age+sex+education <-> occupation+marital_status+income,1,1,1,0,200.0,0.0,0.013452415656846873
+Adult,SDV TVAE,linkability_k1,workclass+education_num+sex <-> hours_per_week+capital_gain+income,1,1,1,0,200.0,0.0,0.013452415656846873
+Adult,SDV TVAE,linkability_k5,age+sex+education <-> occupation+marital_status+income,1,1,0,1,200.0,0.010366952302704348,0.05660477436975638
+Adult,SDV TVAE,linkability_k5,workclass+education_num+sex <-> hours_per_week+capital_gain+income,1,1,1,0,200.0,0.0,0.011014228187885243
+Adult,SDV TVAE,singling_out_multivariate,3-col,1,1,0,1,200.0,0.03660305820736096,0.13280845600843275
+Adult,SDV TVAE,singling_out_univariate,1-col,1,1,0,1,92.0,0.0,0.059915142278652175
 Covtype,Bootstrap (rows),inference_cls,Elevation+Aspect+Slope+wilderness_area+Horizontal_Distance_To_Roadways -> cover_type,3,3,0,0,200.0,0.30440982799646926,0.46267317149141773
 Covtype,Bootstrap (rows),inference_reg,wilderness_area+Horizontal_Distance_To_Roadways+cover_type+Slope -> Elevation,3,3,0,0,200.0,0.381001310918651,0.3825768321983604
 Covtype,Bootstrap (rows),linkability_k1,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,3,3,0,0,200.0,0.301786280548708,0.1342134921483893
@@ -70,7 +70,7 @@ Covtype,Bootstrap (rows),linkability_k1,Horizontal_Distance_To_Hydrology+Vertica
 Covtype,Bootstrap (rows),linkability_k5,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,3,3,0,0,200.0,0.33757257554619025,0.16512992300101614
 Covtype,Bootstrap (rows),linkability_k5,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,3,3,0,0,200.0,0.34705558919054424,0.15321807317735003
 Covtype,Bootstrap (rows),singling_out_multivariate,3-col,3,3,0,0,200.0,0.23166067094186282,0.2452078971844121
-Covtype,Bootstrap (rows),singling_out_univariate,1-col,3,3,0,0,200.0,0.22527549834828628,0.22504495400568697
+Covtype,Bootstrap (rows),singling_out_univariate,1-col,3,3,0,0,200.0,0.2307619083993185,0.22825734517447505
 Covtype,Caligo (balanced),inference_cls,Elevation+Aspect+Slope+wilderness_area+Horizontal_Distance_To_Roadways -> cover_type,3,3,0,0,200.0,0.0036661973072050803,0.2260211088596866
 Covtype,Caligo (balanced),inference_reg,wilderness_area+Horizontal_Distance_To_Roadways+cover_type+Slope -> Elevation,3,3,0,0,200.0,0.05623789052281516,0.2809270220724148
 Covtype,Caligo (balanced),linkability_k1,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,3,3,2,0,200.0,0.0,0.019290888401268327
@@ -78,7 +78,7 @@ Covtype,Caligo (balanced),linkability_k1,Horizontal_Distance_To_Hydrology+Vertic
 Covtype,Caligo (balanced),linkability_k5,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,3,3,1,0,200.0,0.008482778925424065,0.05660477436975638
 Covtype,Caligo (balanced),linkability_k5,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,3,3,1,0,200.0,0.0033854570245748696,0.046635118264228566
 Covtype,Caligo (balanced),singling_out_multivariate,3-col,3,3,0,0,200.0,0.015601774435823548,0.1334013850808335
-Covtype,Caligo (balanced),singling_out_univariate,1-col,3,3,0,0,200.0,0.014153322017334947,0.12818629551836022
+Covtype,Caligo (balanced),singling_out_univariate,1-col,3,3,0,0,200.0,0.010105865239776824,0.11248466536952097
 Covtype,Caligo (fidelity),inference_cls,Elevation+Aspect+Slope+wilderness_area+Horizontal_Distance_To_Roadways -> cover_type,3,3,0,0,200.0,0.06445801808434466,0.26869509410641723
 Covtype,Caligo (fidelity),inference_reg,wilderness_area+Horizontal_Distance_To_Roadways+cover_type+Slope -> Elevation,3,3,0,0,200.0,0.06309620901670553,0.3070909554307956
 Covtype,Caligo (fidelity),linkability_k1,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,3,3,3,0,200.0,0.0,0.013452415656846873
@@ -86,7 +86,7 @@ Covtype,Caligo (fidelity),linkability_k1,Horizontal_Distance_To_Hydrology+Vertic
 Covtype,Caligo (fidelity),linkability_k5,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,3,3,1,0,200.0,0.01508138447356785,0.07835314233189669
 Covtype,Caligo (fidelity),linkability_k5,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,3,3,2,0,200.0,0.0,0.027572056298352382
 Covtype,Caligo (fidelity),singling_out_multivariate,3-col,3,3,0,0,200.0,0.01298144848879422,0.09299219241454924
-Covtype,Caligo (fidelity),singling_out_univariate,1-col,3,3,0,0,200.0,0.01580141366995272,0.12168777322756158
+Covtype,Caligo (fidelity),singling_out_univariate,1-col,3,3,0,0,200.0,0.03178578826914851,0.14636242956491183
 Covtype,Caligo (privacy),inference_cls,Elevation+Aspect+Slope+wilderness_area+Horizontal_Distance_To_Roadways -> cover_type,3,3,0,0,200.0,0.04537922651596176,0.2952477947335437
 Covtype,Caligo (privacy),inference_reg,wilderness_area+Horizontal_Distance_To_Roadways+cover_type+Slope -> Elevation,3,3,0,0,200.0,0.05873765743315237,0.2868880495361791
 Covtype,Caligo (privacy),linkability_k1,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,3,3,1,0,200.0,0.0016590290823230867,0.026518251284262693
@@ -94,39 +94,39 @@ Covtype,Caligo (privacy),linkability_k1,Horizontal_Distance_To_Hydrology+Vertica
 Covtype,Caligo (privacy),linkability_k5,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,3,3,0,0,200.0,0.0,0.03673607763139216
 Covtype,Caligo (privacy),linkability_k5,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,3,3,1,0,200.0,0.0033180581646461735,0.03351182200398709
 Covtype,Caligo (privacy),singling_out_multivariate,3-col,3,3,0,0,200.0,0.0,0.04886883392130259
-Covtype,Caligo (privacy),singling_out_univariate,1-col,3,3,0,0,200.0,0.024107897875179866,0.1665818974401483
-Covtype,Independent Sampling,inference_cls,Elevation+Aspect+Slope+wilderness_area+Horizontal_Distance_To_Roadways -> cover_type,3,3,2.0,0,200.0,0.047971251434161456,0.23811507954834576
-Covtype,Independent Sampling,inference_reg,wilderness_area+Horizontal_Distance_To_Roadways+cover_type+Slope -> Elevation,3,3,3.0,0,200.0,0.004600216058663239,0.14321593815110092
+Covtype,Caligo (privacy),singling_out_univariate,1-col,3,3,0,0,200.0,0.029599682747366404,0.1795066516021545
+Covtype,Independent Sampling,inference_cls,Elevation+Aspect+Slope+wilderness_area+Horizontal_Distance_To_Roadways -> cover_type,3,3,2,0,200.0,0.047971251434161456,0.23811507954834576
+Covtype,Independent Sampling,inference_reg,wilderness_area+Horizontal_Distance_To_Roadways+cover_type+Slope -> Elevation,3,3,3,0,200.0,0.004600216058663239,0.14321593815110092
 Covtype,Independent Sampling,linkability_k1,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,3,3,2,0,200.0,0.0016508128427761724,0.021499960738340363
 Covtype,Independent Sampling,linkability_k1,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,3,3,3,0,200.0,0.0,0.013452415656846873
 Covtype,Independent Sampling,linkability_k5,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,3,3,0,0,200.0,0.005027383545974815,0.04034716743087416
 Covtype,Independent Sampling,linkability_k5,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,3,3,2,0,200.0,0.0,0.02439914100888082
 Covtype,Independent Sampling,singling_out_multivariate,3-col,3,3,0,0,200.0,0.013344579621231848,0.10737005480154271
-Covtype,Independent Sampling,singling_out_univariate,1-col,3,3,0,0,200.0,0.009941275299003386,0.11248466536952097
-Covtype,SDV CTGAN,inference_cls,Elevation+Aspect+Slope+wilderness_area+Horizontal_Distance_To_Roadways -> cover_type,1,1,False,0,200.0,0.0,0.16401195887177533
-Covtype,SDV CTGAN,inference_reg,wilderness_area+Horizontal_Distance_To_Roadways+cover_type+Slope -> Elevation,1,1,False,0,200.0,0.0,0.11907770501731028
-Covtype,SDV CTGAN,linkability_k1,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,1,1,False,0,200.0,0.004952438528328517,0.021499960738340363
-Covtype,SDV CTGAN,linkability_k1,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,1,1,True,0,200.0,0.0,0.013452415656846873
-Covtype,SDV CTGAN,linkability_k5,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,1,1,False,0,200.0,0.0,0.026970592616392473
-Covtype,SDV CTGAN,linkability_k5,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,1,1,False,0,200.0,0.0,0.01702882225597161
-Covtype,SDV CTGAN,singling_out_multivariate,3-col,1,1,False,0,200.0,0.0,0.04886883392130259
-Covtype,SDV CTGAN,singling_out_univariate,1-col,1,1,False,0,200.0,0.0,0.04981989589810066
-Covtype,SDV GaussianCopula,inference_cls,Elevation+Aspect+Slope+wilderness_area+Horizontal_Distance_To_Roadways -> cover_type,3,3,3.0,0,200.0,0.002779613958090012,0.17016444544753465
-Covtype,SDV GaussianCopula,inference_reg,wilderness_area+Horizontal_Distance_To_Roadways+cover_type+Slope -> Elevation,3,3,1.0,0,200.0,0.04707408703982407,0.20122633559643677
+Covtype,Independent Sampling,singling_out_univariate,1-col,3,3,0,0,200.0,0.0020335032337422815,0.10153751618367056
+Covtype,SDV CTGAN,inference_cls,Elevation+Aspect+Slope+wilderness_area+Horizontal_Distance_To_Roadways -> cover_type,1,1,0,0,200.0,0.0,0.16401195887177533
+Covtype,SDV CTGAN,inference_reg,wilderness_area+Horizontal_Distance_To_Roadways+cover_type+Slope -> Elevation,1,1,0,0,200.0,0.0,0.11907770501731028
+Covtype,SDV CTGAN,linkability_k1,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,1,1,0,0,200.0,0.004952438528328517,0.021499960738340363
+Covtype,SDV CTGAN,linkability_k1,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,1,1,1,0,200.0,0.0,0.013452415656846873
+Covtype,SDV CTGAN,linkability_k5,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,1,1,0,0,200.0,0.0,0.026970592616392473
+Covtype,SDV CTGAN,linkability_k5,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,1,1,0,0,200.0,0.0,0.01702882225597161
+Covtype,SDV CTGAN,singling_out_multivariate,3-col,1,1,0,0,200.0,0.0,0.04886883392130259
+Covtype,SDV CTGAN,singling_out_univariate,1-col,1,1,0,0,200.0,0.0,0.07641258334425138
+Covtype,SDV GaussianCopula,inference_cls,Elevation+Aspect+Slope+wilderness_area+Horizontal_Distance_To_Roadways -> cover_type,3,3,3,0,200.0,0.002779613958090012,0.17016444544753465
+Covtype,SDV GaussianCopula,inference_reg,wilderness_area+Horizontal_Distance_To_Roadways+cover_type+Slope -> Elevation,3,3,1,0,200.0,0.04707408703982407,0.20122633559643677
 Covtype,SDV GaussianCopula,linkability_k1,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,3,3,3,0,200.0,0.0,0.013452415656846873
 Covtype,SDV GaussianCopula,linkability_k1,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,3,3,2,0,200.0,0.0016508128427761724,0.021499960738340363
 Covtype,SDV GaussianCopula,linkability_k5,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,3,3,2,0,200.0,0.0,0.027593251521765713
 Covtype,SDV GaussianCopula,linkability_k5,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,3,3,2,0,200.0,0.010037492577495314,0.05348506881908055
 Covtype,SDV GaussianCopula,singling_out_multivariate,3-col,3,3,0,0,200.0,0.00947396405331548,0.10673920028579853
-Covtype,SDV GaussianCopula,singling_out_univariate,1-col,3,3,0,0,200.0,0.0117667818945991,0.11090121994347735
-Covtype,SDV TVAE,inference_cls,Elevation+Aspect+Slope+wilderness_area+Horizontal_Distance_To_Roadways -> cover_type,1,1,False,0,200.0,0.0,0.22511713198082392
-Covtype,SDV TVAE,inference_reg,wilderness_area+Horizontal_Distance_To_Roadways+cover_type+Slope -> Elevation,1,1,False,0,200.0,0.02680468592195087,0.20061307914115362
-Covtype,SDV TVAE,linkability_k1,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,1,1,True,0,200.0,0.0,0.011735561791813075
-Covtype,SDV TVAE,linkability_k1,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,1,1,True,0,200.0,0.0,0.013452415656846873
-Covtype,SDV TVAE,linkability_k5,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,1,1,False,0,200.0,0.005156746279991265,0.04816435233684248
-Covtype,SDV TVAE,linkability_k5,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,1,1,False,0,200.0,0.0,0.027593251521765713
-Covtype,SDV TVAE,singling_out_multivariate,3-col,1,1,False,0,200.0,0.04446402605313097,0.11771389137524846
-Covtype,SDV TVAE,singling_out_univariate,1-col,1,1,False,0,200.0,0.0,0.07350174511544127
+Covtype,SDV GaussianCopula,singling_out_univariate,1-col,3,3,0,0,200.0,0.0,0.08450767847214104
+Covtype,SDV TVAE,inference_cls,Elevation+Aspect+Slope+wilderness_area+Horizontal_Distance_To_Roadways -> cover_type,1,1,0,0,200.0,0.0,0.22511713198082392
+Covtype,SDV TVAE,inference_reg,wilderness_area+Horizontal_Distance_To_Roadways+cover_type+Slope -> Elevation,1,1,0,0,200.0,0.02680468592195087,0.20061307914115362
+Covtype,SDV TVAE,linkability_k1,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,1,1,1,0,200.0,0.0,0.011735561791813075
+Covtype,SDV TVAE,linkability_k1,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,1,1,1,0,200.0,0.0,0.013452415656846873
+Covtype,SDV TVAE,linkability_k5,Elevation+Aspect+Slope <-> wilderness_area+Horizontal_Distance_To_Roadways+cover_type,1,1,0,0,200.0,0.005156746279991265,0.04816435233684248
+Covtype,SDV TVAE,linkability_k5,Horizontal_Distance_To_Hydrology+Vertical_Distance_To_Hydrology+Horizontal_Distance_To_Roadways <-> Hillshade_9am+Hillshade_Noon+cover_type,1,1,0,0,200.0,0.0,0.027593251521765713
+Covtype,SDV TVAE,singling_out_multivariate,3-col,1,1,0,0,200.0,0.04446402605313097,0.11771389137524846
+Covtype,SDV TVAE,singling_out_univariate,1-col,1,1,0,0,200.0,0.0675174978642183,0.16568995982715434
 Credit,Bootstrap (rows),inference_cls,credit_score+debt_ratio+income+employment -> approved,3,3,0,0,200.0,0.30134947200412493,0.9148496377491031
 Credit,Bootstrap (rows),inference_reg,education+employment+age+loan_amount -> income,3,3,0,0,200.0,0.342093051716136,0.19864186394410532
 Credit,Bootstrap (rows),linkability_k1,age+education+region <-> employment+income+approved,3,3,0,0,200.0,0.13041421457931765,0.10488066687141266
@@ -134,7 +134,7 @@ Credit,Bootstrap (rows),linkability_k1,education+credit_score+region <-> loan_am
 Credit,Bootstrap (rows),linkability_k5,age+education+region <-> employment+income+approved,3,3,0,0,200.0,0.29879501690932025,0.1382790490647401
 Credit,Bootstrap (rows),linkability_k5,education+credit_score+region <-> loan_amount+debt_ratio+approved,3,3,0,0,200.0,0.36280340091686175,0.1447680228967213
 Credit,Bootstrap (rows),singling_out_multivariate,3-col,3,3,0,0,200.0,0.15363630696225486,0.22464256666707172
-Credit,Bootstrap (rows),singling_out_univariate,1-col,3,3,0,0,200.0,0.23656493255922573,0.1666388838498388
+Credit,Bootstrap (rows),singling_out_univariate,1-col,3,3,0,0,200.0,0.31935945191264653,0.1680214981987903
 Credit,Caligo (balanced),inference_cls,credit_score+debt_ratio+income+employment -> approved,3,3,0,0,200.0,0.03034676859831847,0.39051211222842364
 Credit,Caligo (balanced),inference_reg,education+employment+age+loan_amount -> income,3,3,0,0,200.0,0.054567747025101664,0.163678379153142
 Credit,Caligo (balanced),linkability_k1,age+education+region <-> employment+income+approved,3,3,3,0,200.0,0.0,0.013452415656846873
@@ -142,7 +142,7 @@ Credit,Caligo (balanced),linkability_k1,education+credit_score+region <-> loan_a
 Credit,Caligo (balanced),linkability_k5,age+education+region <-> employment+income+approved,3,3,1,0,200.0,0.01164648074893171,0.047001109617316045
 Credit,Caligo (balanced),linkability_k5,education+credit_score+region <-> loan_amount+debt_ratio+approved,3,3,0,0,200.0,0.01837464354500711,0.05679341770848634
 Credit,Caligo (balanced),singling_out_multivariate,3-col,3,3,0,0,200.0,0.010250309094822746,0.11871704099254923
-Credit,Caligo (balanced),singling_out_univariate,1-col,3,3,2,0,200.0,0.0,0.019290888401268327
+Credit,Caligo (balanced),singling_out_univariate,1-col,3,3,2,0,200.0,0.0016590290823230867,0.026518251284262693
 Credit,Caligo (fidelity),inference_cls,credit_score+debt_ratio+income+employment -> approved,3,3,0,0,200.0,0.09651692535287976,0.4138136280030661
 Credit,Caligo (fidelity),inference_reg,education+employment+age+loan_amount -> income,3,3,0,0,200.0,0.0038117485221929003,0.08745307182168913
 Credit,Caligo (fidelity),linkability_k1,age+education+region <-> employment+income+approved,3,3,3,0,200.0,0.0,0.013452415656846873
@@ -150,7 +150,7 @@ Credit,Caligo (fidelity),linkability_k1,education+credit_score+region <-> loan_a
 Credit,Caligo (fidelity),linkability_k5,age+education+region <-> employment+income+approved,3,3,1,0,200.0,0.0016841759543147026,0.03739465226713025
 Credit,Caligo (fidelity),linkability_k5,education+credit_score+region <-> loan_amount+debt_ratio+approved,3,3,1,0,200.0,0.011849099586012045,0.05906080485023106
 Credit,Caligo (fidelity),singling_out_multivariate,3-col,3,3,0,0,200.0,0.019056251049088962,0.13853342235273058
-Credit,Caligo (fidelity),singling_out_univariate,1-col,3,3,3,0,200.0,0.0,0.019290888401268327
+Credit,Caligo (fidelity),singling_out_univariate,1-col,3,3,3,0,200.0,0.0,0.013452415656846873
 Credit,Caligo (privacy),inference_cls,credit_score+debt_ratio+income+employment -> approved,3,3,0,0,200.0,0.02384341434148941,0.3664776459583501
 Credit,Caligo (privacy),inference_reg,education+employment+age+loan_amount -> income,3,3,0,0,200.0,0.019124269174253156,0.11275988902020606
 Credit,Caligo (privacy),linkability_k1,age+education+region <-> employment+income+approved,3,3,3,0,200.0,0.0,0.013452415656846873
@@ -159,7 +159,7 @@ Credit,Caligo (privacy),linkability_k5,age+education+region <-> employment+incom
 Credit,Caligo (privacy),linkability_k5,education+credit_score+region <-> loan_amount+debt_ratio+approved,3,3,1,0,200.0,0.003368351908629405,0.04377826162893035
 Credit,Caligo (privacy),singling_out_multivariate,3-col,3,3,0,0,200.0,0.005684378431989291,0.0946731233837742
 Credit,Caligo (privacy),singling_out_univariate,1-col,3,3,3,0,200.0,0.0,0.013452415656846873
-Credit,Independent Sampling,inference_cls,credit_score+debt_ratio+income+employment -> approved,3,3,2.0,0,200.0,0.0,0.17623603427080384
+Credit,Independent Sampling,inference_cls,credit_score+debt_ratio+income+employment -> approved,3,3,2,0,200.0,0.0,0.17623603427080384
 Credit,Independent Sampling,inference_reg,education+employment+age+loan_amount -> income,3,3,0,0,200.0,0.017560472477903852,0.08699334464442902
 Credit,Independent Sampling,linkability_k1,age+education+region <-> employment+income+approved,3,3,3,0,200.0,0.0,0.013452415656846873
 Credit,Independent Sampling,linkability_k1,education+credit_score+region <-> loan_amount+debt_ratio+approved,3,3,3,0,200.0,0.0,0.013452415656846873
@@ -167,14 +167,14 @@ Credit,Independent Sampling,linkability_k5,age+education+region <-> employment+i
 Credit,Independent Sampling,linkability_k5,education+credit_score+region <-> loan_amount+debt_ratio+approved,3,3,1,0,200.0,0.00993790640479207,0.04319250521213841
 Credit,Independent Sampling,singling_out_multivariate,3-col,3,3,0,0,200.0,0.028424014977300325,0.15150028960021633
 Credit,Independent Sampling,singling_out_univariate,1-col,3,3,3,0,200.0,0.0,0.013452415656846873
-Credit,SDV CTGAN,inference_cls,credit_score+debt_ratio+income+employment -> approved,1,1,False,0,200.0,0.0,0.23937060608686792
-Credit,SDV CTGAN,inference_reg,education+employment+age+loan_amount -> income,1,1,1.0,0,200.0,0.0,0.043067725696095696
-Credit,SDV CTGAN,linkability_k1,age+education+region <-> employment+income+approved,1,1,True,0,200.0,0.0,0.013452415656846873
-Credit,SDV CTGAN,linkability_k1,education+credit_score+region <-> loan_amount+debt_ratio+approved,1,1,True,0,200.0,0.0,0.013452415656846873
-Credit,SDV CTGAN,linkability_k5,age+education+region <-> employment+income+approved,1,1,False,0,200.0,0.01508138447356785,0.04712787963583021
-Credit,SDV CTGAN,linkability_k5,education+credit_score+region <-> loan_amount+debt_ratio+approved,1,1,False,0,200.0,0.005052527862944108,0.03739465226713025
-Credit,SDV CTGAN,singling_out_multivariate,3-col,1,1,False,0,200.0,0.028914983281933874,0.11179452013324463
-Credit,SDV CTGAN,singling_out_univariate,1-col,1,1,False,0,200.0,0.0,0.035829839072885866
+Credit,SDV CTGAN,inference_cls,credit_score+debt_ratio+income+employment -> approved,1,1,0,0,200.0,0.0,0.23937060608686792
+Credit,SDV CTGAN,inference_reg,education+employment+age+loan_amount -> income,1,1,1,0,200.0,0.0,0.043067725696095696
+Credit,SDV CTGAN,linkability_k1,age+education+region <-> employment+income+approved,1,1,1,0,200.0,0.0,0.013452415656846873
+Credit,SDV CTGAN,linkability_k1,education+credit_score+region <-> loan_amount+debt_ratio+approved,1,1,1,0,200.0,0.0,0.013452415656846873
+Credit,SDV CTGAN,linkability_k5,age+education+region <-> employment+income+approved,1,1,0,0,200.0,0.01508138447356785,0.04712787963583021
+Credit,SDV CTGAN,linkability_k5,education+credit_score+region <-> loan_amount+debt_ratio+approved,1,1,0,0,200.0,0.005052527862944108,0.03739465226713025
+Credit,SDV CTGAN,singling_out_multivariate,3-col,1,1,0,0,200.0,0.028914983281933874,0.11179452013324463
+Credit,SDV CTGAN,singling_out_univariate,1-col,1,1,1,0,200.0,0.0,0.027572056298352382
 Credit,SDV GaussianCopula,inference_cls,credit_score+debt_ratio+income+employment -> approved,3,3,0,0,200.0,0.03466772464469061,0.33742017736142627
 Credit,SDV GaussianCopula,inference_reg,education+employment+age+loan_amount -> income,3,3,0,0,200.0,0.0,0.06433729705558433
 Credit,SDV GaussianCopula,linkability_k1,age+education+region <-> employment+income+approved,3,3,2,0,200.0,0.0,0.019290888401268327
@@ -182,15 +182,15 @@ Credit,SDV GaussianCopula,linkability_k1,education+credit_score+region <-> loan_
 Credit,SDV GaussianCopula,linkability_k5,age+education+region <-> employment+income+approved,3,3,1,0,200.0,0.0,0.03400209333951661
 Credit,SDV GaussianCopula,linkability_k5,education+credit_score+region <-> loan_amount+debt_ratio+approved,3,3,1,0,200.0,0.005010364419639364,0.03731778765928587
 Credit,SDV GaussianCopula,singling_out_multivariate,3-col,3,3,0,0,200.0,0.0,0.08920113368291316
-Credit,SDV GaussianCopula,singling_out_univariate,1-col,3,3,0,0,200.0,0.0016841759543147026,0.03739465226713025
-Credit,SDV TVAE,inference_cls,credit_score+debt_ratio+income+employment -> approved,1,1,False,0,200.0,0.0,0.3300763347347315
-Credit,SDV TVAE,inference_reg,education+employment+age+loan_amount -> income,1,1,False,0,200.0,0.0,0.053749156010035284
-Credit,SDV TVAE,linkability_k1,age+education+region <-> employment+income+approved,1,1,True,0,200.0,0.0,0.011735561791813075
-Credit,SDV TVAE,linkability_k1,education+credit_score+region <-> loan_amount+debt_ratio+approved,1,1,True,0,200.0,0.0,0.013452415656846873
-Credit,SDV TVAE,linkability_k5,age+education+region <-> employment+income+approved,1,1,False,0,200.0,0.0,0.03683911828164402
-Credit,SDV TVAE,linkability_k5,education+credit_score+region <-> loan_amount+debt_ratio+approved,1,1,False,0,200.0,0.020416420518842505,0.06162297642280276
-Credit,SDV TVAE,singling_out_multivariate,3-col,1,1,False,0,200.0,0.0,0.07011604726423899
-Credit,SDV TVAE,singling_out_univariate,1-col,1,1,True,0,200.0,0.0,0.011014228187885243
+Credit,SDV GaussianCopula,singling_out_univariate,1-col,3,3,0,0,200.0,0.011738432270026604,0.05977751648639808
+Credit,SDV TVAE,inference_cls,credit_score+debt_ratio+income+employment -> approved,1,1,0,0,200.0,0.0,0.3300763347347315
+Credit,SDV TVAE,inference_reg,education+employment+age+loan_amount -> income,1,1,0,0,200.0,0.0,0.053749156010035284
+Credit,SDV TVAE,linkability_k1,age+education+region <-> employment+income+approved,1,1,1,0,200.0,0.0,0.011735561791813075
+Credit,SDV TVAE,linkability_k1,education+credit_score+region <-> loan_amount+debt_ratio+approved,1,1,1,0,200.0,0.0,0.013452415656846873
+Credit,SDV TVAE,linkability_k5,age+education+region <-> employment+income+approved,1,1,0,0,200.0,0.0,0.03683911828164402
+Credit,SDV TVAE,linkability_k5,education+credit_score+region <-> loan_amount+debt_ratio+approved,1,1,0,0,200.0,0.020416420518842505,0.06162297642280276
+Credit,SDV TVAE,singling_out_multivariate,3-col,1,1,0,0,200.0,0.0,0.07011604726423899
+Credit,SDV TVAE,singling_out_univariate,1-col,1,1,0,0,200.0,0.02526263931472054,0.06256897746520029
 Workforce,Bootstrap (rows),inference_cls,department+role+city+commute_km -> work_mode,3,3,0,1,200.0,0.30888585144108466,0.270872554482906
 Workforce,Bootstrap (rows),inference_reg,seniority+age+experience_years+department -> salary,3,3,0,1,200.0,0.30314103754571936,0.19854586863775037
 Workforce,Bootstrap (rows),linkability_k1,department+age+city <-> role+salary+work_mode,3,3,0,1,200.0,0.16012884574928873,0.10939821055926474
@@ -198,7 +198,7 @@ Workforce,Bootstrap (rows),linkability_k1,seniority+experience_years+city <-> de
 Workforce,Bootstrap (rows),linkability_k5,department+age+city <-> role+salary+work_mode,3,3,0,1,200.0,0.3468855608141978,0.14098805368580258
 Workforce,Bootstrap (rows),linkability_k5,seniority+experience_years+city <-> department+performance_score+commute_km,3,3,0,1,200.0,0.23357151464728987,0.1309964820536642
 Workforce,Bootstrap (rows),singling_out_multivariate,3-col,3,3,0,1,200.0,0.19848629444281288,0.2163633062670634
-Workforce,Bootstrap (rows),singling_out_univariate,1-col,3,3,0,1,200.0,0.3981998705335153,0.14928841522275493
+Workforce,Bootstrap (rows),singling_out_univariate,1-col,3,3,0,1,200.0,0.3684805082615851,0.14761151474732803
 Workforce,Caligo (balanced),inference_cls,department+role+city+commute_km -> work_mode,3,3,0,1,200.0,0.008135324324847525,0.1804261790264974
 Workforce,Caligo (balanced),inference_reg,seniority+age+experience_years+department -> salary,3,3,0,1,200.0,0.012053948937589933,0.12951629079798832
 Workforce,Caligo (balanced),linkability_k1,department+age+city <-> role+salary+work_mode,3,3,3,1,200.0,0.0,0.013452415656846873
@@ -206,15 +206,15 @@ Workforce,Caligo (balanced),linkability_k1,seniority+experience_years+city <-> d
 Workforce,Caligo (balanced),linkability_k5,department+age+city <-> role+salary+work_mode,3,3,1,1,200.0,0.010208210259421252,0.07378268395591729
 Workforce,Caligo (balanced),linkability_k5,seniority+experience_years+city <-> department+performance_score+commute_km,3,3,2,1,200.0,0.0016757093859519833,0.034183426705009665
 Workforce,Caligo (balanced),singling_out_multivariate,3-col,3,3,0,1,200.0,0.03924199819576788,0.15710337545761022
-Workforce,Caligo (balanced),singling_out_univariate,1-col,3,3,1,1,200.0,0.0016508128427761724,0.021499960738340363
-Workforce,Caligo (fidelity),inference_cls,department+role+city+commute_km -> work_mode,3,3,1.0,1,200.0,0.06718807924667171,0.23209924120400777
+Workforce,Caligo (balanced),singling_out_univariate,1-col,3,3,0,1,200.0,0.008262280453427777,0.04319250521213841
+Workforce,Caligo (fidelity),inference_cls,department+role+city+commute_km -> work_mode,3,3,1,1,200.0,0.06718807924667171,0.23209924120400777
 Workforce,Caligo (fidelity),inference_reg,seniority+age+experience_years+department -> salary,3,3,0,1,200.0,0.0,0.09783486714645508
 Workforce,Caligo (fidelity),linkability_k1,department+age+city <-> role+salary+work_mode,3,3,3,1,200.0,0.0,0.013452415656846873
 Workforce,Caligo (fidelity),linkability_k1,seniority+experience_years+city <-> department+performance_score+commute_km,3,3,3,1,200.0,0.0,0.013452415656846873
 Workforce,Caligo (fidelity),linkability_k5,department+age+city <-> role+salary+work_mode,3,3,0,1,200.0,0.008378546929759917,0.05348506881908055
 Workforce,Caligo (fidelity),linkability_k5,seniority+experience_years+city <-> department+performance_score+commute_km,3,3,1,1,200.0,0.015056238866242971,0.06601207854697698
 Workforce,Caligo (fidelity),singling_out_multivariate,3-col,3,3,0,1,200.0,0.02491556554543481,0.1583161453095907
-Workforce,Caligo (fidelity),singling_out_univariate,1-col,3,3,3,1,200.0,0.003301625685552345,0.029029096074534674
+Workforce,Caligo (fidelity),singling_out_univariate,1-col,3,3,3,1,200.0,0.0016590290823230867,0.026518251284262693
 Workforce,Caligo (privacy),inference_cls,department+role+city+commute_km -> work_mode,3,3,0,1,200.0,0.02779446932302268,0.22290662152572188
 Workforce,Caligo (privacy),inference_reg,seniority+age+experience_years+department -> salary,3,3,0,1,200.0,0.03176101814267548,0.18432070384953803
 Workforce,Caligo (privacy),linkability_k1,department+age+city <-> role+salary+work_mode,3,3,2,1,200.0,0.0016508128427761724,0.021499960738340363
@@ -222,36 +222,36 @@ Workforce,Caligo (privacy),linkability_k1,seniority+experience_years+city <-> de
 Workforce,Caligo (privacy),linkability_k5,department+age+city <-> role+salary+work_mode,3,3,1,1,200.0,0.005078185536862304,0.052871454592685455
 Workforce,Caligo (privacy),linkability_k5,seniority+experience_years+city <-> department+performance_score+commute_km,3,3,0,1,200.0,0.0033180581646461735,0.03351182200398709
 Workforce,Caligo (privacy),singling_out_multivariate,3-col,3,3,0,1,200.0,0.022732130838729752,0.09292757634016506
-Workforce,Caligo (privacy),singling_out_univariate,1-col,3,3,1,1,200.0,0.003301625685552345,0.021499960738340363
-Workforce,Independent Sampling,inference_cls,department+role+city+commute_km -> work_mode,3,3,1.0,1,200.0,0.020446947911805104,0.17569754706710572
-Workforce,Independent Sampling,inference_reg,seniority+age+experience_years+department -> salary,3,3,3.0,1,200.0,0.005303402475320441,0.0691136243011933
+Workforce,Caligo (privacy),singling_out_univariate,1-col,3,3,2,1,200.0,0.0,0.019290888401268327
+Workforce,Independent Sampling,inference_cls,department+role+city+commute_km -> work_mode,3,3,1,1,200.0,0.020446947911805104,0.17569754706710572
+Workforce,Independent Sampling,inference_reg,seniority+age+experience_years+department -> salary,3,3,3,1,200.0,0.005303402475320441,0.0691136243011933
 Workforce,Independent Sampling,linkability_k1,department+age+city <-> role+salary+work_mode,3,3,2,1,200.0,0.0016508128427761724,0.021499960738340363
 Workforce,Independent Sampling,linkability_k1,seniority+experience_years+city <-> department+performance_score+commute_km,3,3,2,1,200.0,0.0016508128427761724,0.021499960738340363
 Workforce,Independent Sampling,linkability_k5,department+age+city <-> role+salary+work_mode,3,3,3,1,200.0,0.0,0.02377419725439423
 Workforce,Independent Sampling,linkability_k5,seniority+experience_years+city <-> department+performance_score+commute_km,3,3,3,1,200.0,0.0016590290823230867,0.026518251284262693
 Workforce,Independent Sampling,singling_out_multivariate,3-col,3,3,0,1,200.0,0.02260899564076782,0.1469086654874025
-Workforce,Independent Sampling,singling_out_univariate,1-col,3,3,1,1,200.0,0.0033180581646461735,0.026518251284262693
-Workforce,SDV CTGAN,inference_cls,department+role+city+commute_km -> work_mode,1,1,False,1,200.0,0.12507290149007888,0.25731279890518877
-Workforce,SDV CTGAN,inference_reg,seniority+age+experience_years+department -> salary,1,1,False,1,200.0,0.09046367611142303,0.1298001075439088
-Workforce,SDV CTGAN,linkability_k1,department+age+city <-> role+salary+work_mode,1,1,True,1,200.0,0.0,0.013452415656846873
-Workforce,SDV CTGAN,linkability_k1,seniority+experience_years+city <-> department+performance_score+commute_km,1,1,True,1,200.0,0.0,0.011735561791813075
-Workforce,SDV CTGAN,linkability_k5,department+age+city <-> role+salary+work_mode,1,1,False,1,200.0,0.0,0.02439914100888082
-Workforce,SDV CTGAN,linkability_k5,seniority+experience_years+city <-> department+performance_score+commute_km,1,1,False,1,200.0,0.0,0.02439914100888082
-Workforce,SDV CTGAN,singling_out_multivariate,3-col,1,1,False,1,200.0,0.005955190901751669,0.09535753738681149
-Workforce,SDV CTGAN,singling_out_univariate,1-col,1,1,False,1,200.0,0.02021011145177643,0.05635924316195332
-Workforce,SDV GaussianCopula,inference_cls,department+role+city+commute_km -> work_mode,3,3,1.0,1,200.0,0.06290814576997568,0.23630431670216756
-Workforce,SDV GaussianCopula,inference_reg,seniority+age+experience_years+department -> salary,3,3,1.0,1,200.0,0.028158975933863708,0.10856147010160211
+Workforce,Independent Sampling,singling_out_univariate,1-col,3,3,0,1,200.0,0.0033180581646461735,0.03351182200398709
+Workforce,SDV CTGAN,inference_cls,department+role+city+commute_km -> work_mode,1,1,0,1,200.0,0.12507290149007888,0.25731279890518877
+Workforce,SDV CTGAN,inference_reg,seniority+age+experience_years+department -> salary,1,1,0,1,200.0,0.09046367611142303,0.1298001075439088
+Workforce,SDV CTGAN,linkability_k1,department+age+city <-> role+salary+work_mode,1,1,1,1,200.0,0.0,0.013452415656846873
+Workforce,SDV CTGAN,linkability_k1,seniority+experience_years+city <-> department+performance_score+commute_km,1,1,1,1,200.0,0.0,0.011735561791813075
+Workforce,SDV CTGAN,linkability_k5,department+age+city <-> role+salary+work_mode,1,1,0,1,200.0,0.0,0.02439914100888082
+Workforce,SDV CTGAN,linkability_k5,seniority+experience_years+city <-> department+performance_score+commute_km,1,1,0,1,200.0,0.0,0.02439914100888082
+Workforce,SDV CTGAN,singling_out_multivariate,3-col,1,1,0,1,200.0,0.005955190901751669,0.09535753738681149
+Workforce,SDV CTGAN,singling_out_univariate,1-col,1,1,0,1,200.0,0.0,0.021112502072908178
+Workforce,SDV GaussianCopula,inference_cls,department+role+city+commute_km -> work_mode,3,3,1,1,200.0,0.06290814576997568,0.23630431670216756
+Workforce,SDV GaussianCopula,inference_reg,seniority+age+experience_years+department -> salary,3,3,1,1,200.0,0.028158975933863708,0.10856147010160211
 Workforce,SDV GaussianCopula,linkability_k1,department+age+city <-> role+salary+work_mode,3,3,3,1,200.0,0.0,0.013452415656846873
 Workforce,SDV GaussianCopula,linkability_k1,seniority+experience_years+city <-> department+performance_score+commute_km,3,3,3,1,200.0,0.0,0.013452415656846873
 Workforce,SDV GaussianCopula,linkability_k5,department+age+city <-> role+salary+work_mode,3,3,2,1,200.0,0.006636116329292347,0.047001109617316045
 Workforce,SDV GaussianCopula,linkability_k5,seniority+experience_years+city <-> department+performance_score+commute_km,3,3,1,1,200.0,0.0016757093859519833,0.034183426705009665
 Workforce,SDV GaussianCopula,singling_out_multivariate,3-col,3,3,0,1,200.0,0.016367878270113535,0.14696387750333745
-Workforce,SDV GaussianCopula,singling_out_univariate,1-col,3,3,1,1,200.0,0.0,0.03683911828164402
-Workforce,SDV TVAE,inference_cls,department+role+city+commute_km -> work_mode,1,1,False,1,200.0,0.008626584779846532,0.17705838164027485
-Workforce,SDV TVAE,inference_reg,seniority+age+experience_years+department -> salary,1,1,False,1,200.0,0.0,0.047551739924899424
-Workforce,SDV TVAE,linkability_k1,department+age+city <-> role+salary+work_mode,1,1,True,1,200.0,0.0,0.011735561791813075
-Workforce,SDV TVAE,linkability_k1,seniority+experience_years+city <-> department+performance_score+commute_km,1,1,True,1,200.0,0.0,0.013452415656846873
-Workforce,SDV TVAE,linkability_k5,department+age+city <-> role+salary+work_mode,1,1,False,1,200.0,0.015234556610586914,0.052871454592685455
-Workforce,SDV TVAE,linkability_k5,seniority+experience_years+city <-> department+performance_score+commute_km,1,1,True,1,200.0,0.0,0.016755217496277765
-Workforce,SDV TVAE,singling_out_multivariate,3-col,1,1,False,1,200.0,0.0,0.07374138526509613
-Workforce,SDV TVAE,singling_out_univariate,1-col,1,1,False,1,200.0,0.0,0.02377419725439423
+Workforce,SDV GaussianCopula,singling_out_univariate,1-col,3,3,1,1,200.0,0.0,0.03400209333951661
+Workforce,SDV TVAE,inference_cls,department+role+city+commute_km -> work_mode,1,1,0,1,200.0,0.008626584779846532,0.17705838164027485
+Workforce,SDV TVAE,inference_reg,seniority+age+experience_years+department -> salary,1,1,0,1,200.0,0.0,0.047551739924899424
+Workforce,SDV TVAE,linkability_k1,department+age+city <-> role+salary+work_mode,1,1,1,1,200.0,0.0,0.011735561791813075
+Workforce,SDV TVAE,linkability_k1,seniority+experience_years+city <-> department+performance_score+commute_km,1,1,1,1,200.0,0.0,0.013452415656846873
+Workforce,SDV TVAE,linkability_k5,department+age+city <-> role+salary+work_mode,1,1,0,1,200.0,0.015234556610586914,0.052871454592685455
+Workforce,SDV TVAE,linkability_k5,seniority+experience_years+city <-> department+performance_score+commute_km,1,1,1,1,200.0,0.0,0.016755217496277765
+Workforce,SDV TVAE,singling_out_multivariate,3-col,1,1,0,1,200.0,0.0,0.07374138526509613
+Workforce,SDV TVAE,singling_out_univariate,1-col,1,1,0,1,200.0,0.01493126174090778,0.04032735198504831
