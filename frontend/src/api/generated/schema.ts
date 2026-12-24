@@ -959,6 +959,8 @@ export interface components {
         };
         /** ModelList */
         ModelList: {
+            /** Errors */
+            errors: string[];
             /** Models */
             models: components["schemas"]["ModelSummary"][];
         };

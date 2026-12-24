@@ -73,6 +73,10 @@ class ModelRegistry:
         """Text to append to "not found" errors. Only a project has broken files to report."""
         return ""
 
+    def load_errors(self) -> list[str]:
+        """Why some models cannot be served. The library only holds models it saved itself."""
+        return []
+
     def __init__(self, root_dir: Path | str | None = None) -> None:
         self.root = Path(root_dir) if root_dir else default_data_dir()
         self.root.mkdir(parents=True, exist_ok=True)

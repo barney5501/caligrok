@@ -5,14 +5,14 @@ import "@fontsource-variable/inter/index.css"
 import "@fontsource-variable/jetbrains-mono/index.css"
 import "./index.css"
 import { createQueryClient } from "@/api/query-client"
-import { DesignSystem } from "@/preview/design-system"
+import { App } from "@/app/app"
 
 const queryClient = createQueryClient()
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <QueryClientProvider client={queryClient}>
-      <DesignSystem />
+      <App />
     </QueryClientProvider>
   </StrictMode>,
 )

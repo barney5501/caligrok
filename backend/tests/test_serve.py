@@ -157,6 +157,21 @@ def test_a_broken_file_is_reported_with_its_line(folder, client, capsys, old, ne
         assert message in text
 
 
+def test_the_model_list_carries_the_load_errors(folder, client):
+    assert client.get("/api/v1/models").json()["errors"] == []
+    broken = folder / "bad.caligo.toml"
+    broken.write_text(SHOP.replace('"shop"', '"bad"').replace("count = 20", "count = = 20"), encoding="utf-8")
+
+    listed = client.get("/api/v1/models").json()
+
+    assert [m["model_id"] for m in listed["models"]] == ["shop"]
+    (error,) = listed["errors"]
+    assert "bad.caligo.toml:16:" in error
+
+    broken.unlink()
+    assert client.get("/api/v1/models").json()["errors"] == []
+
+
 def test_an_unknown_dependency_field_is_reported(folder, client):
     dependency = """
 [[entities.orders.dependencies]]
