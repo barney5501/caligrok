@@ -12,6 +12,7 @@ from pydantic import BaseModel, Field
 from caligo import __version__
 from caligo.analyzer.io import parse_csv_text, parse_json_payload
 from caligo.analyzer.learner import learn_portable_model
+from caligo.api import responses as out
 from caligo.core.schema import GenerationPolicy, PortableModel, PrivacyPolicy
 from caligo.evaluation.evaluator import evaluate_model_and_data
 from caligo.examples.demo_data import build_demo_model, build_demo_source_dataset
@@ -23,8 +24,8 @@ from caligo.generator.engine import (
 from caligo.privacy.engine import audit_portable_model
 from caligo.storage.registry import ModelRegistry
 
-api_router = APIRouter(prefix="/api/v1", tags=["caligo-v1"])
-entities_router = APIRouter(tags=["entities-mock-api"])
+api_router = APIRouter(prefix="/api/v1", tags=["caligo-v1"], responses=out.ERROR_RESPONSES)
+entities_router = APIRouter(tags=["entities-mock-api"], responses=out.ERROR_RESPONSES)
 
 
 def get_registry(request: Request) -> ModelRegistry:
@@ -70,18 +71,18 @@ class EvaluateRequest(BaseModel):
     synthetic_data: dict[str, list[dict[str, Any]]] | None = None
 
 
-@api_router.get("/health")
+@api_router.get("/health", response_model=out.Health)
 def health() -> dict[str, Any]:
     return {"status": "ok", "service": "caligo", "version": __version__, "offline": True}
 
 
-@api_router.get("/models")
+@api_router.get("/models", response_model=out.ModelList)
 def list_models(request: Request) -> dict[str, Any]:
     reg = get_registry(request)
     return {"models": reg.list_models()}
 
 
-@api_router.post("/models/design", status_code=201)
+@api_router.post("/models/design", status_code=201, response_model=out.ModelWithAudit)
 def design_model(body: DesignModelRequest, request: Request) -> dict[str, Any]:
     reg = get_registry(request)
     try:
@@ -105,7 +106,11 @@ def design_model(body: DesignModelRequest, request: Request) -> dict[str, Any]:
     return {"model": saved.model_dump(mode="json"), "audit": audit}
 
 
-@api_router.post("/models/preview")
+@api_router.post(
+    "/models/preview",
+    response_class=PlainTextResponse,
+    responses={200: {"content": {"application/toml": {"schema": {"type": "string"}}}}},
+)
 def preview_model(body: DesignModelRequest) -> PlainTextResponse:
     """Validate a designed model and return its portable TOML without saving it."""
     try:
@@ -123,7 +128,7 @@ def preview_model(body: DesignModelRequest) -> PlainTextResponse:
     return PlainTextResponse(content=dumps_model(model, "toml"), media_type="application/toml")
 
 
-@api_router.post("/models/learn", status_code=201)
+@api_router.post("/models/learn", status_code=201, response_model=out.ModelWithAudit)
 def learn_model(body: LearnModelRequest, request: Request) -> dict[str, Any]:
     reg = get_registry(request)
     try:
@@ -152,7 +157,7 @@ def learn_model(body: LearnModelRequest, request: Request) -> dict[str, Any]:
     return {"model": saved.model_dump(mode="json"), "audit": audit}
 
 
-@api_router.post("/models/import", status_code=201)
+@api_router.post("/models/import", status_code=201, response_model=out.ModelWithAudit)
 def import_model(body: ImportModelRequest, request: Request) -> dict[str, Any]:
     reg = get_registry(request)
     try:
@@ -163,7 +168,7 @@ def import_model(body: ImportModelRequest, request: Request) -> dict[str, Any]:
     return {"model": saved.model_dump(mode="json"), "audit": audit}
 
 
-@api_router.get("/models/{model_id}")
+@api_router.get("/models/{model_id}", response_model=out.ModelWithAudit)
 def get_model(model_id: str, request: Request, revision: int | None = None) -> dict[str, Any]:
     reg = get_registry(request)
     try:
@@ -173,7 +178,7 @@ def get_model(model_id: str, request: Request, revision: int | None = None) -> d
     return {"model": model.model_dump(mode="json"), "audit": audit_portable_model(model)}
 
 
-@api_router.get("/models/{model_id}/revisions")
+@api_router.get("/models/{model_id}/revisions", response_model=out.ModelRevisions)
 def list_revisions(model_id: str, request: Request) -> dict[str, Any]:
     reg = get_registry(request)
     revs = reg.list_revisions(model_id)
@@ -182,7 +187,7 @@ def list_revisions(model_id: str, request: Request) -> dict[str, Any]:
     return {"model_id": model_id, "revisions": revs}
 
 
-@api_router.delete("/models/{model_id}")
+@api_router.delete("/models/{model_id}", response_model=out.ModelDeleted)
 def delete_model(model_id: str, request: Request) -> dict[str, Any]:
     reg = get_registry(request)
     if not reg.delete(model_id):
@@ -190,7 +195,14 @@ def delete_model(model_id: str, request: Request) -> dict[str, Any]:
     return {"deleted": True, "model_id": model_id}
 
 
-@api_router.get("/models/{model_id}/export")
+@api_router.get(
+    "/models/{model_id}/export",
+    response_class=PlainTextResponse,
+    responses={200: {"content": {
+        "application/toml": {"schema": {"type": "string"}},
+        "application/json": {"schema": {"type": "string"}},
+    }}},
+)
 def export_model(
     model_id: str,
     request: Request,
@@ -212,7 +224,7 @@ def export_model(
     return PlainTextResponse(content=text, media_type=media)
 
 
-@api_router.post("/models/{model_id}/validate")
+@api_router.post("/models/{model_id}/validate", response_model=out.ModelValidation)
 def validate_model(model_id: str, request: Request, revision: int | None = None) -> dict[str, Any]:
     reg = get_registry(request)
     try:
@@ -222,7 +234,7 @@ def validate_model(model_id: str, request: Request, revision: int | None = None)
     return {"model_id": model_id, "revision": model.revision, "audit": audit_portable_model(model)}
 
 
-@api_router.post("/models/{model_id}/generate")
+@api_router.post("/models/{model_id}/generate", response_model=out.GenerationResult)
 def generate_batch(model_id: str, body: GenerateRequest, request: Request) -> dict[str, Any]:
     reg = get_registry(request)
     try:
@@ -242,7 +254,7 @@ def generate_batch(model_id: str, body: GenerateRequest, request: Request) -> di
         raise HTTPException(status_code=422, detail=str(exc)) from exc
 
 
-@api_router.get("/models/{model_id}/entities/{entity}/sample")
+@api_router.get("/models/{model_id}/entities/{entity}/sample", response_model=out.EntitySample)
 def sample_entity(
     model_id: str,
     entity: str,
@@ -280,7 +292,7 @@ def sample_entity(
     }
 
 
-@api_router.get("/models/{model_id}/entities/{entity}/record/{record_id}")
+@api_router.get("/models/{model_id}/entities/{entity}/record/{record_id}", response_model=out.RecordResult)
 def get_stateless_record(
     model_id: str,
     entity: str,
@@ -312,7 +324,7 @@ def get_stateless_record(
     }
 
 
-@api_router.post("/models/{model_id}/evaluate")
+@api_router.post("/models/{model_id}/evaluate", response_model=out.EvaluationReport)
 def evaluate_endpoint(model_id: str, body: EvaluateRequest, request: Request) -> dict[str, Any]:
     reg = get_registry(request)
     try:
@@ -329,7 +341,7 @@ def evaluate_endpoint(model_id: str, body: EvaluateRequest, request: Request) ->
     )
 
 
-@api_router.post("/demo/bootstrap")
+@api_router.post("/demo/bootstrap", response_model=out.DemoBootstrap)
 def bootstrap_demo(request: Request) -> dict[str, Any]:
     """Load the built-in employee_management demo model and return a sample source dataset."""
     reg = get_registry(request)
@@ -370,7 +382,7 @@ def _resolve_entity_ref(reg: ModelRegistry, entity_ref: str) -> tuple[PortableMo
     return matches[0]
 
 
-@entities_router.get("/entities")
+@entities_router.get("/entities", response_model=out.EntityList)
 def list_entities(request: Request) -> dict[str, Any]:
     reg = get_registry(request)
     items = []
@@ -386,7 +398,7 @@ def list_entities(request: Request) -> dict[str, Any]:
     return {"entities": items}
 
 
-@entities_router.get("/entities/{entity_ref}/generate")
+@entities_router.get("/entities/{entity_ref}/generate", response_model=out.EntityGeneration)
 def generate_entity_mock(
     entity_ref: str,
     request: Request,
@@ -416,7 +428,7 @@ def generate_entity_mock(
     }
 
 
-@entities_router.get("/entities/{entity_ref}/record/{record_id}")
+@entities_router.get("/entities/{entity_ref}/record/{record_id}", response_model=out.EntityRecord)
 def generate_entity_record_mock(
     entity_ref: str,
     record_id: int,
@@ -437,7 +449,7 @@ def generate_entity_record_mock(
     }
 
 
-@entities_router.get("/entities/{entity_ref}/config")
+@entities_router.get("/entities/{entity_ref}/config", response_model=out.EntityConfig)
 def get_entity_config(entity_ref: str, request: Request) -> dict[str, Any]:
     """PDF Mock API: GET /entities/{id}/config"""
     reg = get_registry(request)

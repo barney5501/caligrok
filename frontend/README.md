@@ -12,6 +12,24 @@ Open the local URL printed by Vite. The preview needs no backend or runtime
 internet connection. Inter, JetBrains Mono, icons, and the butterfly mark
 are served locally. The browser stores only the light or dark theme preference.
 
+## Talking to the backend
+
+Create `.venv` at the repository root first (see the root README), or set
+`CALIGO_PYTHON`.
+
+```sh
+pnpm dev:all       # FastAPI on 8000 (CALIGO_API_PORT to change) and Vite, with a proxy
+pnpm generate:api  # after changing a backend contract; commit the result
+pnpm test          # starts its own backend with a temporary model registry
+```
+
+- `src/api/` holds the client and one file per domain. Every failure is an `ApiError`
+  with a `kind`: `http`, `network`, `timeout`, `aborted` or `parse`.
+- `src/hooks/api.ts` holds the TanStack Query hooks: `useHealth`, `useModels`,
+  `useModel`, `useRecord`, `useGenerate`, `useEvaluate` and `useLoadDemo`.
+- There are no hooks for revisions, deleting or learning models yet. They wait for the
+  decision on how projects store their models.
+
 ## Working with the theme
 
 - `src/palette.css` defines the ten base colors and five shades of each, matched visually to the supplied image. For instance, `--color-teal` is the base and `--color-teal-1` through `--color-teal-5` are its shades.

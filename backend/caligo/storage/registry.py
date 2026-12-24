@@ -10,6 +10,7 @@ versions are migrated to TOML once, on registry startup.
 from __future__ import annotations
 
 import os
+import re
 import shutil
 from pathlib import Path
 from typing import Any
@@ -18,6 +19,15 @@ from caligo.core.schema import PortableModel
 from caligo.core.serialization import ModelFormat, dumps_model, loads_model
 
 MAX_IMPORT_BYTES = 5 * 1024 * 1024  # 5 MB safety limit
+
+
+# Same characters PortableModel.model_id allows. Anything else (separators, drive
+# letters, dots) could point outside the registry folder.
+_MODEL_ID_RE = re.compile(r"[A-Za-z0-9_-]+")
+
+
+class InvalidModelIdError(FileNotFoundError):
+    """The id cannot name a model, so no model with that id exists."""
 
 
 def default_data_dir() -> Path:
@@ -62,12 +72,15 @@ class ModelRegistry:
         _migrate_legacy_yaml(self.root)
 
     def _model_dir(self, model_id: str) -> Path:
-        if not model_id or "/" in model_id or ".." in model_id:
-            raise ValueError(f"Invalid model_id: {model_id}")
+        if not _MODEL_ID_RE.fullmatch(model_id):
+            raise InvalidModelIdError(f"Model '{model_id}' not found")
         return self.root / model_id
 
     def list_revisions(self, model_id: str) -> list[int]:
-        mdir = self._model_dir(model_id)
+        try:
+            mdir = self._model_dir(model_id)
+        except InvalidModelIdError:
+            return []
         if not mdir.exists():
             return []
         revs = []
@@ -127,7 +140,10 @@ class ModelRegistry:
         return results
 
     def delete(self, model_id: str) -> bool:
-        mdir = self._model_dir(model_id)
+        try:
+            mdir = self._model_dir(model_id)
+        except InvalidModelIdError:
+            return False
         if not mdir.exists():
             return False
         shutil.rmtree(mdir)

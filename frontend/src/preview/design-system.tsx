@@ -68,7 +68,7 @@ export function DesignSystem() {
         <div className={cn(container, "flex h-[72px] items-center justify-between")}>
           <div className="flex items-center gap-3 sm:gap-5">
             <div className="flex items-center gap-2.5 text-[23px] font-bold tracking-[-0.05em]">
-              <img src="/caligo.svg" width="34" height="31" alt="" />
+              <img src="/logo.png" width="34" height="30" alt="" />
               Caligo
             </div>
             <Separator orientation="vertical" className="data-[orientation=vertical]:h-5" />

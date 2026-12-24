@@ -1,0 +1,18 @@
+/** Short names for the generated schema types. */
+import type { components } from "./generated/schema"
+
+type Schemas = components["schemas"]
+
+export type Health = Schemas["Health"]
+export type ModelSummary = Schemas["ModelSummary"]
+export type ModelList = Schemas["ModelList"]
+export type ModelWithAudit = Schemas["ModelWithAudit"]
+export type PortableModel = Schemas["PortableModel-Output"]
+export type Audit = Schemas["Audit"]
+export type DemoBootstrap = Schemas["DemoBootstrap"]
+export type GenerateRequest = Schemas["GenerateRequest"]
+export type GenerationResult = Schemas["GenerationResult"]
+export type RecordResult = Schemas["RecordResult"]
+export type EvaluateRequest = Schemas["EvaluateRequest"]
+export type EvaluationReport = Schemas["EvaluationReport"]
+export type ModelFormat = "toml" | "json"
