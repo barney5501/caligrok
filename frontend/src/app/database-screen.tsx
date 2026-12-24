@@ -6,7 +6,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Switch } from "@/components/ui/switch"
-import { useDatabaseStatus, useListTables } from "@/hooks/api"
+import { useDatabaseStatus, useListTables, useModels } from "@/hooks/api"
+import { DatabaseFill } from "./database-fill"
 import { DatabaseModel } from "./database-model"
 import { EmptyState } from "./notice"
 
@@ -20,6 +21,9 @@ function Connect({ status }: { status: DatabaseStatus }) {
   const [useServer, setUseServer] = useState(status.env_url)
   const [connection, setConnection] = useState<Connection>()
   const list = useListTables()
+  const models = useModels().data?.models ?? []
+  // A preview of the fill holds for the files as they were then.
+  const files = models.map((model) => `${model.model_id}:${model.model_digest}`).join()
   const urlId = useId()
   const serverId = useId()
   const ready = !list.isPending && (useServer || url.trim() !== "")
@@ -83,7 +87,12 @@ function Connect({ status }: { status: DatabaseStatus }) {
           </Button>
         </CardContent>
       </Card>
-      {connection && <DatabaseModel url={connection.url} listing={connection.listing} />}
+      {connection && (
+        <>
+          <DatabaseModel url={connection.url} listing={connection.listing} />
+          <DatabaseFill key={files} url={connection.url} hasModels={models.length > 0} />
+        </>
+      )}
     </>
   )
 }

@@ -5,9 +5,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { evaluateModel, type EvaluateInput } from "@/api/evaluation"
 import { generateRecords, getRecord, type GenerateInput, type RecordParams } from "@/api/generation"
-import { createModel, getDatabaseStatus, listTables, type DatabaseUrl } from "@/api/database"
+import { createModel, fillDatabase, getDatabaseStatus, listTables, previewFill, type DatabaseUrl } from "@/api/database"
 import { getHealth } from "@/api/health"
-import type { CreateModelRequest, EntitySpec } from "@/api/types"
+import type { CreateModelRequest, EntitySpec, FillRequest } from "@/api/types"
 import { bootstrapDemo, getModel, listModels, saveModel } from "@/api/models"
 
 /** How often to ask again, so that edits to model files show up without a reload. */
@@ -116,6 +116,14 @@ export function useCreateModel() {
     gcTime: 0,
     onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.models }),
   })
+}
+
+export function usePreviewFill() {
+  return useMutation({ mutationFn: (url: DatabaseUrl) => previewFill(url), gcTime: 0 })
+}
+
+export function useFill() {
+  return useMutation({ mutationFn: (body: FillRequest) => fillDatabase(body), gcTime: 0 })
 }
 
 export function useLoadDemo() {

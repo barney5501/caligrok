@@ -220,6 +220,20 @@ def check(conn: psycopg.Connection, models: list[PortableModel], add: bool) -> l
     return tables
 
 
+def preview(
+    conn: psycopg.Connection, models: list[PortableModel]
+) -> tuple[list[tuple[str, int, int]], str | None]:
+    """(table, rows now, rows a fill inserts), parents first, and why `add` cannot be used."""
+    tables = check(conn, models, add=False)
+    counts = _row_counts(conn, tables)
+    try:
+        check(conn, models, add=True)
+        add_problem = None
+    except SeedError as exc:
+        add_problem = str(exc)
+    return [(t.name, counts[t.name], t.spec.count) for t in tables], add_problem
+
+
 # --- writing ---------------------------------------------------------------------
 
 def _row_counts(conn: psycopg.Connection, tables: list[Table]) -> dict[str, int]:

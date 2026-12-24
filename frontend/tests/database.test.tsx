@@ -118,3 +118,38 @@ test("chooses tables, says what is brought in and asks before overwriting", asyn
     { url: null, tables: ["employees"], overwrite: true },
   ])
 })
+
+test("shows what will be inserted, needs \"add more\" for filled tables and asks first", async () => {
+  const sent = stubDatabase({
+    "/api/v1/database": () => [200, { driver: true, install: "", env_url: true }],
+    "/api/v1/database/tables": () => [200, {
+      database: "app", server: "localhost:5432", db_schema: "public", file: "app.caligo.toml",
+      file_exists: false, tables: [table("departments")], left_out: [],
+    }],
+    "/api/v1/database/preview": () => [200, {
+      database: "app", server: "localhost:5432", models: "mark", add_problem: null,
+      tables: [{ name: "departments", rows: 3, insert: 100 }],
+    }],
+    "/api/v1/database/fill": () => [200, { inserted: { departments: 100 } }],
+  })
+  show()
+  fireEvent.click(await found("button", "Database"))
+  fireEvent.click(await found("button", "Connect"))
+  // The project server has the example's files, so there is something to fill.
+  await vi.waitFor(() => expect(screen.getByRole<HTMLButtonElement>("button", { name: "Check tables" }).disabled).toBe(false), { timeout: 10_000 })
+  fireEvent.click(screen.getByRole("button", { name: "Check tables" }))
+
+  const fillButton = (await found("button", "Fill…")) as HTMLButtonElement
+  expect(screen.getByRole("row", { name: "departments 3 100" })).toBeTruthy()
+  expect(fillButton.disabled).toBe(true)
+  fireEvent.click(checkbox("Add more rows to tables that already have some"))
+  fireEvent.click(fillButton)
+  const dialog = await found("dialog", "Insert 100 rows?")
+  expect(dialog.textContent).toContain("app on localhost:5432")
+  expect(sent).toHaveLength(3) // nothing is inserted before the answer
+  fireEvent.click(within(dialog).getByRole("button", { name: "Insert rows" }))
+
+  const done = await found("status", "Inserted")
+  expect(done.textContent).toContain("departments: inserted 100 rows")
+  expect(sent.at(-1)).toEqual({ url: null, models: "mark", add: true })
+})

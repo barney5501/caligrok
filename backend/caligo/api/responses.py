@@ -155,6 +155,24 @@ class CreatedModel(BaseModel):
     warnings: list[str]
 
 
+class FillTable(BaseModel):
+    name: str
+    rows: int  # in the table now
+    insert: int
+
+
+class FillPreview(BaseModel):
+    database: str
+    server: str
+    models: str  # send it back to fill exactly what was shown
+    tables: list[FillTable]  # parents first
+    add_problem: str | None  # why rows cannot be added to the ones there
+
+
+class Filled(BaseModel):
+    inserted: dict[str, int]
+
+
 # --- generation -------------------------------------------------------------
 
 class GenerationResult(BaseModel):

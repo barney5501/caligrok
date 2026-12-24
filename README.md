@@ -98,6 +98,8 @@ curl "http://127.0.0.1:8000/entities/employees/generate?size=100&seed=2260&age_g
 - A file that cannot be loaded is reported with its name and line; the other files keep working.
 - If two files define the same entity name, ask for `<model_id>:<entity>`.
 - It listens on your machine only. Use `--port` to change the port and `--dir` for another folder.
+- An empty folder is served too, so you can start from a database (see below). A folder
+  that does not exist is not.
 
 To try it from this repository: `caligo serve --dir examples/caligo`.
 
@@ -171,6 +173,33 @@ the ones `caligo serve` returns for the same seed and row count.
 To try it with the example, create its tables from [`examples/schema.sql`](examples/schema.sql)
 and run `caligo seed --dir examples/caligo`.
 
+## The Database screen
+
+The **Database** button of the web UI does `caligo init` and `caligo seed` without a
+terminal. It needs the `postgres` extra; without it the screen says how to install it.
+
+```bash
+uv pip install "/path/to/caligo/backend[postgres]"
+mkdir caligo                # if the project has none yet
+caligo serve
+```
+
+1. **Connect.** Enter the database URL; the field is hidden like a password. If `caligo serve`
+   was started with `DATABASE_URL` set, you can use that instead, and it is never sent to the
+   browser.
+2. **Create a model file.** Choose tables. A table that one of them references is included
+   too, and the screen says so. It writes `<database>.caligo.toml` as `caligo init` does and
+   shows what was guessed or left out. It asks before overwriting that file, and refuses a
+   table that another file already defines.
+3. **Fill the database.** "Check tables" shows every table of the model files with the rows it
+   has and the rows that would be added. Nothing is inserted until you confirm. If a table has
+   rows, you have to choose to add more. The data is that of `caligo seed` with its default
+   seed. Emptying tables is left to `caligo seed --reset`.
+
+The URL and its password stay in memory, in the page and in the server while a request runs.
+They are not written to a file, a log or the browser's storage, and they are left out of
+error messages. Only the server's own page can call these endpoints.
+
 ## Standalone Offline CLI
 
 ```bash
@@ -197,6 +226,7 @@ caligo evaluate --model model.caligo.toml --source source.json --seed 42
 - `GET  /api/v1/models/{model_id}/entities/{entity}/record/{record_id}?seed=42` — Stateless record-by-ID
 - `POST /api/v1/models/{model_id}/evaluate` — Evaluation & Explainability Cards
 - `POST /api/v1/demo/bootstrap` — Load built-in relational + nested demo model
+- `GET  /api/v1/database`, `POST /api/v1/database/{tables,model,preview,fill}` — The Database screen (`caligo serve` only)
 
 ### Developer Mock API (per 10.12 Specification)
 - `GET /entities` — List available entities

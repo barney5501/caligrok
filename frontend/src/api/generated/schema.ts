@@ -18,6 +18,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/database/fill": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Fill */
+        post: operations["fill_api_v1_database_fill_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/database/model": {
         parameters: {
             query?: never;
@@ -29,6 +46,23 @@ export interface paths {
         put?: never;
         /** Create Model */
         post: operations["create_model_api_v1_database_model_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/database/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Preview Fill */
+        post: operations["preview_fill_api_v1_database_preview_post"];
         delete?: never;
         options?: never;
         head?: never;
@@ -961,6 +995,47 @@ export interface components {
              */
             type: "integer" | "float" | "categorical" | "boolean" | "string" | "object" | "array";
         };
+        /** FillPreview */
+        FillPreview: {
+            /** Add Problem */
+            add_problem: string | null;
+            /** Database */
+            database: string;
+            /** Models */
+            models: string;
+            /** Server */
+            server: string;
+            /** Tables */
+            tables: components["schemas"]["FillTable"][];
+        };
+        /** FillRequest */
+        FillRequest: {
+            /**
+             * Add
+             * @default false
+             */
+            add: boolean;
+            /** Models */
+            models: string;
+            /** Url */
+            url?: string | null;
+        };
+        /** FillTable */
+        FillTable: {
+            /** Insert */
+            insert: number;
+            /** Name */
+            name: string;
+            /** Rows */
+            rows: number;
+        };
+        /** Filled */
+        Filled: {
+            /** Inserted */
+            inserted: {
+                [key: string]: number;
+            };
+        };
         /**
          * GaussianCopulaDependency
          * @description Continuous-on-continuous relationship via Gaussian Copula correlation matrix.
@@ -1428,6 +1503,84 @@ export interface operations {
             };
         };
     };
+    fill_api_v1_database_fill_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["FillRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Filled"];
+                };
+            };
+            /** @description Rejected by the Model Sanitizer */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not a project server, or another site's page */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Model, revision or entity not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description The model files are not as the page last saw them */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Invalid request or unsatisfiable conditions */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description The PostgreSQL driver is not installed */
+            501: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
     create_model_api_v1_database_model_post: {
         parameters: {
             query?: never;
@@ -1448,6 +1601,84 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CreatedModel"];
+                };
+            };
+            /** @description Rejected by the Model Sanitizer */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not a project server, or another site's page */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Model, revision or entity not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description The model files are not as the page last saw them */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Invalid request or unsatisfiable conditions */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description The PostgreSQL driver is not installed */
+            501: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    preview_fill_api_v1_database_preview_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConnectRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FillPreview"];
                 };
             };
             /** @description Rejected by the Model Sanitizer */

@@ -6,8 +6,10 @@ request runs, and nothing about a request goes into an error message or the log.
 
 from __future__ import annotations
 
+import hashlib
 import os
 import sys
+import threading
 import tomllib
 import traceback
 from collections.abc import Iterator
@@ -27,6 +29,8 @@ from caligo.api.routes import get_registry, require_own_page
 from caligo.storage.project import PATTERN, ProjectRegistry
 
 CONNECT_SECONDS = 10
+SEED = 42  # as `caligo seed` without --seed
+_filling = threading.Lock()  # two fills at once would both find the tables empty
 
 INSTALL = (
     "The database screen needs the PostgreSQL driver, the `postgres` extra of caligo. Install it with "
@@ -87,6 +91,11 @@ class ConnectRequest(BaseModel):
 class CreateModelRequest(ConnectRequest):
     tables: list[str] = Field(min_length=1)
     overwrite: bool = False
+
+
+class FillRequest(ConnectRequest):
+    models: str  # from the preview
+    add: bool = False  # add rows to tables that have some
 
 
 def _driver_installed() -> bool:
@@ -239,3 +248,50 @@ def create_model(body: CreateModelRequest, folder: Path = Depends(project_folder
             "warnings": report.warnings
             + [f"{name} could not be read, so it was not checked for the same tables" for name in unread],
         }
+
+
+def _load(folder: Path) -> tuple[list[Any], str]:
+    """The models `caligo seed` would fill, and a mark that changes when any of them does."""
+    if not _driver_installed():
+        raise HTTPException(status_code=501, detail=INSTALL)
+    from caligo.database.seed import SeedError, load_models
+
+    try:
+        models = load_models(folder)
+    except SeedError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from None
+    listed = "\n".join(f"{model.model_id} {model.model_digest}" for model in models)
+    return models, hashlib.sha256(listed.encode("utf-8")).hexdigest()
+
+
+@database_router.post("/preview", response_model=out.FillPreview)
+def preview_fill(body: ConnectRequest, folder: Path = Depends(project_folder)) -> dict[str, Any]:
+    models, mark = _load(folder)
+    with _database(body, "") as conn:
+        from caligo.database.seed import preview
+
+        conn.read_only = True
+        tables, add_problem = preview(conn, models)
+        return {
+            "database": conn.info.dbname,
+            "server": _server(conn),
+            "models": mark,
+            "tables": [{"name": name, "rows": rows, "insert": insert} for name, rows, insert in tables],
+            "add_problem": add_problem,
+        }
+
+
+@database_router.post("/fill", response_model=out.Filled)
+def fill(body: FillRequest, folder: Path = Depends(project_folder)) -> dict[str, Any]:
+    models, mark = _load(folder)
+    if mark != body.models:
+        raise HTTPException(status_code=409, detail="The model files changed. Check the tables again.")
+    if not _filling.acquire(blocking=False):
+        raise HTTPException(status_code=409, detail="The database is already being filled")
+    try:
+        with _database(body, "Nothing was changed. ") as conn:
+            from caligo.database.seed import seed_database
+
+            return {"inserted": seed_database(conn, models, seed=SEED, add=body.add)}
+    finally:
+        _filling.release()

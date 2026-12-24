@@ -22,7 +22,15 @@ ROOT = Path(__file__).resolve().parents[2]
 TEST_URL = os.environ.get("CALIGO_TEST_DATABASE_URL")
 SCHEMA = "caligo_database_api_test"
 SECRET = "hunter2-SECRET"
-ENDPOINTS = ["tables", "model"]
+ENDPOINTS = ["tables", "model", "preview", "fill"]
+SHOP = """\
+model_id = "shop"
+[entities.customers]
+count = 5
+[entities.customers.fields.id]
+type = "integer"
+primary_key = true
+"""
 
 
 @pytest.fixture(autouse=True)
@@ -198,6 +206,108 @@ def test_the_database_error_is_shown_as_on_the_command_line(client, url, db, fol
     assert "has no current schema" in response.json()["detail"]
 
 
+# --- filling ---------------------------------------------------------------------
+
+def counts(db, *tables):
+    return [db.execute(f"SELECT count(*) FROM {table}").fetchone()[0] for table in tables]
+
+
+def client_mark(folder):
+    """The mark a preview of these files carries."""
+    from caligo.api.database import _load
+
+    return _load(folder)[1]
+
+
+@pytest.fixture
+def created(client, url, example):
+    return ok(post(client, "model", url=url, tables=["employees"]))
+
+
+def test_the_preview_says_what_will_happen_without_doing_it(client, url, db, created):
+    preview = ok(post(client, "preview", url=url))
+
+    assert preview["tables"] == [
+        {"name": "departments", "rows": 0, "insert": 100},
+        {"name": "employees", "rows": 0, "insert": 100},
+    ]
+    assert preview["add_problem"] is None
+    assert counts(db, "departments", "employees") == [0, 0]
+
+
+def test_fills_empty_tables(client, url, db, created):
+    mark = ok(post(client, "preview", url=url))["models"]
+
+    filled = ok(post(client, "fill", url=url, models=mark))
+
+    assert filled["inserted"] == {"departments": 100, "employees": 100}
+    assert counts(db, "departments", "employees", "notes") == [100, 100, 0]
+
+
+def test_tables_with_rows_are_refused_unless_rows_are_to_be_added(client, url, db, created):
+    mark = ok(post(client, "preview", url=url))["models"]
+    ok(post(client, "fill", url=url, models=mark))
+
+    assert [t["rows"] for t in ok(post(client, "preview", url=url))["tables"]] == [100, 100]
+    refused = post(client, "fill", url=url, models=mark)
+    assert refused.status_code == 422
+    assert "these tables already have rows: departments (100), employees (100)" in refused.json()["detail"]
+    assert counts(db, "departments", "employees") == [100, 100]
+
+    ok(post(client, "fill", url=url, models=mark, add=True))
+    assert counts(db, "departments", "employees") == [200, 200]
+
+
+def test_there_is_no_way_to_empty_a_table(client, url, db, created):
+    mark = ok(post(client, "preview", url=url))["models"]
+    ok(post(client, "fill", url=url, models=mark))
+
+    refused = post(client, "fill", url=url, models=mark, reset=True)
+
+    assert refused.status_code == 422
+    assert counts(db, "departments", "employees") == [100, 100]
+
+
+def test_a_model_changed_after_the_preview_is_not_filled(client, url, db, folder, created):
+    mark = ok(post(client, "preview", url=url))["models"]
+    path = folder / created["file"]
+    path.write_text(path.read_text(encoding="utf-8").replace("count = 100", "count = 7"), encoding="utf-8")
+
+    refused = post(client, "fill", url=url, models=mark)
+
+    assert refused.status_code == 409
+    assert counts(db, "departments", "employees") == [0, 0]
+
+
+def test_the_servers_error_is_the_command_lines(client, url, db, created):
+    db.execute("ALTER TABLE departments ADD CONSTRAINT nothing CHECK (budget_k < 0)")
+    mark = ok(post(client, "preview", url=url))["models"]
+
+    refused = post(client, "fill", url=url, models=mark)
+
+    detail = refused.json()["detail"]
+    assert refused.status_code == 422
+    assert detail.startswith("Nothing was changed. The database said: new row for relation")
+    assert 'violates check constraint "nothing". Failing row contains' in detail
+    assert counts(db, "departments", "employees") == [0, 0]
+
+
+def test_a_database_that_does_not_match_is_explained(client, url, db, created):
+    db.execute("DROP TABLE employees")
+
+    refused = post(client, "preview", url=url)
+
+    assert refused.status_code == 422
+    assert "table 'employees' does not exist" in refused.json()["detail"]
+
+
+def test_without_model_files_there_is_nothing_to_fill(client):
+    refused = post(client, "preview", url="postgresql://localhost/x")
+
+    assert refused.status_code == 422
+    assert "no *.caligo.toml files" in refused.json()["detail"]
+
+
 # --- without a database ----------------------------------------------------------
 
 def test_status_without_a_database_url(client):
@@ -238,7 +348,9 @@ def test_without_the_driver_the_screen_says_how_to_install_it(client, monkeypatc
 )
 def test_another_sites_page_is_refused(client, folder, headers):
     responses = [client.get("/api/v1/database", headers=headers)] + [
-        client.post(f"/api/v1/database/{path}", json={"url": None, "tables": ["a"]}, headers=headers)
+        client.post(
+            f"/api/v1/database/{path}", json={"url": None, "tables": ["a"], "models": "x"}, headers=headers
+        )
         for path in ENDPOINTS
     ]
 
@@ -267,22 +379,26 @@ BAD_URLS = [
 def bad_bodies():
     """Requests that fail before, during and after validation."""
     url = f"postgresql://user:{SECRET}@127.0.0.1:1/db"
-    bodies = [{"url": u, "tables": ["a"]} for u in BAD_URLS]
+    bodies = [{"url": u, "tables": ["a"], "models": "x"} for u in BAD_URLS]
     bodies += [
         {"url": [url], "tables": ["a"]},
         {"url": {url: url}, "tables": ["a"]},
         {"url": url, "tables": url},
         {"url": url, "tables": []},
         {"url": url, "tables": ["a"], "overwrite": url},
+        {"url": url, "models": url},
+        {"url": url, "models": "x", "add": url},
         [url],
         url,
     ]
     return bodies
 
 
-def test_the_password_appears_in_no_response_or_log(client, capsys, caplog):
+def test_the_password_appears_in_no_response_or_log(client, folder, capsys, caplog):
     import json
 
+    # With a model file, `preview` and `fill` get as far as connecting.
+    (folder / "shop.caligo.toml").write_text(SHOP, encoding="utf-8")
     caplog.set_level(logging.DEBUG)
     for path in ENDPOINTS:
         # json.dumps escapes the lone surrogate, which the client's own encoder cannot send.
@@ -295,11 +411,13 @@ def test_the_password_appears_in_no_response_or_log(client, capsys, caplog):
     assert SECRET not in output.out + output.err + caplog.text
 
 
-def test_a_refused_connection_does_not_show_the_password(client, url, capsys, caplog):
+def test_a_refused_connection_does_not_show_the_password(client, folder, url, capsys, caplog):
+    (folder / "shop.caligo.toml").write_text(SHOP, encoding="utf-8")
+    mark = client_mark(folder)
     wrong = psycopg.conninfo.make_conninfo(url, password=SECRET, dbname="no_such_database")
 
     for path in ENDPOINTS:
-        response = post(client, path, url=wrong, tables=["a"])
+        response = post(client, path, url=wrong, tables=["a"], models=mark)
         assert response.status_code == 422
         assert "cannot connect to the database" in response.json()["detail"]
         assert SECRET not in response.text
