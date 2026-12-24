@@ -7,7 +7,7 @@ to the user's repository, so nothing stored in the database may end up in one.
 from __future__ import annotations
 
 import re
-from collections.abc import Callable
+from collections.abc import Callable, Collection
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -517,23 +517,64 @@ def _entity(
     return {"count": COUNT, "fields": fields}
 
 
-# --- writing the file ------------------------------------------------------------
+# --- choosing tables -------------------------------------------------------------
 
-def init_model(
-    conn: psycopg.Connection, folder: Path, overwrite: Callable[[Path], bool]
-) -> Report | None:
-    """Write `<folder>/<database>.caligo.toml`. Returns None if an existing file is kept."""
-    conn.read_only = True
-    database = conn.info.dbname
-    path = folder / (re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", database) + ".caligo.toml")
-    if path.exists() and not overwrite(path):
-        return None
+def model_names(database: str) -> tuple[str, str]:
+    """The file name and the model_id that `init_model` gives this database."""
+    return (
+        re.sub(r'[<>:"/\\|?*\x00-\x1f]', "_", database) + ".caligo.toml",
+        re.sub(r"[^A-Za-z0-9_-]", "_", database),
+    )
 
+
+def read_database(conn: psycopg.Connection, path: Path) -> tuple[Report, dict[int, Table]]:
+    """The tables of the current schema, by oid, and the start of the report about them."""
     schema = conn.execute("SELECT current_schema()").fetchone()[0]
     if schema is None:
         raise SeedError("the database URL has no current schema; check its search_path")
     report = Report(path, schema)
-    tables = _read_tables(conn, report)
+    return report, _read_tables(conn, report)
+
+
+def with_parents(tables: dict[int, Table], names: Collection[str]) -> dict[int, Table]:
+    """The named tables and every table they reference, directly or through another."""
+    by_name = {table.name: oid for oid, table in tables.items()}
+    unknown = sorted(set(names) - set(by_name))
+    if unknown:
+        raise SeedError(f"no such table in the database: {', '.join(unknown)}")
+    chosen = {by_name[name] for name in names}
+    waiting = list(chosen)
+    for oid in waiting:  # grows while it is walked
+        for key in tables[oid].keys:
+            if key.parent in tables and key.parent not in chosen:
+                chosen.add(key.parent)
+                waiting.append(key.parent)
+    return {oid: table for oid, table in tables.items() if oid in chosen}
+
+
+# --- writing the file ------------------------------------------------------------
+
+def init_model(
+    conn: psycopg.Connection,
+    folder: Path,
+    overwrite: Callable[[Path], bool],
+    only: Collection[str] | None = None,
+) -> Report | None:
+    """Write `<folder>/<database>.caligo.toml`. Returns None if an existing file is kept.
+
+    `only` limits the file to these tables and the ones they reference.
+    """
+    conn.read_only = True
+    database = conn.info.dbname
+    file_name, model_id = model_names(database)
+    path = folder / file_name
+    existed = path.exists()
+    if existed and not overwrite(path):
+        return None
+
+    report, tables = read_database(conn, path)
+    if only is not None:
+        tables = with_parents(tables, only)
     kept, refused = _references(tables, report)
     entities = {}
     for oid, table in tables.items():
@@ -541,14 +582,15 @@ def init_model(
         if entity:
             entities[table.name] = entity
     if not entities:
-        raise SeedError("\n  ".join([f"no tables to write in schema '{schema}'", *report.left_out]))
+        raise SeedError("\n  ".join([f"no tables to write in schema '{report.schema}'", *report.left_out]))
 
-    model_id = re.sub(r"[^A-Za-z0-9_-]", "_", database)
     text = (
         "# Created by `caligo init` from the structure of the database. Edit it freely.\n\n"
         + tomli_w.dumps({"model_id": model_id, "entities": entities})
     )
     loads_model(text)  # never leave a file that cannot load
     folder.mkdir(parents=True, exist_ok=True)
-    path.write_text(text, encoding="utf-8")
+    # "x" keeps a file that appeared since it was looked for.
+    with path.open("w" if existed else "x", encoding="utf-8") as file:
+        file.write(text)
     return report

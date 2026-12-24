@@ -1,12 +1,15 @@
 import { useState } from "react"
+import { Database } from "lucide-react"
 import { isApiError } from "@/api/errors"
 import type { ModelSummary } from "@/api/types"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useHealth, useModels } from "@/hooks/api"
 import type { Edit } from "@/lib/edit"
 import { cn } from "@/lib/utils"
 import { DataPanel } from "./data-panel"
+import { DatabaseScreen } from "./database-screen"
 import { newDraft, type Draft } from "./draft"
 import { Banner, EmptyState } from "./notice"
 import { SchemaPanel } from "./schema-panel"
@@ -77,6 +80,17 @@ export function App() {
   const offline = [healthError, modelsError].some((error) => isApiError(error) && error.kind === "network")
 
   const [selected, setSelected] = useState<Selection>()
+  const [screen, setScreen] = useState<"entities" | "database">("entities")
+  // Once opened it stays mounted, so that leaving it does not forget the connection.
+  const [databaseOpened, setDatabaseOpened] = useState(false)
+  const openDatabase = () => {
+    setScreen("database")
+    setDatabaseOpened(true)
+  }
+  const openEntity = (selection: Selection) => {
+    setSelected(selection)
+    setScreen("entities")
+  }
   // Kept here so that the controls survive switching entities and a file that is briefly broken.
   const [drafts, setDrafts] = useState<Record<string, Draft>>({})
 
@@ -110,7 +124,9 @@ export function App() {
       ) : (
         <EmptyState title="No model files">
           Add a <code className="font-mono">*.caligo.toml</code> file to the folder that{" "}
-          <code className="font-mono">caligo serve</code> reads (<code className="font-mono">./caligo</code> by default).
+          <code className="font-mono">caligo serve</code> reads (<code className="font-mono">./caligo</code> by default),
+          or make one from the tables of a database.
+          <Button type="button" className="mx-auto mt-4 flex" onClick={openDatabase}>Connect to a database</Button>
         </EmptyState>
       )
     }
@@ -157,7 +173,18 @@ export function App() {
           <img src="/logo.png" width="30" height="26" alt="" />
           Caligo
         </div>
-        <ThemeToggle />
+        <div className="flex items-center gap-2">
+          <Button
+            type="button"
+            variant={screen === "database" ? "secondary" : "ghost"}
+            size="sm"
+            aria-pressed={screen === "database"}
+            onClick={screen === "database" ? () => setScreen("entities") : openDatabase}
+          >
+            <Database /> Database
+          </Button>
+          <ThemeToggle />
+        </div>
       </header>
       {offline && models.data && (
         <Banner tone="danger">
@@ -175,8 +202,18 @@ export function App() {
         </Banner>
       )}
       <div className="flex min-h-0 flex-1 flex-col md:flex-row">
-        {list.length > 0 && <EntityList models={list} selected={selected} onSelect={setSelected} />}
-        <main className="flex min-h-0 min-w-0 flex-1 flex-col">{content()}</main>
+        {list.length > 0 && (
+          <EntityList models={list} selected={screen === "entities" ? selected : undefined} onSelect={openEntity} />
+        )}
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col">
+          {/* Hidden rather than removed: generated rows live in these components. */}
+          <div hidden={screen !== "entities"} className="flex min-h-0 flex-1 flex-col">{content()}</div>
+          {databaseOpened && (
+            <div hidden={screen !== "database"} className="flex min-h-0 flex-1 flex-col">
+              <DatabaseScreen />
+            </div>
+          )}
+        </main>
       </div>
     </div>
   )

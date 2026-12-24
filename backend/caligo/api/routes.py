@@ -73,7 +73,7 @@ def require_own_page(request: Request) -> None:
         or (origin is not None and urlsplit(origin).netloc != host)
         or request.headers.get("sec-fetch-site", "same-origin") not in ("same-origin", "none")
     ):
-        raise HTTPException(status_code=403, detail="Only this server's own page can save")
+        raise HTTPException(status_code=403, detail="Only this server's own page can do this")
 
 
 class GenerateRequest(BaseModel):
