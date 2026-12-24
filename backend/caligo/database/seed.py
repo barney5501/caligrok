@@ -81,16 +81,19 @@ def load_models(folder: Path) -> list[PortableModel]:
 
 # --- connecting without ever printing the password ------------------------------
 
-def connect(url: str) -> psycopg.Connection:
+def connect(url: str, timeout: int | None = None) -> psycopg.Connection:
+    """`timeout` bounds the wait for the server, unless the URL sets its own."""
     try:
-        password = str(conninfo_to_dict(url).get("password") or "")
+        parts = conninfo_to_dict(url)
+        password = str(parts.get("password") or "")
     except psycopg.Error:
         # The parser's message quotes the string, password included.
         raise SeedError(
             "the database URL is not valid; expected postgresql://user:password@host:port/dbname"
         ) from None
+    options = {"connect_timeout": timeout} if timeout and "connect_timeout" not in parts else {}
     try:
-        return psycopg.connect(url)
+        return psycopg.connect(url, **options)
     except psycopg.Error as exc:
         # An unescaped @ / ? or # splits a password, and libpq then quotes the pieces
         # as a host or port name, so its message cannot be shown at all.

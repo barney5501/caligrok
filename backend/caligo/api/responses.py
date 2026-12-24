@@ -114,6 +114,47 @@ class DemoBootstrap(BaseModel):
     sample_source_data: Dataset
 
 
+# --- the database screen ----------------------------------------------------
+
+class DatabaseStatus(BaseModel):
+    driver: bool  # the `postgres` extra is installed
+    install: str  # how to install it
+    env_url: bool  # the server has a DATABASE_URL; the URL itself is never sent
+
+
+class DatabaseColumn(BaseModel):
+    name: str
+    type: str
+    required: bool
+
+
+class DatabaseTable(BaseModel):
+    name: str
+    columns: list[DatabaseColumn]
+    references: list[str]  # tables that choosing this one brings in
+    defined_in: str | None  # another model file that already defines it
+
+
+class DatabaseTables(BaseModel):
+    database: str
+    server: str  # host and port
+    db_schema: str
+    file: str  # the model file that would be written
+    file_exists: bool
+    tables: list[DatabaseTable]
+    left_out: list[str]  # tables that cannot be chosen, and why
+
+
+class CreatedModel(BaseModel):
+    file: str
+    db_schema: str
+    added: list[str]  # brought in because a chosen table references them
+    tables: dict[str, list[str]]  # table -> fields written
+    guessed: list[str]
+    left_out: list[str]
+    warnings: list[str]
+
+
 # --- generation -------------------------------------------------------------
 
 class GenerationResult(BaseModel):
