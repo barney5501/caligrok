@@ -54,6 +54,11 @@ ERROR_RESPONSES: dict[int | str, dict[str, Any]] = {
     422: {"model": ApiError, "description": "Invalid request or unsatisfiable conditions"},
 }
 
+SAVE_RESPONSES: dict[int | str, dict[str, Any]] = {
+    403: {"model": ApiError, "description": "Not a project server, or another site's page"},
+    409: {"model": ApiError, "description": "The file changed since it was loaded"},
+}
+
 
 # --- health and models ------------------------------------------------------
 
@@ -84,6 +89,7 @@ class ModelList(BaseModel):
 class ModelWithAudit(BaseModel):
     model: PortableModel
     audit: Audit
+    editable: bool = False  # saved back to a model file with PUT
 
 
 class ModelRevisions(BaseModel):

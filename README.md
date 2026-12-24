@@ -89,7 +89,11 @@ only needs a restart.
 curl "http://127.0.0.1:8000/entities/employees/generate?size=100&seed=2260&age_gt=40"
 ```
 
-- The files are the source of truth. There is no import step, and the server never writes to them.
+- The files are the source of truth. There is no import step.
+- The Schema tab saves changes to columns and relationships back to the file they came
+  from. Comments and layout stay; a `model_digest` in the file is updated. A change that
+  would not load is refused, as is one to a file that changed on disk since the page read
+  it. The server does not add, import or delete models, and only its own page can save.
 - Edit a file and the next request uses it.
 - A file that cannot be loaded is reported with its name and line; the other files keep working.
 - If two files define the same entity name, ask for `<model_id>:<entity>`.
@@ -151,6 +155,7 @@ caligo evaluate --model model.caligo.toml --source source.json --seed 42
 - `POST /api/v1/models/preview` — Validate a designed model and return its TOML without saving
 - `POST /api/v1/models/learn` — Learn model from CSV or JSON with `PrivacyPolicy`
 - `GET  /api/v1/models/{model_id}` — Inspect model & sanitizer audit
+- `PUT  /api/v1/models/{model_id}` — Save edited entities to their `.caligo.toml` file (`caligo serve` only)
 - `GET  /api/v1/models/{model_id}/export?format=toml|json` — Export portable artifact
 - `POST /api/v1/models/import` — Safely import & validate portable TOML or JSON artifact
 - `POST /api/v1/models/{model_id}/validate` — Run Model Sanitizer

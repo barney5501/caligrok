@@ -11,7 +11,7 @@ from fastapi.staticfiles import StaticFiles
 
 from caligo.version import __version__
 from caligo.api.routes import api_router, entities_router
-from caligo.storage.project import ProjectRegistry, ReadOnlyProjectError
+from caligo.storage.project import ProjectRegistry, SaveError
 from caligo.storage.registry import ModelRegistry
 
 WEB_DIR = Path(__file__).resolve().parents[1] / "web"
@@ -34,12 +34,12 @@ def create_app(data_dir: Path | str | None = None, registry: ModelRegistry | Non
     app.include_router(api_router)
     app.include_router(entities_router)
 
-    @app.exception_handler(ReadOnlyProjectError)
-    def read_only(_request: Request, exc: ReadOnlyProjectError) -> JSONResponse:
-        return JSONResponse(status_code=403, content={"detail": str(exc)})
+    @app.exception_handler(SaveError)
+    def refused(_request: Request, exc: SaveError) -> JSONResponse:
+        return JSONResponse(status_code=exc.status_code, content={"detail": str(exc)})
 
     if isinstance(registry, ProjectRegistry):
-        # Never the library page here: it saves and deletes models, which a project refuses.
+        # Never the library page here: it creates and deletes models, which a project refuses.
         if (UI_DIR / "index.html").is_file():
             # A mount at "/" matches every path, so it must come after all the routes.
             app.mount("/", StaticFiles(directory=UI_DIR, html=True), name="ui")

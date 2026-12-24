@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 from typing import Any, Literal
+from urllib.parse import urlsplit
 
 from caligo.core.serialization import ModelFormat, dumps_model, loads_model_dict
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 
@@ -13,7 +14,7 @@ from caligo.version import __version__
 from caligo.analyzer.io import parse_csv_text, parse_json_payload
 from caligo.analyzer.learner import learn_portable_model
 from caligo.api import responses as out
-from caligo.core.schema import GenerationPolicy, PortableModel, PrivacyPolicy
+from caligo.core.schema import EntitySpec, GenerationPolicy, PortableModel, PrivacyPolicy
 from caligo.evaluation.evaluator import evaluate_model_and_data
 from caligo.examples.demo_data import build_demo_model, build_demo_source_dataset
 from caligo.generator.engine import (
@@ -22,7 +23,7 @@ from caligo.generator.engine import (
     generate_record,
 )
 from caligo.privacy.engine import audit_portable_model
-from caligo.storage.project import ReadOnlyProjectError
+from caligo.storage.project import ProjectRegistry, SaveError
 from caligo.storage.registry import ModelRegistry
 
 api_router = APIRouter(prefix="/api/v1", tags=["caligo-v1"], responses=out.ERROR_RESPONSES)
@@ -52,6 +53,27 @@ class LearnModelRequest(BaseModel):
 
 class ImportModelRequest(BaseModel):
     content: str
+
+
+class SaveModelRequest(BaseModel):
+    model_digest: str  # of the model as it was loaded
+    entities: dict[str, EntitySpec]  # only those listed are replaced
+
+
+def require_own_page(request: Request) -> None:
+    """Refuse a write that a page of another site makes this browser send.
+
+    The host check is what stops a site whose name was re-pointed at this machine: the
+    browser then treats it as the same origin.
+    """
+    host = request.headers.get("host", "")
+    origin = request.headers.get("origin")
+    if (
+        urlsplit(f"//{host}").hostname not in ("127.0.0.1", "localhost", "::1")
+        or (origin is not None and urlsplit(origin).netloc != host)
+        or request.headers.get("sec-fetch-site", "same-origin") not in ("same-origin", "none")
+    ):
+        raise HTTPException(status_code=403, detail="Only this server's own page can save")
 
 
 class GenerateRequest(BaseModel):
@@ -163,7 +185,7 @@ def import_model(body: ImportModelRequest, request: Request) -> dict[str, Any]:
     reg = get_registry(request)
     try:
         saved = reg.import_text(body.content)
-    except ReadOnlyProjectError:
+    except SaveError:
         raise
     except Exception as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
@@ -178,7 +200,29 @@ def get_model(model_id: str, request: Request, revision: int | None = None) -> d
         model = reg.get(model_id, revision)
     except FileNotFoundError as exc:
         raise HTTPException(status_code=404, detail=str(exc)) from exc
-    return {"model": model.model_dump(mode="json"), "audit": audit_portable_model(model)}
+    return {
+        "model": model.model_dump(mode="json"),
+        "audit": audit_portable_model(model),
+        "editable": isinstance(reg, ProjectRegistry),
+    }
+
+
+@api_router.put(
+    "/models/{model_id}",
+    response_model=out.ModelWithAudit,
+    responses=out.SAVE_RESPONSES,
+    dependencies=[Depends(require_own_page)],
+)
+def save_model(model_id: str, body: SaveModelRequest, request: Request) -> dict[str, Any]:
+    """Save edited entities back to the project's model file (`caligo serve` only)."""
+    reg = get_registry(request)
+    if not isinstance(reg, ProjectRegistry):
+        raise HTTPException(status_code=403, detail="Only `caligo serve` saves to model files")
+    try:
+        model = reg.update(model_id, body.model_digest, body.entities)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    return {"model": model.model_dump(mode="json"), "audit": audit_portable_model(model), "editable": True}
 
 
 @api_router.get("/models/{model_id}/revisions", response_model=out.ModelRevisions)

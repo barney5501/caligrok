@@ -1,8 +1,9 @@
 """Models read straight from a project's `caligo/*.caligo.toml` files (`caligo serve`).
 
-The files are the source of truth: nothing is imported, copied or written. Each access
-reads the folder again and re-parses only the files whose content changed, so an edit
-shows up on the next request.
+The files are the source of truth: nothing is imported or copied. Each access reads the
+folder again and re-parses only the files whose content changed, so an edit shows up on
+the next request. The one write is `ProjectRegistry.update`, which changes the edited
+values of one file in place.
 """
 
 from __future__ import annotations
@@ -10,22 +11,30 @@ from __future__ import annotations
 import ast
 import os
 import re
+import shutil
 import sys
+import tempfile
+import threading
+import time
 import tomllib
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+import tomlkit
 from pydantic import ValidationError
 
 from caligo.core.constraints import validate_expression
 from caligo.core.schema import (
     CPTDependency,
+    EntitySpec,
     GaussianCopulaDependency,
     PortableModel,
 )
 from caligo.generator.engine import get_compiled_entity
 from caligo.privacy.engine import audit_portable_model
+from caligo.storage.edit import edit_text
 from caligo.storage.registry import ModelRegistry
 
 PATTERN = "*.caligo.toml"
@@ -33,14 +42,27 @@ PATTERN = "*.caligo.toml"
 Loc = tuple[Any, ...]
 
 
-class ReadOnlyProjectError(Exception):
-    """A project server never changes the project's files."""
+class SaveError(Exception):
+    """A change to the project's files that is refused; the files stay as they were."""
+
+    def __init__(self, message: str, status_code: int = 422) -> None:
+        super().__init__(message)
+        self.status_code = status_code
+
+
+class ProjectRefusedError(SaveError):
+    """A project server does not create, import or delete models."""
 
     def __init__(self) -> None:
         super().__init__(
-            "This server reads the project's .caligo.toml files and does not change them. "
-            "Edit the files instead."
+            "This server does not add, import or delete models. Add or remove "
+            ".caligo.toml files in the project instead.",
+            403,
         )
+
+
+def _changed_on_disk() -> SaveError:
+    return SaveError("The file changed on disk. Reload it and make the change again.", 409)
 
 
 @dataclass
@@ -52,7 +74,7 @@ class _File:
 
 
 class ProjectRegistry(ModelRegistry):
-    """Read-only registry over one folder of model files."""
+    """Registry over one folder of model files."""
 
     unique_entity_names = True
 
@@ -61,6 +83,7 @@ class ProjectRegistry(ModelRegistry):
         self.root = Path(folder)
         self._files: dict[Path, _File] = {}
         self._reported: set[str] = set()
+        self._saving = threading.Lock()
 
     # --- reading ------------------------------------------------------------
 
@@ -143,16 +166,157 @@ class ProjectRegistry(ModelRegistry):
             for _, model in sorted(self._scan()[0].items())
         ]
 
-    # --- writing is refused -------------------------------------------------
+    # --- writing ------------------------------------------------------------
+
+    def update(self, model_id: str, digest: str, entities: dict[str, EntitySpec]) -> PortableModel:
+        """Replace these entities in the file that holds `model_id`.
+
+        `digest` is the `model_digest` the caller loaded. A file that says something else
+        by now is not overwritten.
+        """
+        with self._saving:
+            model = self.get(model_id)
+            path, content = next(
+                (path, loaded.content)
+                for path, loaded in self._files.items()
+                if loaded.model is model
+            )
+            if model.model_digest != digest:
+                raise _changed_on_disk()
+            unknown = [name for name in entities if name not in model.entities]
+            if unknown:
+                raise SaveError(f"Unknown entity {', '.join(unknown)}; entities are not added here")
+            problem = _matrix_or_weight_problem(model, entities)
+            if problem:
+                raise SaveError(problem)
+
+            edited = {**model.entities, **entities}
+            old = {name: entity.model_dump(mode="json") for name, entity in model.entities.items()}
+            new = {name: entity.model_dump(mode="json") for name, entity in edited.items()}
+            if old == new:
+                return model
+
+            target = path.resolve()
+            if target.parent != self.root.resolve():
+                raise SaveError(f"{_shown(path)} points outside the model folder", 403)
+            saved, written = _rewrite(path, content, old, new)
+            _replace(target, content, written)
+            return saved
 
     def save(self, model: PortableModel) -> PortableModel:
-        raise ReadOnlyProjectError
+        raise ProjectRefusedError
 
     def import_text(self, content: str) -> PortableModel:
-        raise ReadOnlyProjectError
+        raise ProjectRefusedError
 
     def delete(self, model_id: str) -> bool:
-        raise ReadOnlyProjectError
+        raise ProjectRefusedError
+
+
+# --- saving one file ----------------------------------------------------------
+
+def _rewrite(
+    path: Path, content: bytes, old: dict[str, Any], new: dict[str, Any]
+) -> tuple[PortableModel, bytes]:
+    """The new content of the file, checked the same way loading checks it."""
+    bom = b"\xef\xbb\xbf" if content.startswith(b"\xef\xbb\xbf") else b""
+    text = content.decode("utf-8-sig")
+    crlf = 0 < text.count("\r\n") == text.count("\n")
+    if crlf:
+        text = text.replace("\r\n", "\n")
+
+    def encoded(changed: str) -> bytes:
+        return bom + (changed.replace("\n", "\r\n") if crlf else changed).encode("utf-8")
+
+    changed = edit_text(text, {"entities": old}, {"entities": new})
+    loaded = _load(path, encoded(changed))
+    if loaded.model is None:
+        # The line number is one of the text that is not being written.
+        raise SaveError(re.sub(r"^(.*?\.toml):\d+:", r"\1:", loaded.errors[0]))
+    written = {name: entity.model_dump(mode="json") for name, entity in loaded.model.entities.items()}
+    if written != new:
+        raise SaveError(
+            f"{_shown(path)}: cannot make this change without altering other values; edit the file",
+        )
+
+    # A digest kept in the file must not describe what the file said before.
+    document = tomlkit.parse(changed)
+    if "model_digest" in document:
+        document["model_digest"] = loaded.model.model_digest
+        loaded = _load(path, encoded(tomlkit.dumps(document)))
+    return loaded.model, loaded.content
+
+
+def _replace(path: Path, expected: bytes, content: bytes) -> None:
+    """Write through a temporary file, so the model file is never half written."""
+    handle, name = tempfile.mkstemp(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp")
+    temporary = Path(name)
+    try:
+        with os.fdopen(handle, "wb") as file:
+            file.write(content)
+            file.flush()
+            os.fsync(file.fileno())
+        shutil.copymode(path, temporary)
+        for attempt in range(20):
+            if path.read_bytes() != expected:
+                raise _changed_on_disk()
+            try:
+                os.replace(temporary, path)
+                return
+            except PermissionError:  # Windows: someone is reading the file right now
+                if attempt == 19:
+                    raise
+                time.sleep(0.05)
+    except OSError as exc:
+        raise SaveError(f"{_shown(path)}: cannot write ({exc.strerror})", 500) from exc
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def _matrices(entity: EntitySpec) -> list[tuple[list[str], list[list[float]]]]:
+    return [
+        (dependency.fields, matrix)
+        for dependency in entity.dependencies
+        if isinstance(dependency, GaussianCopulaDependency)
+        for matrix in [dependency.correlation_matrix, *(dependency.per_category_correlations or {}).values()]
+    ]
+
+
+def _weights(entity: EntitySpec) -> list[tuple[str, str, dict[str, float]]]:
+    return [
+        (dependency.target, key, row)
+        for dependency in entity.dependencies
+        if isinstance(dependency, CPTDependency)
+        for key, row in dependency.table.items()
+    ]
+
+
+def _matrix_or_weight_problem(model: PortableModel, entities: dict[str, EntitySpec]) -> str | None:
+    """What the schema lets through but an edit must not introduce.
+
+    Only new matrices and rows are checked, so a file that already has such a value
+    can still be edited elsewhere.
+    """
+    for name, entity in entities.items():
+        current = model.entities[name]
+        before = [matrix for _, matrix in _matrices(current)]
+        for fields, matrix in _matrices(entity):
+            if matrix in before:
+                continue
+            where = f"{name}: the correlation matrix of {', '.join(fields)}"
+            size = len(fields)
+            if len(matrix) != size or any(len(row) != size for row in matrix):
+                return f"{where} must be {size} by {size}"
+            array = np.array(matrix, dtype=float)
+            if not np.allclose(array, array.T) or not np.allclose(np.diag(array), 1):
+                return f"{where} must be symmetric with 1 on the diagonal"
+            if np.abs(array).max() > 1 or np.linalg.eigvalsh(array).min() < -1e-8:
+                return f"{where} is not a valid correlation matrix: these values contradict each other"
+        rows = [row for _, _, row in _weights(current)]
+        for target, key, row in _weights(entity):
+            if row not in rows and (any(w < 0 for w in row.values()) or sum(row.values()) <= 0):
+                return f"{name}: the row '{key}' of {target} needs weights of 0 or more, not all 0"
+    return None
 
 
 # --- loading one file ---------------------------------------------------------
