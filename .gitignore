@@ -30,3 +30,5 @@ benchmarks/.nb*_exec.log
 
 !benchmarks/data/
 !benchmarks/data/*
+
+bat.bat
