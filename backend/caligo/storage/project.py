@@ -177,11 +177,10 @@ class ProjectRegistry(ModelRegistry):
         with self._saving:
             model = self.get(model_id)
             path, content = next(
-                (path, loaded.content)
-                for path, loaded in self._files.items()
-                if loaded.model is model
+                ((path, loaded.content) for path, loaded in self._files.items() if loaded.model is model),
+                (None, b""),  # read again meanwhile, with other content
             )
-            if model.model_digest != digest:
+            if path is None or model.model_digest != digest:
                 raise _changed_on_disk()
             unknown = [name for name in entities if name not in model.entities]
             if unknown:

@@ -1,14 +1,16 @@
 import { useState, type ReactNode } from "react"
-import { ChevronDown, ChevronRight, Pencil } from "lucide-react"
-import type { EntitySpec, FieldSpec } from "@/api/types"
+import { ChevronDown, ChevronRight, Pencil, Plus, Trash2 } from "lucide-react"
+import type { DependencySpec, EntitySpec, FieldSpec } from "@/api/types"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table"
 import { useModel, useSaveEntity } from "@/hooks/api"
 import { childFields, columnDependencies, describeValues, nullShare, percent } from "@/lib/describe"
 import { same, tidy, type Edit } from "@/lib/edit"
+import { newDependency } from "@/lib/relationships"
 import { ColumnEditor } from "./column-editor"
 import { Banner, EmptyState } from "./notice"
+import { RelationshipEditor } from "./relationship-editor"
 import { Relationship } from "./relationships"
 import { SaveBar } from "./save-bar"
 import { TextsContext, type Texts } from "./texts"
@@ -116,6 +118,7 @@ export function SchemaPanel({ modelId, entity, available, edit, onEdit, onOpenEn
 }) {
   const model = useModel(modelId)
   const [editing, setEditing] = useState<string>()
+  const [editingRelationship, setEditingRelationship] = useState<number>()
   const save = useSaveEntity({
     onSaved: () => onEdit(() => undefined),
     onRefused: (error) => onEdit((current) => current && { ...current, saving: false, error: error.message }),
@@ -156,6 +159,49 @@ export function SchemaPanel({ modelId, entity, available, edit, onEdit, onOpenEn
         return { ...current, texts: next }
       })
     },
+  }
+
+  const changeDependencies = (next: DependencySpec[]) =>
+    changeSpec((current) => ({ ...current, dependencies: next }))
+
+  function addRelationship(type: DependencySpec["type"]) {
+    changeDependencies([...dependencies, newDependency(spec!, type)!])
+    setEditingRelationship(dependencies.length)
+  }
+
+  function removeRelationship(index: number) {
+    // The ones below move up, so what was typed in them no longer belongs to them.
+    update((current) => ({
+      ...current,
+      spec: { ...current.spec, dependencies: (current.spec.dependencies ?? []).filter((_, i) => i !== index) },
+      texts: Object.fromEntries(Object.entries(current.texts).filter(([name]) => !name.startsWith("relationship "))),
+    }))
+    setEditingRelationship(undefined)
+  }
+
+  const relationshipControls = (dependency: DependencySpec, index: number) => {
+    const name = `relationship ${index + 1}`
+    const open = editingRelationship === index
+    return (
+      <fieldset disabled={edit?.saving} className="mt-3 space-y-3 border-t pt-2">
+        <div className="flex gap-2">
+          <Button type="button" variant="outline" size="sm" aria-expanded={open} aria-label={`Edit ${name}`} onClick={() => setEditingRelationship(open ? undefined : index)}>
+            <Pencil /> {open ? "Close" : "Edit"}
+          </Button>
+          <Button type="button" variant="ghost" size="sm" aria-label={`Remove ${name}`} onClick={() => removeRelationship(index)}>
+            <Trash2 /> Remove
+          </Button>
+        </div>
+        {open && (
+          <RelationshipEditor
+            name={name}
+            entity={spec}
+            dependency={dependency}
+            onChange={(next) => changeDependencies(dependencies.map((item, i) => (i === index ? next : item)))}
+          />
+        )}
+      </fieldset>
+    )
   }
 
   const columnEditor = (name: string, field: FieldSpec) => ({
@@ -221,8 +267,34 @@ export function SchemaPanel({ modelId, entity, available, edit, onEdit, onOpenEn
             <h2 id="relationships-heading" className="text-base font-semibold">Relationships</h2>
             {dependencies.length === 0 && <p className="mt-2 text-muted-foreground">No relationships between columns.</p>}
             <div className="mt-2 space-y-3">
-              {dependencies.map((dependency, index) => <Relationship key={index} dependency={dependency} />)}
+            {dependencies.map((dependency, index) => (
+                <Relationship
+                  key={index}
+                  dependency={dependency}
+                  footer={editable && relationshipControls(dependency, index)}
+                />
+              ))}
             </div>
+            {editable && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {([
+                  ["gaussian_copula", "Add correlation"],
+                  ["cpt", "Add probability table"],
+                  ["conditional_distribution", "Add per-category distribution"],
+                ] as const).map(([type, label]) => (
+                  <Button
+                    key={type}
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={edit?.saving || !newDependency(spec, type)}
+                    onClick={() => addRelationship(type)}
+                  >
+                    <Plus /> {label}
+                  </Button>
+                ))}
+              </div>
+            )}
           </section>
 
           <section aria-labelledby="constraints-heading">

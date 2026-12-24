@@ -118,3 +118,74 @@ test("says that the file changed on disk and reloads it", async () => {
   expect(input("age max").value).toBe("65")
   expect(within(screen.getByRole("group", { name: "Column age" })).queryByRole("alert")).toBeNull()
 })
+
+const openRelationship = (number: number) => fireEvent.click(button(`Edit relationship ${number}`))
+const save = async () => {
+  fireEvent.click(button("Save"))
+  await waitFor(() => expect(bar()).toBeNull(), slow)
+}
+
+test("edits a relationship of each kind", async () => {
+  await openSchema()
+  openRelationship(1)
+  type("relationship 1 QA → Junior", "0.9")
+  openRelationship(2)
+  type("relationship 2 Mid normal mean", "30000")
+  openRelationship(3)
+  type("relationship 3 age × salary", "0.5")
+  await save()
+
+  expect(table("entities.employees.dependencies.table.QA")).toContain("Junior = 0.9")
+  expect(table("entities.employees.dependencies.distributions.Mid")).toContain("mean = 30000.0")
+  expect(onDisk()).toMatch(/0\.8,\n\s+0\.5,\n\s+\],\n\s+\[\n\s+0\.8,/)
+  expect(onDisk()).toMatch(/\n\s+0\.5,\n\s+0\.72,\n\s+1\.0,/)
+})
+
+test("removes and adds relationships of each kind", async () => {
+  await openSchema()
+  for (let left = 3; left > 0; left--) fireEvent.click(button(`Remove relationship ${left}`))
+  await save()
+  expect(onDisk()).not.toContain("dependencies.table")
+  expect(onDisk()).not.toContain('type = "gaussian_copula"')
+
+  fireEvent.click(button("Add probability table"))
+  fireEvent.click(button("Add per-category distribution"))
+  fireEvent.click(button("Add correlation"))
+  await save()
+  const written = onDisk()
+  for (const kind of ["cpt", "conditional_distribution", "gaussian_copula"]) {
+    expect(written).toContain(`type = "${kind}"`)
+  }
+  expect(screen.getAllByRole("article")).toHaveLength(3)
+})
+
+test("builds a table over two parents and a grid for each category", async () => {
+  writeFileSync(file, `${original}\n[entities.employees.fields.remote]\ntype = "boolean"\n`)
+  await openSchema()
+  openRelationship(1)
+  const editor = within(screen.getByRole("group", { name: "relationship 1" }))
+  // Columns without listed values are not offered.
+  expect(editor.queryByRole("checkbox", { name: "full_name" })).toBeNull()
+  fireEvent.click(editor.getByRole("checkbox", { name: "remote" }))
+  expect(editor.queryAllByRole("row")).toHaveLength(9) // a header, then 4 roles by 2
+  type("relationship 1 QA|True → Junior", "0.7")
+
+  openRelationship(3)
+  await choose("relationship 3 condition column", "seniority")
+  type("relationship 3 Junior age × experience_years", "0.9")
+  await save()
+  expect(table('entities.employees.dependencies.table."QA|True"')).toContain("Junior = 0.7")
+  expect(onDisk()).toContain('condition_field = "seniority"')
+  expect(table("entities.employees.dependencies.per_category_correlations")).toContain("Junior")
+})
+
+test("refuses values that cannot all be correlations", async () => {
+  await openSchema()
+  openRelationship(3)
+  type("relationship 3 age × experience_years", "0.9")
+  type("relationship 3 age × salary", "0.9")
+  type("relationship 3 experience_years × salary", "-0.9")
+  fireEvent.click(button("Save"))
+  expect(await screen.findByText(/not a valid correlation matrix/, {}, slow)).toBeTruthy()
+  expect(onDisk()).toBe(original)
+})

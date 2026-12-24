@@ -9,11 +9,12 @@ type Of<Type extends DependencySpec["type"]> = Extract<DependencySpec, { type: T
 const shade = (value: number) =>
   `color-mix(in srgb, var(${value < 0 ? "--chart-2" : "--chart-1"}) ${Math.round(Math.min(Math.abs(value), 1) * 45)}%, transparent)`
 
-function Block({ title, children }: { title: string; children: ReactNode }) {
+function Block({ title, footer, children }: { title: string; footer?: ReactNode; children: ReactNode }) {
   return (
     <article aria-label={title} className="rounded-lg border bg-card p-3">
       <h3 className="font-mono text-[13px] font-semibold">{title}</h3>
       <div className="mt-2 flex flex-wrap items-start gap-4 text-[13px]">{children}</div>
+      {footer}
     </article>
   )
 }
@@ -38,7 +39,7 @@ const RowName = ({ children }: { children: ReactNode }) => (
   <th scope="row" className="px-3 py-1.5 text-left font-medium whitespace-nowrap">{children}</th>
 )
 
-function Correlation({ dependency }: { dependency: Of<"gaussian_copula"> }) {
+function Correlation({ dependency, footer }: { dependency: Of<"gaussian_copula">; footer?: ReactNode }) {
   const { fields, correlation_matrix, condition_field, per_category_correlations } = dependency
   const categories = condition_field ? Object.entries(per_category_correlations ?? {}) : []
   const grids: [string | undefined, number[][]][] = categories.length
@@ -48,7 +49,7 @@ function Correlation({ dependency }: { dependency: Of<"gaussian_copula"> }) {
       ]
     : [[undefined, correlation_matrix]]
   return (
-    <Block title={`Correlation of ${fields.join(", ")}`}>
+    <Block title={`Correlation of ${fields.join(", ")}`} footer={footer}>
       {grids.map(([caption, matrix]) => (
         <Grid
           key={caption ?? ""}
@@ -70,11 +71,11 @@ function Correlation({ dependency }: { dependency: Of<"gaussian_copula"> }) {
   )
 }
 
-function ProbabilityTable({ dependency }: { dependency: Of<"cpt"> }) {
+function ProbabilityTable({ dependency, footer }: { dependency: Of<"cpt">; footer?: ReactNode }) {
   const { parents, target, table } = dependency
   const values = [...new Set(Object.values(table).flatMap((weights) => Object.keys(weights)))]
   return (
-    <Block title={`${parents.join(", ")} → ${target}`}>
+    <Block title={`${parents.join(", ")} → ${target}`} footer={footer}>
       <Grid
         headers={[...parents, ...values]}
         rows={Object.entries(table).map(([key, weights]) => {
@@ -96,10 +97,10 @@ function ProbabilityTable({ dependency }: { dependency: Of<"cpt"> }) {
   )
 }
 
-function PerCategory({ dependency }: { dependency: Of<"conditional_distribution"> }) {
+function PerCategory({ dependency, footer }: { dependency: Of<"conditional_distribution">; footer?: ReactNode }) {
   const { parent, target, distributions } = dependency
   return (
-    <Block title={`${parent} → ${target}`}>
+    <Block title={`${parent} → ${target}`} footer={footer}>
       <Grid
         headers={[parent, target]}
         rows={Object.entries(distributions).map(([category, distribution]) => (
@@ -113,8 +114,9 @@ function PerCategory({ dependency }: { dependency: Of<"conditional_distribution"
   )
 }
 
-export function Relationship({ dependency }: { dependency: DependencySpec }) {
-  if (dependency.type === "gaussian_copula") return <Correlation dependency={dependency} />
-  if (dependency.type === "cpt") return <ProbabilityTable dependency={dependency} />
-  return <PerCategory dependency={dependency} />
+/** `footer`: what goes under the values, inside the same block. */
+export function Relationship({ dependency, footer }: { dependency: DependencySpec; footer?: ReactNode }) {
+  if (dependency.type === "gaussian_copula") return <Correlation dependency={dependency} footer={footer} />
+  if (dependency.type === "cpt") return <ProbabilityTable dependency={dependency} footer={footer} />
+  return <PerCategory dependency={dependency} footer={footer} />
 }

@@ -1,7 +1,9 @@
+import { useContext } from "react"
 import type { DistributionSpec, FieldSpec } from "@/api/types"
 import { columnTypes, distributionKinds, fixedSource, newDistribution } from "@/lib/edit"
 import { DistributionValues } from "./distribution-editor"
 import { ChoiceField, NumberField } from "./inputs"
+import { TextsContext } from "./texts"
 
 export function ColumnEditor({ name, field, base, related, onChange }: {
   name: string
@@ -16,8 +18,13 @@ export function ColumnEditor({ name, field, base, related, onChange }: {
   const numeric = field.type === "integer" || field.type === "float"
   const fixed = fixedSource(field)
   const { distribution } = field
+  const { texts, setText } = useContext(TextsContext)
 
   function changeKind(kind: string) {
+    // What was typed for the other kind's values goes with its inputs.
+    Object.keys(texts)
+      .filter((input) => distribution && input.startsWith(`${name} ${distribution.kind} `))
+      .forEach((input) => setText(input, undefined))
     if (kind === "none") return onChange({ ...field, distribution: null })
     // Going back to the kind the column had brings its values back.
     const next = base.distribution?.kind === kind
