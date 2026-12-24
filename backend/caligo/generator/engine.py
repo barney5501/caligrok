@@ -130,6 +130,23 @@ def _format_numeric(val: float, fspec: FieldSpec) -> int | float:
     return res_f
 
 
+def _same_value(actual: Any, expected: Any) -> bool:
+    """Equality for eq/ne/in: numbers as numbers, booleans in any case, everything else as text."""
+    text = str(expected)
+    if str(actual) == text:
+        return True
+    if isinstance(actual, bool):
+        return text.strip().lower() == str(actual).lower()
+    if isinstance(actual, (int, float)):
+        # int() first: a float cannot hold every large integer exactly.
+        for parse in (int, float):
+            try:
+                return actual == parse(text)
+            except ValueError:
+                continue
+    return False
+
+
 def _matches_conditions(record: dict[str, Any], conditions: dict[str, Any] | None) -> bool:
     """Evaluate query filter conditions like {'age_gt': 40, 'department_eq': 'Engineering'}."""
     if not conditions:
@@ -159,14 +176,15 @@ def _matches_conditions(record: dict[str, Any], conditions: dict[str, Any] | Non
             return False
 
         if op == "eq":
-            if str(actual) != str(expected):
+            if not _same_value(actual, expected):
                 return False
         elif op == "ne":
-            if str(actual) == str(expected):
+            if _same_value(actual, expected):
                 return False
         elif op == "in":
             allowed = expected if isinstance(expected, list) else str(expected).split(",")
-            if str(actual) not in {str(x) for x in allowed}:
+            # An item as written still counts, for text values that carry spaces themselves.
+            if not any(_same_value(actual, x) or _same_value(actual, str(x).strip()) for x in allowed):
                 return False
         else:
             try:
@@ -414,6 +432,76 @@ def _accepts(compiled: CompiledEntity, rec: dict[str, Any], conditions: dict[str
     return _matches_conditions(rec, conditions)
 
 
+# Records are generated in chunks of growing size, so a request that cannot succeed fails
+# after its first few records instead of after trying all of them.
+_FIRST_CHUNK = 16
+_MAX_CHUNK = 4096
+# A retry tries several attempts of each pending record in one kernel call, up to this many rows.
+_RETRY_ROWS = 1024
+
+
+def _first_accepted(
+    compiled: CompiledEntity,
+    key: int,
+    ids: np.ndarray,
+    parent_counts: dict[str, int],
+    conditions: dict[str, Any] | None,
+    max_attempts: int,
+) -> list[dict[str, Any] | None]:
+    """The first accepted attempt of each record id, or None where every attempt is rejected."""
+    results: list[dict[str, Any] | None] = [None] * len(ids)
+    pending = np.arange(len(ids))
+    tried, width = 0, 1
+    while len(pending) and tried < max_attempts:
+        width = max(1, min(width, _RETRY_ROWS // len(pending), max_attempts - tried))
+        recs = _generate_batch(
+            compiled,
+            key,
+            np.repeat(ids[pending], width),
+            np.tile(np.arange(tried, tried + width), len(pending)),
+            parent_counts,
+        )
+        still: list[int] = []
+        for i, pos in enumerate(pending.tolist()):
+            for rec in recs[i * width : (i + 1) * width]:
+                if _accepts(compiled, rec, conditions):
+                    results[pos] = rec
+                    break
+            else:
+                still.append(pos)
+        pending = np.asarray(still, dtype=np.int64)
+        tried += width
+        width *= 2
+    return results
+
+
+def _why_rejected(
+    compiled: CompiledEntity,
+    key: int,
+    record_id: int,
+    parent_counts: dict[str, int],
+    conditions: dict[str, Any] | None,
+    max_attempts: int,
+) -> str:
+    """Name the constraints and conditions that a record's attempts could not meet."""
+    ids = np.full(max_attempts, record_id)
+    recs = _generate_batch(compiled, key, ids, np.arange(max_attempts), parent_counts)
+    met: dict[str, int] = {}
+    for constraint in compiled.constraints:
+        met[f"constraint '{constraint[0]}'"] = sum(
+            not evaluate_compiled_constraints([constraint], rec) for rec in recs
+        )
+    for name, value in (conditions or {}).items():
+        text = ",".join(map(str, value)) if isinstance(value, list) else value
+        met[f"condition {name}={text}"] = sum(_matches_conditions(rec, {name: value}) for rec in recs)
+    never = [label for label, count in met.items() if count == 0]
+    if never:
+        return f"Too narrow: {', '.join(never)}, met by none of those attempts"
+    partly = sorted((count, label) for label, count in met.items() if count < max_attempts)
+    listed = ", ".join(f"{label} (met {count} times)" for count, label in partly)
+    return f"Too narrow together, never all met by the same attempt: {listed}"
+
+
 def generate_records_by_ids(
     model: PortableModel,
     entity_name: str,
@@ -435,28 +523,22 @@ def generate_records_by_ids(
         p_counts.update(parent_counts)
     key = entity_key(model.model_digest, entity_name, seed)
 
-    results: list[dict[str, Any] | None] = [None] * len(ids)
-    pending = np.arange(len(ids))
-    attempts = np.zeros(len(ids), dtype=np.int64)
-    for _ in range(max_attempts):
-        if len(pending) == 0:
-            break
-        recs = _generate_batch(compiled, key, ids[pending], attempts[pending], p_counts)
-        still: list[int] = []
-        for pos, rec in zip(pending.tolist(), recs):
-            if _accepts(compiled, rec, conditions):
-                results[pos] = rec
-            else:
-                still.append(pos)
-                attempts[pos] += 1
-        pending = np.asarray(still, dtype=np.int64)
-    if len(pending):
-        first_bad = int(ids[pending[0]])
-        raise UnsatisfiableConditionError(
-            f"Could not satisfy constraints/conditions for '{entity_name}' record {first_bad} "
-            f"within {max_attempts} attempts"
-        )
-    return [r for r in results if r is not None]
+    results: list[dict[str, Any]] = []
+    start, size = 0, _FIRST_CHUNK
+    while start < len(ids):
+        chunk = ids[start : start + size]
+        found = _first_accepted(compiled, key, chunk, p_counts, conditions, max_attempts)
+        for record_id, rec in zip(chunk.tolist(), found):
+            if rec is None:
+                why = _why_rejected(compiled, key, record_id, p_counts, conditions, max_attempts)
+                raise UnsatisfiableConditionError(
+                    f"Could not satisfy constraints/conditions for '{entity_name}' record {record_id} "
+                    f"within {max_attempts} attempts. {why}"
+                )
+            results.append(rec)
+        start += len(chunk)
+        size = min(size * 4, _MAX_CHUNK)
+    return results
 
 
 def generate_record(
