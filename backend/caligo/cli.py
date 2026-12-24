@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import re
 import sys
 from pathlib import Path
 
@@ -40,8 +42,73 @@ def _serve(folder: Path, port: int) -> int:
     return 0
 
 
+def _ask_reset(counts: dict[str, int]) -> bool:
+    from caligo.database.seed import SeedError
+
+    print("--reset empties these tables:")
+    for table, rows in counts.items():
+        print(f"  {table}: {rows} rows")
+    sys.stdout.flush()  # before any error, when the output is piped
+    if not sys.stdin.isatty():
+        raise SeedError("--reset asks before emptying tables, and there is no terminal to ask in")
+    try:
+        answer = input("Empty them and insert new rows? [y/N] ")
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return False
+    return answer.strip().lower() in ("y", "yes")
+
+
+def _seed(folder: Path, url: str | None, seed: int, add: bool, reset: bool) -> int:
+    try:
+        import psycopg
+    except ImportError:
+        print(
+            "caligo: `seed` needs the PostgreSQL driver, the `postgres` extra of caligo. Install it\n"
+            'with `pip install "/path/to/caligo/backend[postgres]"` (or `uv pip install`).',
+            file=sys.stderr,
+        )
+        return 1
+    from caligo.database.seed import SeedError, connect, describe, load_models, seed_database
+
+    try:
+        url = url or os.environ.get("DATABASE_URL")
+        if not url:
+            raise SeedError("no database: set DATABASE_URL or pass --url")
+        models = load_models(folder)
+        with connect(url) as conn:
+            inserted = seed_database(
+                conn, models, seed=seed, add=add, reset=reset, confirm=_ask_reset
+            )
+    except SeedError as exc:
+        print(f"caligo: {exc}", file=sys.stderr)
+        return 1
+    except psycopg.Error as exc:
+        print(f"caligo: nothing was changed. The database said: {describe(exc)}", file=sys.stderr)
+        return 1
+    if inserted is None:
+        print("Nothing was changed.")
+        return 1
+    for table, rows in inserted.items():
+        print(f"{table}: inserted {rows} rows")
+    return 0
+
+
+class _Parser(argparse.ArgumentParser):
+    def error(self, message: str) -> None:
+        # A misplaced database URL is echoed back; keep its password out.
+        super().error(re.sub(r"(://[^:/\s]*:)\S*@", r"\1***@", message))
+
+
+def _seed_number(text: str) -> int:
+    value = int(text)
+    if value < 0:
+        raise argparse.ArgumentTypeError("must be 0 or more")
+    return value
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(prog="caligo", description="Caligo offline synthetic data CLI")
+    parser = _Parser(prog="caligo", description="Caligo offline synthetic data CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     p_an = sub.add_parser("analyze", help="Learn a portable .caligo.toml model from CSV or JSON")
@@ -69,10 +136,21 @@ def main(argv: list[str] | None = None) -> int:
     p_srv.add_argument("--dir", default="caligo", help="Folder holding the model files (default: ./caligo)")
     p_srv.add_argument("--port", type=int, default=8000)
 
+    p_seed = sub.add_parser("seed", help="Fill a PostgreSQL database from the caligo/*.caligo.toml files")
+    p_seed.add_argument("--dir", default="caligo", help="Folder holding the model files (default: ./caligo)")
+    p_seed.add_argument("--url", help="Database URL (default: the DATABASE_URL environment variable)")
+    p_seed.add_argument("--seed", type=_seed_number, default=42)
+    existing = p_seed.add_mutually_exclusive_group()
+    existing.add_argument("--add", action="store_true", help="Add rows to the ones already there")
+    existing.add_argument("--reset", action="store_true", help="Empty the tables first (asks)")
+
     args = parser.parse_args(argv)
 
     if args.cmd == "serve":
         return _serve(Path(args.dir), args.port)
+
+    if args.cmd == "seed":
+        return _seed(Path(args.dir), args.url, args.seed, args.add, args.reset)
 
     if args.cmd == "analyze":
         in_path = Path(args.input)

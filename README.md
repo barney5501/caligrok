@@ -97,6 +97,42 @@ curl "http://127.0.0.1:8000/entities/employees/generate?size=100&seed=2260&age_g
 
 To try it from this repository: `caligo serve --dir examples/caligo`.
 
+## Fill a PostgreSQL database: `caligo seed`
+
+`caligo seed` inserts generated rows into tables that already exist. The entity name is the
+table name, the field name is the column name (matched exactly), and each table gets the
+`count` from its model file. It needs the `postgres` extra:
+
+```bash
+uv pip install "/path/to/caligo/backend[postgres]"
+```
+
+```bash
+export DATABASE_URL="postgresql://user:password@127.0.0.1:5432/app"   # or pass --url
+caligo seed                 # fills empty tables from ./caligo/*.caligo.toml
+caligo seed --add           # adds another `count` rows to each table
+caligo seed --reset         # shows the row counts, asks, empties the tables and fills them
+```
+
+In PowerShell, set the address with `$env:DATABASE_URL = "postgresql://..."`. Use `--dir`
+for another folder and `--seed` (default 42) for other data. In empty tables the rows are
+the ones `caligo serve` returns for the same seed and row count.
+
+- It never creates or alters a table. It runs in one transaction, so a failure leaves the
+  data as it was (an ID counter may skip some numbers).
+- Before writing, it checks that every model file loads and that every table and column
+  exists. A column without a field must be nullable or have a default.
+- Without `--add` or `--reset` it stops if any of the tables has rows.
+- `--reset` uses `TRUNCATE ... RESTART IDENTITY`, never `CASCADE`. It stops if a table
+  outside the model files references one of them, or if there is no terminal to ask in.
+- A reference must point at an integer primary key named `id`, and `--add` needs an
+  integer primary key in every table.
+- A table that references itself can be refused by the database when the row referred
+  to comes later than the row referring to it.
+
+To try it with the example, create its tables from [`examples/schema.sql`](examples/schema.sql)
+and run `caligo seed --dir examples/caligo`.
+
 ## Standalone Offline CLI
 
 ```bash
