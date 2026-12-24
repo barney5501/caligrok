@@ -22,7 +22,7 @@ def test_source_vs_synthetic_evaluation_with_explainability_cards():
     train = build_demo_source_dataset(n_employees=240, seed=101)
     holdout = build_demo_source_dataset(n_employees=240, seed=202)
     model = learn_portable_model(
-        train, model_id="eval_test_model", policy=PrivacyPolicy.from_profile("balanced")
+        train, model_id="eval_test_model", policy=PrivacyPolicy.from_profile("balanced"), seed=42
     )
     report = evaluate_model_and_data(
         model, source_data=train, holdout_data=holdout, seed=42, sample_size=240
