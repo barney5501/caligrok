@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import mimetypes
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -13,7 +14,14 @@ from caligo.api.routes import api_router, entities_router
 from caligo.storage.project import ProjectRegistry, ReadOnlyProjectError
 from caligo.storage.registry import ModelRegistry
 
-STATIC_DIR = Path(__file__).resolve().parents[1] / "web" / "static"
+WEB_DIR = Path(__file__).resolve().parents[1] / "web"
+STATIC_DIR = WEB_DIR / "static"
+UI_DIR = WEB_DIR / "ui"  # the built React UI, made by `pnpm build:package` in frontend/
+
+# Windows takes these from the registry, which may be wrong or silent, and a browser
+# refuses to run a module script that is not served as JavaScript.
+mimetypes.add_type("text/javascript", ".js")
+mimetypes.add_type("font/woff2", ".woff2")
 
 
 def create_app(data_dir: Path | str | None = None, registry: ModelRegistry | None = None) -> FastAPI:
@@ -31,10 +39,15 @@ def create_app(data_dir: Path | str | None = None, registry: ModelRegistry | Non
         return JSONResponse(status_code=403, content={"detail": str(exc)})
 
     if isinstance(registry, ProjectRegistry):
-        # No bundled web page here: it saves and deletes models, which a project refuses.
-        @app.get("/", include_in_schema=False)
-        def root() -> RedirectResponse:
-            return RedirectResponse("/entities")
+        # Never the library page here: it saves and deletes models, which a project refuses.
+        if (UI_DIR / "index.html").is_file():
+            # A mount at "/" matches every path, so it must come after all the routes.
+            app.mount("/", StaticFiles(directory=UI_DIR, html=True), name="ui")
+        else:
+
+            @app.get("/", include_in_schema=False)
+            def root() -> RedirectResponse:
+                return RedirectResponse("/entities")
 
     elif STATIC_DIR.exists():
         app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")

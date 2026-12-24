@@ -5,6 +5,8 @@ __pycache__/
 *.egg-info/
 /backend/build/
 /backend/dist/
+# Built React UI, copied in by `pnpm build:package`
+/backend/caligo/web/ui/
 .venv/
 .venv-anonymeter/
 venv/

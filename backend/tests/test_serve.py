@@ -51,6 +51,20 @@ def folder(tmp_path):
     return path
 
 
+@pytest.fixture(autouse=True)
+def ui_dir(tmp_path_factory, monkeypatch):
+    """An empty stand-in for the built UI, so no test depends on a real build."""
+    path = tmp_path_factory.mktemp("ui")
+    monkeypatch.setattr("caligo.api.app.UI_DIR", path)
+    return path
+
+
+def build_ui(ui_dir):
+    (ui_dir / "assets").mkdir()
+    (ui_dir / "index.html").write_text("<title>built UI</title>", encoding="utf-8")
+    (ui_dir / "assets" / "index-abc123.js").write_text("export {}", encoding="utf-8")
+
+
 @pytest.fixture
 def client(folder):
     return TestClient(create_app(registry=ProjectRegistry(folder)))
@@ -73,10 +87,29 @@ def test_serves_the_files_without_writing_anything(folder, client):
     assert [item["id"] for item in listed] == ["shop:customers", "shop:orders"]
     assert len(records(client)) == 10
     assert all(row["age"] > 40 for row in records(client, "customers", "size=10&age_gt=40"))
-    assert client.get("/", follow_redirects=False).headers["location"] == "/entities"
-
     assert snapshot(folder) == before
     assert [p.name for p in folder.parent.iterdir()] == ["caligo"]
+
+
+def test_without_a_built_ui_the_root_redirects_to_the_entities(client):
+    assert client.get("/", follow_redirects=False).headers["location"] == "/entities"
+
+
+def test_a_built_ui_is_served_at_the_root(folder, ui_dir):
+    build_ui(ui_dir)
+    client = TestClient(create_app(registry=ProjectRegistry(folder)))
+
+    page = client.get("/", follow_redirects=False)
+    script = client.get("/assets/index-abc123.js")
+
+    assert page.status_code == 200
+    assert "built UI" in page.text
+    assert script.headers["content-type"].startswith("text/javascript")
+    # The mount at "/" must not hide the API.
+    assert client.get("/entities").json()["entities"]
+    assert client.get("/api/v1/health").status_code == 200
+    assert client.get("/docs").status_code == 200
+    assert client.get("/openapi.json").status_code == 200
 
 
 def test_an_edit_is_picked_up_by_the_next_request(folder, client):
@@ -183,6 +216,17 @@ def test_serve_listens_locally_only(folder, monkeypatch, capsys):
     assert main(["serve", "--port", "8123"]) == 0
     assert started == {"host": "127.0.0.1", "port": 8123}
     assert "shop: customers, orders" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("built", [False, True])
+def test_serve_says_how_to_build_a_missing_ui(folder, ui_dir, monkeypatch, capsys, built):
+    if built:
+        build_ui(ui_dir)
+    monkeypatch.setattr("uvicorn.run", lambda app, **options: None)
+    monkeypatch.chdir(folder.parent)
+
+    assert main(["serve"]) == 0
+    assert ("pnpm build:package" in capsys.readouterr().out) is not built
 
 
 def test_serve_needs_model_files(tmp_path, monkeypatch, capsys):

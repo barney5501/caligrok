@@ -33,4 +33,4 @@ caligo = "caligo.cli:main"
 include = ["caligo*"]
 
 [tool.setuptools.package-data]
-caligo = ["web/static/*.html", "web/static/*.css", "web/static/*.js"]
+caligo = ["web/static/*.html", "web/static/*.css", "web/static/*.js", "web/ui/*", "web/ui/assets/*"]

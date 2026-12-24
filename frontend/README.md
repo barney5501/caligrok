@@ -40,5 +40,11 @@ pnpm test          # starts its own backend with a temporary model registry
 ## Checks
 
 Run `pnpm lint`, `pnpm typecheck`, and `pnpm build`. To inspect the static output
-from `dist/`, run `pnpm preview`. The existing FastAPI app continues to serve its
-own UI independently.
+from `dist/`, run `pnpm preview`.
+
+## Packaging
+
+`pnpm build:package` builds and copies `dist/` into `backend/caligo/web/ui/`, which
+`caligo serve` opens at `/`. It also deletes `backend/build/`, so that old hashed assets
+do not end up in the next install. The library mode (`uvicorn caligo.api.app:app`) still
+serves its own page.

@@ -63,12 +63,27 @@ my-app/
     employee_management.caligo.toml
 ```
 
-Install Caligo into an environment, then start it from the project folder:
+First build the web UI, once per clone and again after pulling frontend changes.
+This needs Node.js 22.15+ and pnpm 10.12.1; the built files are not committed.
+From the Caligo repository:
+
+```bash
+cd frontend
+pnpm install --frozen-lockfile
+pnpm build:package                # builds into backend/caligo/web/ui/
+```
+
+Then install Caligo into an environment and start it from the project folder:
 
 ```bash
 uv pip install /path/to/caligo/backend
 caligo serve                      # reads ./caligo/*.caligo.toml, http://127.0.0.1:8000
 ```
+
+Open `http://127.0.0.1:8000/` for the web UI. Without the build step `caligo serve` still
+works, but `/` shows the entity list instead. After rebuilding, a normal install needs
+`uv pip install --reinstall-package caligo /path/to/caligo/backend`; an editable install
+only needs a restart.
 
 ```bash
 curl "http://127.0.0.1:8000/entities/employees/generate?size=100&seed=2260&age_gt=40"
@@ -131,7 +146,7 @@ Semantic consistency: when an entity has one `full_name` field, `email` fields a
 ## Project Layout
 
 - [`backend/`](backend/) contains the `caligo` Python package, FastAPI application, CLI, offline UI, and tests.
-- [`frontend/`](frontend/) contains the standalone React design system preview. From that directory, run `pnpm install --frozen-lockfile` and `pnpm dev`.
+- [`frontend/`](frontend/) contains the React UI (currently the design system preview). From that directory, run `pnpm install --frozen-lockfile` and `pnpm dev`, or `pnpm build:package` to put it into `caligo serve`.
 - [`benchmarks/`](benchmarks/) contains the notebooks, frozen datasets, and benchmark results.
 - [`docs/`](docs/) contains the design notes and specification mapping.
 - `data/models/` holds local model revisions at the repository root. Set `CALIGO_DATA_DIR` to an absolute directory to use a different registry.

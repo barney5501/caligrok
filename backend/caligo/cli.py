@@ -20,7 +20,7 @@ from caligo.privacy.engine import audit_portable_model
 def _serve(folder: Path, port: int) -> int:
     import uvicorn
 
-    from caligo.api.app import create_app
+    from caligo.api.app import UI_DIR, create_app
     from caligo.storage.project import PATTERN, ProjectRegistry
 
     if not any(folder.glob(PATTERN)):
@@ -29,6 +29,12 @@ def _serve(folder: Path, port: int) -> int:
     registry = ProjectRegistry(folder)
     for item in registry.list_models():
         print(f"  {item['model_id']}: {', '.join(item['entities'])}")
+    if not (UI_DIR / "index.html").is_file():
+        print(
+            "The web UI is not built, so / shows the entity list. To add it, run\n"
+            "`pnpm install --frozen-lockfile` and `pnpm build:package` in Caligo's frontend/\n"
+            "folder, then reinstall backend/ (an editable install only needs a restart)."
+        )
     print(f"Serving {folder} on http://127.0.0.1:{port}  (Ctrl+C to stop)", flush=True)
     uvicorn.run(create_app(registry=registry), host="127.0.0.1", port=port)
     return 0
