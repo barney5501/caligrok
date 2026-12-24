@@ -102,6 +102,7 @@ Semantic consistency: when an entity has one `full_name` field, `email` fields a
 ## Project Layout
 
 - [`backend/`](backend/) contains the `caligo` Python package, FastAPI application, CLI, offline UI, and tests.
+- [`frontend/`](frontend/) contains the standalone React design system preview. From that directory, run `pnpm install --frozen-lockfile` and `pnpm dev`.
 - [`benchmarks/`](benchmarks/) contains the notebooks, frozen datasets, and benchmark results.
 - [`docs/`](docs/) contains the design notes and specification mapping.
 - `data/models/` holds local model revisions at the repository root. Set `CALIGO_DATA_DIR` to an absolute directory to use a different registry.

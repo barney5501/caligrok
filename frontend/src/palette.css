@@ -1,0 +1,72 @@
+/* Base swatches and their five companion shades, ordered as in the reference. */
+@theme static {
+  --color-sand: #C5A481;
+  --color-sand-1: #F2ECE5;
+  --color-sand-2: #E8DBCD;
+  --color-sand-3: #DCC7B2;
+  --color-sand-4: #A77B4C;
+  --color-sand-5: #705334;
+
+  --color-slate: #5B8F9F;
+  --color-slate-1: #DDE8EC;
+  --color-slate-2: #BCD2D9;
+  --color-slate-3: #9BBCC6;
+  --color-slate-4: #446B77;
+  --color-slate-5: #2D4750;
+
+  --color-rust: #C85A32;
+  --color-rust-1: #F4DED6;
+  --color-rust-2: #EBBCA9;
+  --color-rust-3: #DF9C83;
+  --color-rust-4: #964425;
+  --color-rust-5: #632D19;
+
+  --color-forest: #4A7D59;
+  --color-forest-1: #D8E7DD;
+  --color-forest-2: #B0D0BB;
+  --color-forest-3: #89B998;
+  --color-forest-4: #375D42;
+  --color-forest-5: #243E2C;
+
+  --color-teal: #204D5B;
+  --color-teal-1: #C6E4EB;
+  --color-teal-2: #89C8D9;
+  --color-teal-3: #50ABC2;
+  --color-teal-4: #173A44;
+  --color-teal-5: #10272E;
+
+  --color-ochre: #DA9D28;
+  --color-ochre-1: #F7EBD3;
+  --color-ochre-2: #F0D6A8;
+  --color-ochre-3: #E9C27D;
+  --color-ochre-4: #A57519;
+  --color-ochre-5: #6F4E11;
+
+  --color-ivory: #F5F3EF;
+  --color-ivory-1: #E3DDD1;
+  --color-ivory-2: #C9BCA5;
+  --color-ivory-3: #97835C;
+  --color-ivory-4: #4B402B;
+  --color-ivory-5: #201B12;
+
+  --color-cocoa: #30231C;
+  --color-cocoa-1: #EEE6E2;
+  --color-cocoa-2: #D8C4B8;
+  --color-cocoa-3: #AF8A76;
+  --color-cocoa-4: #735443;
+  --color-cocoa-5: #4B362B;
+
+  --color-ink: #1C1715;
+  --color-ink-1: #ECE6E4;
+  --color-ink-2: #D3C1BA;
+  --color-ink-3: #A38374;
+  --color-ink-4: #614C42;
+  --color-ink-5: #382B25;
+
+  --color-white: #FFFFFF;
+  --color-white-1: #F2F2F2;
+  --color-white-2: #D8D8D8;
+  --color-white-3: #BFBFBF;
+  --color-white-4: #A6A6A6;
+  --color-white-5: #808080;
+}

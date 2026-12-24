@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.pnpm-store/
+*.tsbuildinfo
+*.local
+.env
+.env.*
+!.env.example
