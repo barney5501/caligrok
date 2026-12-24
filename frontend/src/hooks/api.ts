@@ -5,8 +5,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { evaluateModel, type EvaluateInput } from "@/api/evaluation"
 import { generateRecords, getRecord, type GenerateInput, type RecordParams } from "@/api/generation"
+import { createModel, fillDatabase, getDatabaseStatus, listTables, previewFill, type DatabaseUrl } from "@/api/database"
 import { getHealth } from "@/api/health"
-import type { EntitySpec } from "@/api/types"
+import type { CreateModelRequest, EntitySpec, FillRequest } from "@/api/types"
 import { bootstrapDemo, getModel, listModels, saveModel } from "@/api/models"
 
 /** How often to ask again, so that edits to model files show up without a reload. */
@@ -94,6 +95,35 @@ export function useEvaluate() {
       evaluateModel(modelId, input, { signal }),
     gcTime: 0,
   })
+}
+
+export function useDatabaseStatus() {
+  return useQuery({
+    queryKey: ["database"],
+    queryFn: ({ signal }) => getDatabaseStatus({ signal }),
+  })
+}
+
+// Mutations, not queries: a URL with a password must not become part of a cache key.
+export function useListTables() {
+  return useMutation({ mutationFn: (url: DatabaseUrl) => listTables(url), gcTime: 0 })
+}
+
+export function useCreateModel() {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: (body: CreateModelRequest) => createModel(body),
+    gcTime: 0,
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: queryKeys.models }),
+  })
+}
+
+export function usePreviewFill() {
+  return useMutation({ mutationFn: (url: DatabaseUrl) => previewFill(url), gcTime: 0 })
+}
+
+export function useFill() {
+  return useMutation({ mutationFn: (body: FillRequest) => fillDatabase(body), gcTime: 0 })
 }
 
 export function useLoadDemo() {

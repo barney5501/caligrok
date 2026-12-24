@@ -25,12 +25,20 @@ def _serve(folder: Path, port: int) -> int:
     from caligo.api.app import UI_DIR, create_app
     from caligo.storage.project import PATTERN, ProjectRegistry
 
-    if not any(folder.glob(PATTERN)):
-        print(f"caligo: no {PATTERN} files in {folder.resolve()}", file=sys.stderr)
+    # An empty folder is served, so the database screen can make the first file. A missing
+    # one is more likely a wrong --dir.
+    if not folder.is_dir():
+        print(
+            f"caligo: no {PATTERN} files in {folder.resolve()}\n"
+            "To start from a database, create that folder and serve it again.",
+            file=sys.stderr,
+        )
         return 1
     registry = ProjectRegistry(folder)
     for item in registry.list_models():
         print(f"  {item['model_id']}: {', '.join(item['entities'])}")
+    if not any(folder.glob(PATTERN)):
+        print(f"No {PATTERN} files yet; the web UI's Database screen can make one.")
     if not (UI_DIR / "index.html").is_file():
         print(
             "The web UI is not built, so / shows the entity list. To add it, run\n"

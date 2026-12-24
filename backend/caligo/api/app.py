@@ -10,6 +10,7 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from caligo.version import __version__
+from caligo.api.database import database_router
 from caligo.api.routes import api_router, entities_router
 from caligo.storage.project import ProjectRegistry, SaveError
 from caligo.storage.registry import ModelRegistry
@@ -32,6 +33,7 @@ def create_app(data_dir: Path | str | None = None, registry: ModelRegistry | Non
     )
     app.state.registry = registry or ModelRegistry(root_dir=data_dir)
     app.include_router(api_router)
+    app.include_router(database_router)
     app.include_router(entities_router)
 
     @app.exception_handler(SaveError)
