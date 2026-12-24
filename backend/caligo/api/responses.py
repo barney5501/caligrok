@@ -78,6 +78,7 @@ class ModelSummary(BaseModel):
 
 class ModelList(BaseModel):
     models: list[ModelSummary]
+    errors: list[str]  # model files that could not be loaded
 
 
 class ModelWithAudit(BaseModel):
