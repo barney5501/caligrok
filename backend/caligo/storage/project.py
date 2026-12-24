@@ -108,8 +108,11 @@ class ProjectRegistry(ModelRegistry):
         self._reported = set(messages)
         return models, errors
 
+    def load_errors(self) -> list[str]:
+        return self._scan()[1]
+
     def problem_summary(self) -> str:
-        _, errors = self._scan()
+        errors = self.load_errors()
         return f". Files that could not be loaded: {' | '.join(errors)}" if errors else ""
 
     def get(self, model_id: str, revision: int | None = None) -> PortableModel:

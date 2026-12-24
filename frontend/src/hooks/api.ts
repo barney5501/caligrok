@@ -8,6 +8,9 @@ import { generateRecords, getRecord, type GenerateInput, type RecordParams } fro
 import { getHealth } from "@/api/health"
 import { bootstrapDemo, getModel, listModels } from "@/api/models"
 
+/** How often to ask again, so that edits to model files show up without a reload. */
+const POLL_MS = 2_000
+
 export const queryKeys = {
   health: ["health"] as const,
   models: ["models"] as const,
@@ -19,7 +22,7 @@ export function useHealth() {
   return useQuery({
     queryKey: queryKeys.health,
     queryFn: ({ signal }) => getHealth({ signal }),
-    refetchInterval: 10_000,
+    refetchInterval: POLL_MS,
     retry: false,
   })
 }
@@ -28,7 +31,7 @@ export function useModels() {
   return useQuery({
     queryKey: queryKeys.models,
     queryFn: ({ signal }) => listModels({ signal }),
-    select: (data) => data.models,
+    refetchInterval: POLL_MS,
   })
 }
 
@@ -38,6 +41,7 @@ export function useModel(modelId: string | undefined, revision?: number) {
     queryKey: queryKeys.model(modelId, revision),
     queryFn: ({ signal }) => getModel(modelId!, revision, { signal }),
     enabled: Boolean(modelId),
+    refetchInterval: POLL_MS,
   })
 }
 

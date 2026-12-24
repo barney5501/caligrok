@@ -80,7 +80,7 @@ def health() -> dict[str, Any]:
 @api_router.get("/models", response_model=out.ModelList)
 def list_models(request: Request) -> dict[str, Any]:
     reg = get_registry(request)
-    return {"models": reg.list_models()}
+    return {"models": reg.list_models(), "errors": reg.load_errors()}
 
 
 @api_router.post("/models/design", status_code=201, response_model=out.ModelWithAudit)

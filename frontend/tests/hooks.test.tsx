@@ -31,5 +31,5 @@ test("loading the demo refreshes the model list", async () => {
   await result.current.demo.mutateAsync()
 
   await waitFor(() => expect(result.current.models.dataUpdatedAt).toBeGreaterThan(fetchedAt))
-  expect(result.current.models.data?.map((m) => m.model_id)).toContain("employee_management")
+  expect(result.current.models.data?.models.map((m) => m.model_id)).toContain("employee_management")
 })
