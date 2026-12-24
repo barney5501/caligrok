@@ -101,6 +101,40 @@ curl "http://127.0.0.1:8000/entities/employees/generate?size=100&seed=2260&age_g
 
 To try it from this repository: `caligo serve --dir examples/caligo`.
 
+## Start from an existing database: `caligo init`
+
+`caligo init` writes a starter model file from the tables of a PostgreSQL database, so you
+do not have to write it by hand. It needs the `postgres` extra, like `seed`.
+
+```bash
+export DATABASE_URL="postgresql://user:password@127.0.0.1:5432/app"   # or pass --url
+caligo init                 # writes ./caligo/app.caligo.toml; --dir picks another folder
+```
+
+It reads only the structure, never the rows, so no stored value can end up in the file. It
+covers the tables of the current schema, with one entity per table, one field per column and
+100 rows each. It asks before overwriting a file, and ends with a list of what it guessed,
+what it left out, and anything that may stop `seed`. Read that list and edit the file.
+
+| In the database | In the model file |
+| --- | --- |
+| integer primary key | `integer`, `primary_key = true` |
+| foreign key to an integer primary key `id` | `reference = "<table>.id"` |
+| integer, numeric, float, boolean | that type; numbers are uniform from 0 to 100 |
+| enum | `categorical`, every label equally likely |
+| text, varchar, char | `string`, with a generator guessed from the column name |
+| uuid | `string`, `generator = "uuid"` |
+| array | `array` of the matching item type |
+| json, jsonb | an empty `object` |
+
+- Generated columns, other types (such as dates and timestamps) and other foreign keys are
+  left out. If a required column with no default is left out, `seed` cannot fill the table.
+- Where tables reference each other in a loop, or a table references itself, one reference
+  is left out so the parents can be filled first.
+- Unique text columns get values numbered by row. A unique column that cannot be kept free
+  of duplicates stays NULL if it can; otherwise the summary says so.
+- `CHECK` constraints are not read.
+
 ## Fill a PostgreSQL database: `caligo seed`
 
 `caligo seed` inserts generated rows into tables that already exist. The entity name is the
