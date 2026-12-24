@@ -59,22 +59,88 @@ def _ask_reset(counts: dict[str, int]) -> bool:
     return answer.strip().lower() in ("y", "yes")
 
 
+def _driver_missing(command: str) -> int:
+    print(
+        f"caligo: `{command}` needs the PostgreSQL driver, the `postgres` extra of caligo. Install it\n"
+        'with `pip install "/path/to/caligo/backend[postgres]"` (or `uv pip install`).',
+        file=sys.stderr,
+    )
+    return 1
+
+
+def _database_url(url: str | None) -> str:
+    from caligo.database.seed import SeedError
+
+    url = url or os.environ.get("DATABASE_URL")
+    if not url:
+        raise SeedError("no database: set DATABASE_URL or pass --url")
+    return url
+
+
+def _ask_overwrite(path: Path) -> bool:
+    from caligo.database.seed import SeedError
+
+    if not sys.stdin.isatty():
+        raise SeedError(f"{path} exists; init asks before overwriting it, and there is no terminal to ask in")
+    try:
+        answer = input(f"{path} exists. Overwrite it? [y/N] ")
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return False
+    return answer.strip().lower() in ("y", "yes")
+
+
+def _init(folder: Path, url: str | None) -> int:
+    try:
+        import psycopg
+    except ImportError:
+        return _driver_missing("init")
+    from caligo.database.init import COUNT, init_model
+    from caligo.database.seed import SeedError, connect, describe
+
+    # A redirected Windows console cannot show every table name.
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(errors="backslashreplace")
+    try:
+        with connect(_database_url(url)) as conn:
+            report = init_model(conn, folder, overwrite=_ask_overwrite)
+    except SeedError as exc:
+        print(f"caligo: {exc}", file=sys.stderr)
+        return 1
+    except psycopg.Error as exc:
+        print(f"caligo: no file was written. The database said: {describe(exc)}", file=sys.stderr)
+        return 1
+    except OSError as exc:
+        print(f"caligo: cannot write the model file: {exc}", file=sys.stderr)
+        return 1
+    if report is None:
+        print("Nothing was changed.")
+        return 1
+    count = f"{len(report.tables)} table{'s' if len(report.tables) != 1 else ''}"
+    print(f"Wrote {report.path}: {count} from schema {report.schema}, {COUNT} rows each")
+    for table, fields in report.tables.items():
+        print(f"  {table}: {', '.join(fields)}")
+    for title, lines in (
+        ("Guessed", report.guessed),
+        ("Left out", report.left_out),
+        ("Check before `caligo seed`", report.warnings),
+    ):
+        if lines:
+            print(f"{title}:")
+            for line in lines:
+                print(f"  {line}")
+    return 0
+
+
 def _seed(folder: Path, url: str | None, seed: int, add: bool, reset: bool) -> int:
     try:
         import psycopg
     except ImportError:
-        print(
-            "caligo: `seed` needs the PostgreSQL driver, the `postgres` extra of caligo. Install it\n"
-            'with `pip install "/path/to/caligo/backend[postgres]"` (or `uv pip install`).',
-            file=sys.stderr,
-        )
-        return 1
+        return _driver_missing("seed")
     from caligo.database.seed import SeedError, connect, describe, load_models, seed_database
 
     try:
-        url = url or os.environ.get("DATABASE_URL")
-        if not url:
-            raise SeedError("no database: set DATABASE_URL or pass --url")
+        url = _database_url(url)
         models = load_models(folder)
         with connect(url) as conn:
             inserted = seed_database(
@@ -144,10 +210,17 @@ def main(argv: list[str] | None = None) -> int:
     existing.add_argument("--add", action="store_true", help="Add rows to the ones already there")
     existing.add_argument("--reset", action="store_true", help="Empty the tables first (asks)")
 
+    p_init = sub.add_parser("init", help="Create a model file from the tables of a PostgreSQL database")
+    p_init.add_argument("--dir", default="caligo", help="Folder to write the model file to (default: ./caligo)")
+    p_init.add_argument("--url", help="Database URL (default: the DATABASE_URL environment variable)")
+
     args = parser.parse_args(argv)
 
     if args.cmd == "serve":
         return _serve(Path(args.dir), args.port)
+
+    if args.cmd == "init":
+        return _init(Path(args.dir), args.url)
 
     if args.cmd == "seed":
         return _seed(Path(args.dir), args.url, args.seed, args.add, args.reset)
