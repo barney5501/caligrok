@@ -130,6 +130,23 @@ def _format_numeric(val: float, fspec: FieldSpec) -> int | float:
     return res_f
 
 
+def _same_value(actual: Any, expected: Any) -> bool:
+    """Equality for eq/ne/in: numbers as numbers, booleans in any case, everything else as text."""
+    text = str(expected)
+    if str(actual) == text:
+        return True
+    if isinstance(actual, bool):
+        return text.strip().lower() == str(actual).lower()
+    if isinstance(actual, (int, float)):
+        # int() first: a float cannot hold every large integer exactly.
+        for parse in (int, float):
+            try:
+                return actual == parse(text)
+            except ValueError:
+                continue
+    return False
+
+
 def _matches_conditions(record: dict[str, Any], conditions: dict[str, Any] | None) -> bool:
     """Evaluate query filter conditions like {'age_gt': 40, 'department_eq': 'Engineering'}."""
     if not conditions:
@@ -159,14 +176,15 @@ def _matches_conditions(record: dict[str, Any], conditions: dict[str, Any] | Non
             return False
 
         if op == "eq":
-            if str(actual) != str(expected):
+            if not _same_value(actual, expected):
                 return False
         elif op == "ne":
-            if str(actual) == str(expected):
+            if _same_value(actual, expected):
                 return False
         elif op == "in":
             allowed = expected if isinstance(expected, list) else str(expected).split(",")
-            if str(actual) not in {str(x) for x in allowed}:
+            # An item as written still counts, for text values that carry spaces themselves.
+            if not any(_same_value(actual, x) or _same_value(actual, str(x).strip()) for x in allowed):
                 return False
         else:
             try:
