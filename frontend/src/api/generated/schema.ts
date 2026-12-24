@@ -135,7 +135,11 @@ export interface paths {
         };
         /** Get Model */
         get: operations["get_model_api_v1_models__model_id__get"];
-        put?: never;
+        /**
+         * Save Model
+         * @description Save edited entities back to the project's model file (`caligo serve` only).
+         */
+        put: operations["save_model_api_v1_models__model_id__put"];
         post?: never;
         /** Delete Model */
         delete: operations["delete_model_api_v1_models__model_id__delete"];
@@ -1033,6 +1037,11 @@ export interface components {
         /** ModelWithAudit */
         ModelWithAudit: {
             audit: components["schemas"]["Audit"];
+            /**
+             * Editable
+             * @default false
+             */
+            editable: boolean;
             model: components["schemas"]["PortableModel-Output"];
         };
         /**
@@ -1184,6 +1193,15 @@ export interface components {
             audit: components["schemas"]["Audit"];
             /** Message */
             message: string;
+        };
+        /** SaveModelRequest */
+        SaveModelRequest: {
+            /** Entities */
+            entities: {
+                [key: string]: components["schemas"]["EntitySpec-Input"];
+            };
+            /** Model Digest */
+            model_digest: string;
         };
         /** ValidationIssue */
         ValidationIssue: {
@@ -1582,6 +1600,77 @@ export interface operations {
             };
             /** @description Model, revision or entity not found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Invalid request or unsatisfiable conditions */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+        };
+    };
+    save_model_api_v1_models__model_id__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                model_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveModelRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModelWithAudit"];
+                };
+            };
+            /** @description Rejected by the Model Sanitizer */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Not a project server, or another site's page */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description Model, revision or entity not found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiError"];
+                };
+            };
+            /** @description The file changed since it was loaded */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

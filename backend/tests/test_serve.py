@@ -207,7 +207,7 @@ def test_one_model_id_in_two_files_is_refused(folder, client):
     assert "model_id 'shop' is used by" in response.json()["detail"]
 
 
-def test_the_project_is_read_only(folder, client):
+def test_models_are_not_added_imported_or_deleted(folder, client):
     before = snapshot(folder)
     exported = client.get("/api/v1/models/shop/export").text
 
