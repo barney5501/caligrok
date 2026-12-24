@@ -1,0 +1,360 @@
+version = "1.0"
+model_id = "employee_management"
+description = "Relational + nested employee management demo (Gaussian Copula, CPT, Conditional Distributions, hard constraints)."
+revision = 1
+model_digest = "6ee0bcf3eeecfb51"
+
+[entities.departments]
+count = 8
+dependencies = []
+constraints = []
+
+[entities.departments.fields.id]
+type = "integer"
+primary_key = true
+nullable = false
+null_rate = 0.0
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.departments.fields.name]
+type = "string"
+primary_key = false
+nullable = false
+null_rate = 0.0
+generator = "department_name"
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.departments.fields.budget_k]
+type = "float"
+primary_key = false
+nullable = false
+null_rate = 0.0
+min = 100.0
+max = 2500.0
+decimals = 1
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.departments.fields.budget_k.distribution]
+kind = "uniform"
+min = 150.0
+max = 2200.0
+loc = 0.0
+
+[entities.employees]
+count = 120
+constraints = [
+    "salary > 0",
+    "age >= 21",
+    "experience_years <= age - 18",
+]
+
+[entities.employees.fields.id]
+type = "integer"
+primary_key = true
+nullable = false
+null_rate = 0.0
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.employees.fields.full_name]
+type = "string"
+primary_key = false
+nullable = false
+null_rate = 0.0
+generator = "full_name"
+pii = true
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.employees.fields.email]
+type = "string"
+primary_key = false
+nullable = false
+null_rate = 0.0
+generator = "email"
+pii = true
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.employees.fields.department_id]
+type = "integer"
+primary_key = false
+nullable = false
+null_rate = 0.0
+reference = "departments.id"
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.employees.fields.role]
+type = "categorical"
+primary_key = false
+nullable = false
+null_rate = 0.0
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.employees.fields.role.distribution]
+kind = "categorical"
+loc = 0.0
+probabilities = [
+    0.45,
+    0.25,
+    0.15,
+    0.15,
+]
+categories = [
+    "Engineer",
+    "Data Scientist",
+    "QA",
+    "Product",
+]
+
+[entities.employees.fields.seniority]
+type = "categorical"
+primary_key = false
+nullable = false
+null_rate = 0.0
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.employees.fields.seniority.distribution]
+kind = "categorical"
+loc = 0.0
+probabilities = [
+    0.3,
+    0.4,
+    0.3,
+]
+categories = [
+    "Junior",
+    "Mid",
+    "Senior",
+]
+
+[entities.employees.fields.age]
+type = "integer"
+primary_key = false
+nullable = false
+null_rate = 0.0
+min = 21.0
+max = 65.0
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.employees.fields.age.distribution]
+kind = "normal"
+mean = 35.0
+std = 8.0
+min = 21.0
+max = 65.0
+loc = 0.0
+
+[entities.employees.fields.experience_years]
+type = "integer"
+primary_key = false
+nullable = false
+null_rate = 0.0
+min = 0.0
+max = 40.0
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.employees.fields.experience_years.distribution]
+kind = "normal"
+mean = 8.0
+std = 5.5
+min = 0.0
+max = 40.0
+loc = 0.0
+
+[entities.employees.fields.salary]
+type = "float"
+primary_key = false
+nullable = false
+null_rate = 0.0
+min = 8000.0
+max = 65000.0
+decimals = 2
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.employees.fields.salary.distribution]
+kind = "normal"
+mean = 26000.0
+std = 7500.0
+min = 8000.0
+max = 65000.0
+loc = 0.0
+
+[entities.employees.fields.address]
+type = "object"
+primary_key = false
+nullable = false
+null_rate = 0.0
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.employees.fields.address.fields.city]
+type = "string"
+primary_key = false
+nullable = false
+null_rate = 0.0
+generator = "city"
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.employees.fields.address.fields.street]
+type = "string"
+primary_key = false
+nullable = false
+null_rate = 0.0
+generator = "street_address"
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.employees.fields.skills]
+type = "array"
+primary_key = false
+nullable = false
+null_rate = 0.0
+pii = false
+sensitive = false
+min_items = 1
+max_items = 4
+
+[entities.employees.fields.skills.item_field]
+type = "string"
+primary_key = false
+nullable = false
+null_rate = 0.0
+generator = "skill"
+pii = false
+sensitive = false
+min_items = 0
+max_items = 5
+
+[entities.employees.fields.skills.length_probabilities]
+1 = 0.2
+2 = 0.4
+3 = 0.3
+4 = 0.1
+
+[[entities.employees.dependencies]]
+type = "cpt"
+parents = [
+    "role",
+]
+target = "seniority"
+
+[entities.employees.dependencies.table.Engineer]
+Junior = 0.25
+Mid = 0.4
+Senior = 0.35
+
+[entities.employees.dependencies.table."Data Scientist"]
+Junior = 0.2
+Mid = 0.45
+Senior = 0.35
+
+[entities.employees.dependencies.table.QA]
+Junior = 0.4
+Mid = 0.4
+Senior = 0.2
+
+[entities.employees.dependencies.table.Product]
+Junior = 0.15
+Mid = 0.45
+Senior = 0.4
+
+[[entities.employees.dependencies]]
+type = "conditional_distribution"
+parent = "seniority"
+target = "salary"
+
+[entities.employees.dependencies.distributions.Junior]
+kind = "normal"
+mean = 17500.0
+std = 3200.0
+min = 9000.0
+max = 28000.0
+loc = 0.0
+
+[entities.employees.dependencies.distributions.Mid]
+kind = "normal"
+mean = 26500.0
+std = 4500.0
+min = 15000.0
+max = 42000.0
+loc = 0.0
+
+[entities.employees.dependencies.distributions.Senior]
+kind = "normal"
+mean = 38500.0
+std = 6000.0
+min = 24000.0
+max = 62000.0
+loc = 0.0
+
+[[entities.employees.dependencies]]
+type = "gaussian_copula"
+fields = [
+    "age",
+    "experience_years",
+    "salary",
+]
+correlation_matrix = [
+    [
+        1.0,
+        0.8,
+        0.62,
+    ],
+    [
+        0.8,
+        1.0,
+        0.72,
+    ],
+    [
+        0.62,
+        0.72,
+        1.0,
+    ],
+]
+
+[metadata]
+mode = "design"
+created_at = "2026-12-24T09:20:22.688536+00:00"
+engine_version = "0.1.0"
+notes = "Built-in Caligo demo model"
+
+[metadata.fit_summary]

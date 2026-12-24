@@ -17,6 +17,23 @@ from caligo.generator.engine import generate_dataset
 from caligo.privacy.engine import audit_portable_model
 
 
+def _serve(folder: Path, port: int) -> int:
+    import uvicorn
+
+    from caligo.api.app import create_app
+    from caligo.storage.project import PATTERN, ProjectRegistry
+
+    if not any(folder.glob(PATTERN)):
+        print(f"caligo: no {PATTERN} files in {folder.resolve()}", file=sys.stderr)
+        return 1
+    registry = ProjectRegistry(folder)
+    for item in registry.list_models():
+        print(f"  {item['model_id']}: {', '.join(item['entities'])}")
+    print(f"Serving {folder} on http://127.0.0.1:{port}  (Ctrl+C to stop)", flush=True)
+    uvicorn.run(create_app(registry=registry), host="127.0.0.1", port=port)
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="caligo", description="Caligo offline synthetic data CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -42,7 +59,14 @@ def main(argv: list[str] | None = None) -> int:
     p_ev.add_argument("--source", default=None, help="Optional source JSON file for fidelity/privacy checks")
     p_ev.add_argument("--seed", type=int, default=42)
 
+    p_srv = sub.add_parser("serve", help="Serve the project's caligo/*.caligo.toml files over a local API")
+    p_srv.add_argument("--dir", default="caligo", help="Folder holding the model files (default: ./caligo)")
+    p_srv.add_argument("--port", type=int, default=8000)
+
     args = parser.parse_args(argv)
+
+    if args.cmd == "serve":
+        return _serve(Path(args.dir), args.port)
 
     if args.cmd == "analyze":
         in_path = Path(args.input)
@@ -67,6 +91,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "generate":
         model = loads_model(Path(args.model).read_text(encoding="utf-8"))
+        # As `serve` does: a hand-edited file must give the same data from both.
+        model.model_digest = model.compute_digest()
         counts = {e: args.rows for e in model.entities}
         res = generate_dataset(model, GenerationPolicy(seed=args.seed, counts=counts))
         out_json = json.dumps(res, indent=2, ensure_ascii=False)

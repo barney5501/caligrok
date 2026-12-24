@@ -66,6 +66,13 @@ def _migrate_legacy_yaml(root: Path) -> list[str]:
 class ModelRegistry:
     """Stores immutable PortableModel revisions as safe TOML files on disk."""
 
+    # A library may hold many models with the same entity name; a project may not.
+    unique_entity_names = False
+
+    def problem_summary(self) -> str:
+        """Text to append to "not found" errors. Only a project has broken files to report."""
+        return ""
+
     def __init__(self, root_dir: Path | str | None = None) -> None:
         self.root = Path(root_dir) if root_dir else default_data_dir()
         self.root.mkdir(parents=True, exist_ok=True)

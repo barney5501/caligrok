@@ -53,6 +53,35 @@ uvicorn caligo.api.app:app --host 127.0.0.1 --port 8000
 
 Open `http://127.0.0.1:8000/` for the minimal offline-first Web UI, or `http://127.0.0.1:8000/docs` for OpenAPI/Swagger documentation.
 
+## Use it in your project: `caligo serve`
+
+Keep your model files in a `caligo/` folder inside your own project, next to your code:
+
+```text
+my-app/
+  caligo/
+    employee_management.caligo.toml
+```
+
+Install Caligo into an environment, then start it from the project folder:
+
+```bash
+uv pip install /path/to/caligo/backend
+caligo serve                      # reads ./caligo/*.caligo.toml, http://127.0.0.1:8000
+```
+
+```bash
+curl "http://127.0.0.1:8000/entities/employees/generate?size=100&seed=2260&age_gt=40"
+```
+
+- The files are the source of truth. There is no import step, and the server never writes to them.
+- Edit a file and the next request uses it.
+- A file that cannot be loaded is reported with its name and line; the other files keep working.
+- If two files define the same entity name, ask for `<model_id>:<entity>`.
+- It listens on your machine only. Use `--port` to change the port and `--dir` for another folder.
+
+To try it from this repository: `caligo serve --dir examples/caligo`.
+
 ## Standalone Offline CLI
 
 ```bash

@@ -9,7 +9,7 @@ from fastapi import APIRouter, HTTPException, Query, Request
 from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
 
-from caligo import __version__
+from caligo.version import __version__
 from caligo.analyzer.io import parse_csv_text, parse_json_payload
 from caligo.analyzer.learner import learn_portable_model
 from caligo.api import responses as out
@@ -22,6 +22,7 @@ from caligo.generator.engine import (
     generate_record,
 )
 from caligo.privacy.engine import audit_portable_model
+from caligo.storage.project import ReadOnlyProjectError
 from caligo.storage.registry import ModelRegistry
 
 api_router = APIRouter(prefix="/api/v1", tags=["caligo-v1"], responses=out.ERROR_RESPONSES)
@@ -162,6 +163,8 @@ def import_model(body: ImportModelRequest, request: Request) -> dict[str, Any]:
     reg = get_registry(request)
     try:
         saved = reg.import_text(body.content)
+    except ReadOnlyProjectError:
+        raise
     except Exception as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     audit = audit_portable_model(saved)
@@ -378,7 +381,12 @@ def _resolve_entity_ref(reg: ModelRegistry, entity_ref: str) -> tuple[PortableMo
         if entity_ref in summary["entities"]:
             matches.append((reg.get(summary["model_id"]), entity_ref))
     if not matches:
-        raise HTTPException(status_code=404, detail=f"Entity '{entity_ref}' not found")
+        raise HTTPException(status_code=404, detail=f"Entity '{entity_ref}' not found{reg.problem_summary()}")
+    if len(matches) > 1 and reg.unique_entity_names:
+        choices = ", ".join(f"'{model.model_id}:{entity_ref}'" for model, _ in matches)
+        raise HTTPException(
+            status_code=422, detail=f"Entity '{entity_ref}' is in more than one file. Use one of: {choices}"
+        )
     return matches[0]
 
 
