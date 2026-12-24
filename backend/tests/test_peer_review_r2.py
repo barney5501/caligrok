@@ -4,22 +4,17 @@ from __future__ import annotations
 
 import json
 import math
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import pytest
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
-if str(REPO_ROOT / "benchmarks") not in sys.path:
-    sys.path.insert(0, str(REPO_ROOT / "benchmarks"))
-
-import bench_utils as bu  # noqa: E402
-from caligo.analyzer.learner import learn_portable_model  # noqa: E402
-from caligo.core.schema import PrivacyPolicy  # noqa: E402
-from caligo.core.serialization import dumps_model  # noqa: E402
-from caligo.privacy.checks import compute_singling_out_risk  # noqa: E402
+import bench_utils as bu
+from caligo.analyzer.learner import learn_portable_model
+from caligo.core.schema import PrivacyPolicy
+from caligo.core.serialization import dumps_model
+from caligo.privacy.checks import compute_singling_out_risk
 
 
 def test_p0c_zero_attempt_singling_out_never_reports_zero_or_pass():

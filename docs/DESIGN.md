@@ -2,6 +2,8 @@
 
 ## 1. Architectural Overview
 
+All Python source paths in this document are relative to `backend/`. The model registry (`data/models/`) and benchmarks (`benchmarks/`) remain at the repository root.
+
 Caligo separates **source-environment analysis** from **target-environment generation** around a single declarative **Portable Model** (`.caligo.toml` / `.caligo.json`):
 
 ```

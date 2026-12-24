@@ -47,7 +47,7 @@ python3.12 -m venv .venv
 python3.12 -m venv .venv-anonymeter
 source .venv/bin/activate
 python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -e . -r requirements.txt -r benchmarks/requirements-benchmarks.txt
+python -m pip install -e ./backend -r backend/requirements.txt -r benchmarks/requirements-benchmarks.txt
 .venv-anonymeter/bin/python -m pip install -r benchmarks/requirements-anonymeter.txt
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 POLARS_MAX_THREADS=2
 .venv-anonymeter/bin/python benchmarks/check_privacy.py

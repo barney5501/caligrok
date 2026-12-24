@@ -24,11 +24,25 @@
 
 ## Quick Start
 
+Use Python 3.11 or newer and run the commands from the repository root.
+If you already have a virtual environment, skip the creation step and reinstall
+the editable package from `backend/`. The Python imports and CLI are unchanged.
+
+### Windows PowerShell with uv
+
+```powershell
+uv venv .venv
+uv pip install -e "./backend[dev]"
+.\.venv\Scripts\python.exe -m pytest
+.\.venv\Scripts\python.exe -m uvicorn caligo.api.app:app --host 127.0.0.1 --port 8000
+```
+
+### macOS or Linux with pip
+
 ```bash
-cd /workspace/Caligo
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -e ".[dev]"
+python -m pip install -e "./backend[dev]"
 
 # Run unit & integration tests
 pytest -v
@@ -86,6 +100,11 @@ TOML is the primary portable format (`.caligo.toml`), matching the configuration
 Semantic consistency: when an entity has one `full_name` field, `email` fields are derived from that name (e.g. `Itay Azulay`, record 7 → `itay.azulay7@synthetic.caligo.local`).
 
 ## Project Layout
+
+- [`backend/`](backend/) contains the `caligo` Python package, FastAPI application, CLI, offline UI, and tests.
+- [`benchmarks/`](benchmarks/) contains the notebooks, frozen datasets, and benchmark results.
+- [`docs/`](docs/) contains the design notes and specification mapping.
+- `data/models/` holds local model revisions at the repository root. Set `CALIGO_DATA_DIR` to an absolute directory to use a different registry.
 
 See [`docs/DESIGN.md`](docs/DESIGN.md) for architecture notes, design decisions, assumptions, and the full 10.12 Specification traceability matrix.
 

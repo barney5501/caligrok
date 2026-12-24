@@ -11,7 +11,7 @@ from caligo.api.app import create_app
 from caligo.core.schema import PortableModel
 from caligo.core.serialization import dumps_model, loads_model
 from caligo.examples.demo_data import build_demo_model, build_demo_source_dataset
-from caligo.storage.registry import ModelRegistry
+from caligo.storage.registry import ModelRegistry, default_data_dir
 
 
 def _learned_model() -> PortableModel:
@@ -44,6 +44,15 @@ def test_json_round_trip_still_supported():
 def test_invalid_artifact_is_rejected():
     with pytest.raises(ValueError):
         loads_model("this is = not valid = = toml")
+
+
+def test_registry_location_is_independent_of_working_directory(tmp_path: Path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.delenv("CALIGO_DATA_DIR", raising=False)
+    assert default_data_dir() == Path(__file__).resolve().parents[2] / "data" / "models"
+
+    monkeypatch.setenv("CALIGO_DATA_DIR", str(tmp_path))
+    assert default_data_dir() == tmp_path
 
 
 def test_registry_stores_caligo_toml(tmp_path: Path):

@@ -24,7 +24,12 @@ def default_data_dir() -> Path:
     env = os.environ.get("CALIGO_DATA_DIR")
     if env:
         return Path(env)
-    return Path(__file__).resolve().parents[2] / "data" / "models"
+    # Source and editable installs share the repository's existing registry.
+    # A regular install keeps its previous package-relative location.
+    root = Path(__file__).resolve().parents[2]
+    if root.name == "backend" and (root / "pyproject.toml").is_file():
+        root = root.parent
+    return root / "data" / "models"
 
 
 def _migrate_legacy_yaml(root: Path) -> list[str]:

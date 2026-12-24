@@ -3,6 +3,8 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.egg-info/
+/backend/build/
+/backend/dist/
 .venv/
 .venv-anonymeter/
 venv/

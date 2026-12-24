@@ -38,7 +38,7 @@ from caligo.privacy.checks import (
     compute_exact_match_rate,
 )
 
-REPO_ROOT = Path(__file__).resolve().parent.parent
+BACKEND_DIR = Path(__file__).resolve().parent.parent
 
 
 def _rich_model() -> PortableModel:
@@ -238,7 +238,7 @@ def test_cross_process_determinism():
     )
     env = dict(os.environ, PYTHONHASHSEED="98765")
     res = subprocess.run(
-        [sys.executable, "-c", code], cwd=REPO_ROOT, env=env, capture_output=True, text=True, check=True
+        [sys.executable, "-c", code], cwd=BACKEND_DIR, env=env, capture_output=True, text=True, check=True
     )
     assert res.stdout.strip() == expected
 

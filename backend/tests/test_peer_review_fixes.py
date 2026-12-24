@@ -2,21 +2,13 @@
 
 from __future__ import annotations
 
-import sys
-from pathlib import Path
-
 import numpy as np
 import pytest
 
+import bench_utils as bu
 from caligo.core.schema import CPTDependency, DistributionSpec, EntitySpec, FieldSpec, PortableModel
 from caligo.evaluation.evaluator import evaluate_model_and_data
 from caligo.privacy.checks import compute_dcr_ratio
-
-BENCH_DIR = Path(__file__).resolve().parent.parent / "benchmarks"
-if str(BENCH_DIR) not in sys.path:
-    sys.path.insert(0, str(BENCH_DIR))
-
-import bench_utils as bu  # noqa: E402
 
 
 def test_p01_dcr_bootstrap_full_reference_is_zero_and_zero_denom_undefined():
