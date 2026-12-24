@@ -1,6 +1,9 @@
-/** Start a real backend on a free port with an empty, temporary model registry. */
+/**
+ * Start two real backends on free ports: one with an empty, temporary model registry, and
+ * a project server (`caligo serve`) on a temporary copy of the example project.
+ */
 import { spawn } from "node:child_process"
-import { mkdtempSync, rmSync } from "node:fs"
+import { cpSync, mkdtempSync, rmSync } from "node:fs"
 import { createServer } from "node:net"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -11,6 +14,9 @@ import { findPython, repoRoot } from "../scripts/python.mjs"
 declare module "vitest" {
   export interface ProvidedContext {
     apiUrl: string
+    projectUrl: string
+    /** The folder of model files the project server reads and saves to. */
+    projectDir: string
   }
 }
 
@@ -23,22 +29,17 @@ function freePort() {
   })
 }
 
-export default async function setup(project: TestProject) {
-  const dataDir = mkdtempSync(join(tmpdir(), "caligo-test-"))
+/** Run a backend and wait until it answers. Returns its address and how to stop it. */
+async function start(args: (port: string) => string[], env: NodeJS.ProcessEnv) {
   const port = await freePort()
   const url = `http://127.0.0.1:${port}`
-  const server = spawn(
-    findPython(),
-    ["-m", "uvicorn", "caligo.api.app:app", "--host", "127.0.0.1", "--port", String(port), "--log-level", "warning"],
-    { cwd: repoRoot, env: { ...process.env, CALIGO_DATA_DIR: dataDir }, stdio: ["ignore", "ignore", "inherit"] },
-  )
+  const server = spawn(findPython(), args(String(port)), { cwd: repoRoot, env, stdio: ["ignore", "ignore", "inherit"] })
   const stop = async () => {
     if (server.exitCode === null) {
       const exited = new Promise((resolve) => server.once("exit", resolve))
       server.kill()
       await exited
     }
-    rmSync(dataDir, { recursive: true, force: true })
   }
 
   const deadline = Date.now() + 60_000
@@ -55,7 +56,25 @@ export default async function setup(project: TestProject) {
     }
     await new Promise((resolve) => setTimeout(resolve, 200))
   }
+  return { url, stop }
+}
 
-  project.provide("apiUrl", url)
-  return stop
+export default async function setup(project: TestProject) {
+  const dataDir = mkdtempSync(join(tmpdir(), "caligo-test-"))
+  const projectDir = mkdtempSync(join(tmpdir(), "caligo-test-project-"))
+  cpSync(join(repoRoot, "examples", "caligo"), projectDir, { recursive: true })
+
+  const library = await start(
+    (port) => ["-m", "uvicorn", "caligo.api.app:app", "--host", "127.0.0.1", "--port", port, "--log-level", "warning"],
+    { ...process.env, CALIGO_DATA_DIR: dataDir },
+  )
+  const files = await start((port) => ["-m", "caligo.cli", "serve", "--dir", projectDir, "--port", port], process.env)
+
+  project.provide("apiUrl", library.url)
+  project.provide("projectUrl", files.url)
+  project.provide("projectDir", projectDir)
+  return async () => {
+    await Promise.all([library.stop(), files.stop()])
+    for (const folder of [dataDir, projectDir]) rmSync(folder, { recursive: true, force: true })
+  }
 }

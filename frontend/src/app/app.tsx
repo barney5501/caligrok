@@ -4,6 +4,7 @@ import type { ModelSummary } from "@/api/types"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useHealth, useModels } from "@/hooks/api"
+import type { Edit } from "@/lib/edit"
 import { cn } from "@/lib/utils"
 import { DataPanel } from "./data-panel"
 import { newDraft, type Draft } from "./draft"
@@ -79,6 +80,9 @@ export function App() {
   // Kept here so that the controls survive switching entities and a file that is briefly broken.
   const [drafts, setDrafts] = useState<Record<string, Draft>>({})
 
+  // Unsaved schema changes, by entity. Kept here for the same reason.
+  const [edits, setEdits] = useState<Record<string, Edit | undefined>>({})
+
   const list = models.data?.models ?? []
   const loadErrors = models.data?.errors ?? []
   const first = list.find((model) => model.entities.length > 0)
@@ -137,6 +141,8 @@ export function App() {
             modelId={selected.modelId}
             entity={selected.entity}
             available={available}
+            edit={edits[key]}
+            onEdit={(update) => setEdits((all) => ({ ...all, [key]: update(all[key]) }))}
             onOpenEntity={(entity) => setSelected({ modelId: selected.modelId, entity })}
           />
         </TabsContent>

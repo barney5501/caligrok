@@ -6,7 +6,8 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { evaluateModel, type EvaluateInput } from "@/api/evaluation"
 import { generateRecords, getRecord, type GenerateInput, type RecordParams } from "@/api/generation"
 import { getHealth } from "@/api/health"
-import { bootstrapDemo, getModel, listModels } from "@/api/models"
+import type { EntitySpec } from "@/api/types"
+import { bootstrapDemo, getModel, listModels, saveModel } from "@/api/models"
 
 /** How often to ask again, so that edits to model files show up without a reload. */
 const POLL_MS = 2_000
@@ -42,6 +43,30 @@ export function useModel(modelId: string | undefined, revision?: number) {
     queryFn: ({ signal }) => getModel(modelId!, revision, { signal }),
     enabled: Boolean(modelId),
     refetchInterval: POLL_MS,
+  })
+}
+
+/**
+ * Save one entity to its model file. The callbacks run even if the form that started it
+ * is gone by then.
+ */
+export function useSaveEntity(callbacks: { onSaved: () => void; onRefused: (error: Error) => void }) {
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: ({ modelId, digest, entity, spec }: { modelId: string; digest: string; entity: string; spec: EntitySpec }) =>
+      saveModel(modelId, { model_digest: digest, entities: { [entity]: spec } }),
+    gcTime: 0,
+    onSuccess: async (saved, { modelId }) => {
+      const queryKey = queryKeys.model(modelId)
+      // A poll already on its way may still bring what the file said before.
+      await queryClient.cancelQueries({ queryKey })
+      queryClient.setQueryData(queryKey, saved)
+      callbacks.onSaved()
+    },
+    onError: (error, { modelId }) => {
+      callbacks.onRefused(error)
+      return queryClient.invalidateQueries({ queryKey: queryKeys.model(modelId) })
+    },
   })
 }
 

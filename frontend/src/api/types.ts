@@ -16,6 +16,7 @@ export type DependencySpec =
   | Schemas["CPTDependency"]
   | Schemas["ConditionalDistributionDependency"]
 export type Audit = Schemas["Audit"]
+export type SaveModelRequest = Schemas["SaveModelRequest"]
 export type DemoBootstrap = Schemas["DemoBootstrap"]
 export type GenerateRequest = Schemas["GenerateRequest"]
 export type GenerationResult = Schemas["GenerationResult"]

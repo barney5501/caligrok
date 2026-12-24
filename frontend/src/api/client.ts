@@ -16,7 +16,7 @@ export interface RequestOptions {
 export type Query = Record<string, string | number | boolean | null | undefined>
 
 interface SendOptions extends RequestOptions {
-  method?: "GET" | "POST" | "DELETE"
+  method?: "GET" | "POST" | "PUT" | "DELETE"
   query?: Query
   body?: unknown
 }
@@ -79,6 +79,8 @@ export const api = {
   get: <T>(path: string, options: Omit<SendOptions, "method" | "body"> = {}) => json<T>(path, options),
   post: <T>(path: string, body?: unknown, options: Omit<SendOptions, "method" | "body"> = {}) =>
     json<T>(path, { ...options, method: "POST", body }),
+  put: <T>(path: string, body: unknown, options: Omit<SendOptions, "method" | "body"> = {}) =>
+    json<T>(path, { ...options, method: "PUT", body }),
   delete: <T>(path: string, options: Omit<SendOptions, "method" | "body"> = {}) =>
     json<T>(path, { ...options, method: "DELETE" }),
   /** For TOML and other non-JSON responses. */
