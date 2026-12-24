@@ -1,13 +1,14 @@
 import { useState } from "react"
-import { Tabs } from "radix-ui"
 import { isApiError } from "@/api/errors"
 import type { ModelSummary } from "@/api/types"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { useHealth, useModels } from "@/hooks/api"
 import { cn } from "@/lib/utils"
 import { DataPanel } from "./data-panel"
 import { newDraft, type Draft } from "./draft"
 import { Banner, EmptyState } from "./notice"
+import { SchemaPanel } from "./schema-panel"
 
 interface Selection {
   modelId: string
@@ -111,20 +112,16 @@ export function App() {
     }
     const key = selectionKey(selected)
     return (
-      // The schema view (#8) becomes a second tab here.
-      <Tabs.Root defaultValue="data" className="flex min-h-0 flex-1 flex-col">
+      <Tabs defaultValue="data" className="min-h-0 flex-1">
         <div className="flex items-end justify-between gap-4 border-b bg-card px-4 pt-3">
           <h1 className="truncate pb-2 font-mono text-base font-semibold">{selected.entity}</h1>
-          <Tabs.List aria-label="Entity views" className="flex gap-1">
-            <Tabs.Trigger
-              value="data"
-              className="border-b-2 border-transparent px-3 pb-2 font-medium text-muted-foreground data-[state=active]:border-primary data-[state=active]:text-foreground"
-            >
-              Data
-            </Tabs.Trigger>
-          </Tabs.List>
+          <TabsList aria-label="Entity views">
+            <TabsTrigger value="data">Data</TabsTrigger>
+            <TabsTrigger value="schema">Schema</TabsTrigger>
+          </TabsList>
         </div>
-        <Tabs.Content value="data" className="flex min-h-0 flex-1 flex-col">
+        {/* Stays mounted, so that looking at the schema does not drop the generated rows. */}
+        <TabsContent value="data" forceMount className="flex min-h-0 flex-col data-[state=inactive]:hidden">
           <DataPanel
             key={key}
             modelId={selected.modelId}
@@ -133,8 +130,17 @@ export function App() {
             draft={drafts[key] ?? newDraft}
             onDraftChange={(draft) => setDrafts((all) => ({ ...all, [key]: draft }))}
           />
-        </Tabs.Content>
-      </Tabs.Root>
+        </TabsContent>
+        <TabsContent value="schema" className="flex min-h-0 flex-col">
+          <SchemaPanel
+            key={key}
+            modelId={selected.modelId}
+            entity={selected.entity}
+            available={available}
+            onOpenEntity={(entity) => setSelected({ modelId: selected.modelId, entity })}
+          />
+        </TabsContent>
+      </Tabs>
     )
   }
 
