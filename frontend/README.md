@@ -1,7 +1,7 @@
 # Caligo frontend
 
-The React app: every entity of the project's model files on the left, the selected
-entity's generated data on the right. It only views and generates. Run it with
+The React app: every entity of the project's model files on the left, and on the right the
+selected entity's generated data and its schema. It only views and generates. Run it with
 Node.js 22.15+ and pnpm 10.12.1.
 
 ```sh
@@ -30,7 +30,8 @@ pnpm test          # starts its own backend with a temporary model registry
 ```
 
 - `src/app/` holds the screen. `src/lib/conditions.ts` writes column conditions the way the
-  engine compares them, and `src/lib/export.ts` builds the CSV and the request URL.
+  engine compares them, `src/lib/export.ts` builds the CSV and the request URL, and
+  `src/lib/describe.ts` puts columns and relationships into words.
 - `src/api/` holds the client and one file per domain. Every failure is an `ApiError`
   with a `kind`: `http`, `network`, `timeout`, `aborted` or `parse`.
 - `src/hooks/api.ts` holds the TanStack Query hooks: `useHealth`, `useModels`,

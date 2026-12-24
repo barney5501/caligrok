@@ -43,6 +43,34 @@ test("lists the entities, generates rows and keeps each entity's controls", asyn
   expect(input("Rows").value).toBe("250")
 })
 
+const openTab = (name: string) => fireEvent.mouseDown(screen.getByRole("tab", { name }))
+
+test("shows the schema, follows a reference and keeps the generated rows", async () => {
+  show()
+  fireEvent.click(await found("button", "employees"))
+  await found("button", "Run")
+  fireEvent.click(screen.getByRole("button", { name: "Run" }))
+  await screen.findByText("120 rows", {}, { timeout: 10_000 })
+
+  openTab("Schema")
+  await found("article", "role → seniority")
+  expect(screen.getByRole("article", { name: "seniority → salary" })).toBeTruthy()
+  expect(screen.getByRole("article", { name: "Correlation of age, experience_years, salary" })).toBeTruthy()
+  expect(screen.getByText("experience_years <= age - 18")).toBeTruthy()
+  expect(screen.getByText("street")).toBeTruthy()
+  fireEvent.click(screen.getByRole("button", { name: "Fields of address" }))
+  expect(screen.queryByText("street")).toBeNull()
+
+  openTab("Data")
+  expect(screen.getByText("120 rows")).toBeTruthy()
+
+  openTab("Schema")
+  fireEvent.click(screen.getByRole("button", { name: "→ departments.id" }))
+  await found("heading", "departments")
+  expect(screen.getByRole("tab", { name: "Schema" }).getAttribute("aria-selected")).toBe("true")
+  expect(await screen.findByText("No relationships between columns.")).toBeTruthy()
+})
+
 test("refuses a row count out of range", async () => {
   show()
   await found("button", "Run")
