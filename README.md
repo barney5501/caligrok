@@ -6,7 +6,7 @@
 
 - **Three Modeling Modes (Unified Portable Format)**:
   - **Learn (Analyzer)**: Infers schemas, univariate marginals, multivariate dependencies, relational FKs, and nested structures from CSV or JSON.
-  - **Design**: Declarative TOML/JSON model creation without source records, via the interactive Web UI **Schema Builder** or raw TOML/JSON.
+  - **Design**: Declarative TOML/JSON model creation without source records: write the file by hand, start it from a database with `caligo init`, or use the Schema Builder of the [model library page](#model-library-server).
   - **Hybrid**: Learn from data, inspect/edit the portable model, and save immutable revisions.
 - **Faithful Statistical Modeling (per 10.12 Specification)**:
   - Continuous marginals fitted via `scipy.stats` (`normal`, `uniform`, `exponential`) using **Kolmogorov–Smirnov (KS)** and **Anderson–Darling (AD)** goodness-of-fit, falling back to **iterative Histogram-Based Sampling**.
@@ -24,36 +24,46 @@
 
 ## Quick Start
 
-Use Python 3.11 or newer and run the commands from the repository root.
-If you already have a virtual environment, skip the creation step and reinstall
-the editable package from `backend/`. The Python imports and CLI are unchanged.
+`caligo serve` reads the model files of a project and serves them, with a web UI and an API,
+on your machine. You need Python 3.11 or newer, and for the web UI Node.js 22.15+ and
+pnpm 10.12.1. Run these commands from the repository root.
 
-### Windows PowerShell with uv
+First build the web UI, once per clone and again after pulling frontend changes (the built
+files are not committed):
+
+```bash
+cd frontend
+pnpm install --frozen-lockfile
+pnpm build:package                # builds into backend/caligo/web/ui/
+cd ..
+```
+
+Then install Caligo and serve the example model. In Windows PowerShell with uv:
 
 ```powershell
 uv venv .venv
 uv pip install -e "./backend[dev]"
-.\.venv\Scripts\python.exe -m pytest
-.\.venv\Scripts\python.exe -m uvicorn caligo.api.app:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\caligo.exe serve --dir examples/caligo
 ```
 
-### macOS or Linux with pip
+On macOS or Linux with pip:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e "./backend[dev]"
-
-# Run unit & integration tests
-pytest -v
-
-# Start FastAPI server + offline Web UI
-uvicorn caligo.api.app:app --host 127.0.0.1 --port 8000
+caligo serve --dir examples/caligo
 ```
 
-Open `http://127.0.0.1:8000/` for the minimal offline-first Web UI, or `http://127.0.0.1:8000/docs` for OpenAPI/Swagger documentation.
+If you already have a virtual environment, skip the creation step and reinstall the editable
+package from `backend/`.
 
-## Use it in your project: `caligo serve`
+Open `http://127.0.0.1:8000/` for the web UI, or `http://127.0.0.1:8000/docs` for the
+OpenAPI/Swagger documentation. Without the build step `caligo serve` still works, but `/`
+shows the entity list instead. To run the tests, use `pytest` in the activated environment
+(`.\.venv\Scripts\python.exe -m pytest` in PowerShell).
+
+## Use it in your project
 
 Keep your model files in a `caligo/` folder inside your own project, next to your code:
 
@@ -63,25 +73,15 @@ my-app/
     employee_management.caligo.toml
 ```
 
-First build the web UI, once per clone and again after pulling frontend changes.
-This needs Node.js 22.15+ and pnpm 10.12.1; the built files are not committed.
-From the Caligo repository:
-
-```bash
-cd frontend
-pnpm install --frozen-lockfile
-pnpm build:package                # builds into backend/caligo/web/ui/
-```
-
-Then install Caligo into an environment and start it from the project folder:
+Build the web UI as above, then install Caligo into an environment and start it from the
+project folder:
 
 ```bash
 uv pip install /path/to/caligo/backend
 caligo serve                      # reads ./caligo/*.caligo.toml, http://127.0.0.1:8000
 ```
 
-Open `http://127.0.0.1:8000/` for the web UI. Without the build step `caligo serve` still
-works, but `/` shows the entity list instead. After rebuilding, a normal install needs
+After rebuilding the web UI, a normal install needs
 `uv pip install --reinstall-package caligo /path/to/caligo/backend`; an editable install
 only needs a restart.
 
@@ -90,18 +90,40 @@ curl "http://127.0.0.1:8000/entities/employees/generate?size=100&seed=2260&age_g
 ```
 
 - The files are the source of truth. There is no import step.
-- The Schema tab saves changes to columns and relationships back to the file they came
-  from. Comments and layout stay; a `model_digest` in the file is updated. A change that
-  would not load is refused, as is one to a file that changed on disk since the page read
-  it. The server does not add, import or delete models, and only its own page can save.
 - Edit a file and the next request uses it.
 - A file that cannot be loaded is reported with its name and line; the other files keep working.
 - If two files define the same entity name, ask for `<model_id>:<entity>`.
 - It listens on your machine only. Use `--port` to change the port and `--dir` for another folder.
-- An empty folder is served too, so you can start from a database (see below). A folder
-  that does not exist is not.
+- It does not import or delete models, and adds one only from the Database screen.
+- An empty folder is served too, so you can start from a database. A folder that does not
+  exist is not.
 
-To try it from this repository: `caligo serve --dir examples/caligo`.
+## The web UI
+
+The entities of your model files are listed on the left. The selected one has two tabs.
+The page picks up changes to the files by itself.
+The **Database** button opens [the Database screen](#the-database-screen).
+
+### Data
+
+- Set the number of rows (up to 50,000) and the seed, add conditions on columns if you want,
+  and press **Run**. The same model, seed, row count and conditions give the same rows.
+- The table shows the first 200 rows. **CSV** and **JSON** download all of them, and
+  **Copy URL** gives the API request that returns them again.
+
+### Schema
+
+- Shows the columns (type, values, share of nulls, what they depend on), the relationships
+  between them and the constraints. A reference opens the entity it points at.
+- The pencil on a column changes its type, null rate, min and max, decimals and
+  distribution, as far as they apply to it. Correlations, probability tables and
+  per-category distributions can be added, changed and removed.
+- Columns and entities cannot be added, renamed or removed here, and constraints, row counts
+  and nested fields cannot be changed. Edit the file for those.
+- **Save** writes the change back to the file it came from. Comments and layout stay, and a
+  `model_digest` in the file is updated. A change that would not load is refused, as is one
+  to a file that changed on disk since you started editing. Only the server's own page can
+  save.
 
 ## Start from an existing database: `caligo init`
 
@@ -238,23 +260,27 @@ caligo evaluate --model model.caligo.toml --source source.json --seed 42
 
 TOML is the primary portable format (`.caligo.toml`), matching the configuration examples in the "אפיון נורמלי" spec; JSON (`.caligo.json`) remains a secondary option. TOML has no null value, so unset optional fields are omitted on write and restored from their defaults on load; `model -> TOML -> model` round trips preserve exact equality and `model_digest`. Reading uses stdlib `tomllib`, writing uses `tomli-w`.
 
-## Schema Builder (Web UI, Tab 1)
-
-- **Fields** defined independently: name, type (`integer`, `float`, `categorical`, `boolean`, `string`), distribution and parameters (`normal`: mean/std/min/max; `uniform`: low/high; `exponential`: rate/location/min/max; `categorical`: categories + optional probabilities; `string`: semantic generator such as `full_name`/`email`), primary-key and PII flags.
-- **Continuous ↔ continuous**: correlation pairs (−1…1), combined into one Gaussian Copula matrix and shown as a heatmap.
-- **Categorical ↔ categorical**: affinity grid (parent rows × child columns); each row's weights are normalized to the CPT probabilities.
-- **Categorical → continuous**: per-category mean/std of the target (conditional distribution).
-- Optional hard constraints, **Preview .caligo.toml**, and **Save Designed Model**. Raw TOML/JSON design and import remain available in a collapsed panel.
-
 Semantic consistency: when an entity has one `full_name` field, `email` fields are derived from that name (e.g. `Itay Azulay`, record 7 → `itay.azulay7@synthetic.caligo.local`).
+
+## Model library server
+
+The package can also run as a library of saved models, apart from any project folder:
+
+```bash
+python -m uvicorn caligo.api.app:app --host 127.0.0.1 --port 8000
+```
+
+It does not read your `caligo/` folder or use the web UI above. Its `/` is a separate, older
+page for saving, learning, inspecting, generating from and evaluating models, including a
+**Schema Builder** that designs a model from scratch.
 
 ## Project Layout
 
-- [`backend/`](backend/) contains the `caligo` Python package, FastAPI application, CLI, offline UI, and tests.
-- [`frontend/`](frontend/) contains the React UI (currently the design system preview). From that directory, run `pnpm install --frozen-lockfile` and `pnpm dev`, or `pnpm build:package` to put it into `caligo serve`.
+- [`backend/`](backend/) contains the `caligo` Python package, FastAPI application, CLI, model library page, and tests.
+- [`frontend/`](frontend/) contains the React web UI of `caligo serve`. For development, run `caligo serve` and, from that directory, `pnpm install --frozen-lockfile` and `pnpm dev`.
 - [`benchmarks/`](benchmarks/) contains the notebooks, frozen datasets, and benchmark results.
 - [`docs/`](docs/) contains the design notes and specification mapping.
-- `data/models/` holds local model revisions at the repository root. Set `CALIGO_DATA_DIR` to an absolute directory to use a different registry.
+- `data/models/` holds the revisions saved by the model library server. Set `CALIGO_DATA_DIR` to an absolute directory to use a different registry.
 
 See [`docs/DESIGN.md`](docs/DESIGN.md) for architecture notes, design decisions, assumptions, and the full 10.12 Specification traceability matrix.
 
